@@ -1,0 +1,42 @@
+# Pages CMS (https://app.pagescms.org): what can be edited in the browser.
+# Each entry points at a content file of one site in this repository.
+content:
+  - name: agosgreen-jobs
+    label: "agosgreen.com: job vacancies"
+    type: file
+    path: agosgreen.com/data/jobs.json
+    fields:
+      - name: jobs
+        label: Vacancies
+        description: "The Careers section of agosgreen.com shows one card per vacancy. With no vacancies the list is hidden."
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{title_ro}"
+        fields:
+          - name: active
+            label: Shown on the site
+            type: boolean
+            default: true
+          - name: title_ro
+            label: Job title (Romanian)
+            type: string
+            required: true
+          - name: title_en
+            label: Job title (English)
+            description: "If empty, the English page shows the Romanian text."
+            type: string
+          - name: summary_ro
+            label: Short text on the card (Romanian)
+            type: text
+          - name: summary_en
+            label: Short text on the card (English)
+            type: text
+          - name: details_ro
+            label: Details (Romanian)
+            description: "Opens with the button on the card. An empty line starts a new paragraph; a line starting with - becomes a list item."
+            type: text
+          - name: details_en
+            label: Details (English)
+            type: text
