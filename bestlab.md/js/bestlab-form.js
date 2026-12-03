@@ -1,5 +1,5 @@
-// Sends the contact form to the form worker (see /form-worker) instead of Tilda's form
-// service. The form itself is still drawn by the Tilda scripts; this file only takes
+// Sends the contact form to our own form handler (aventurine.tech/static-forms/) instead of
+// Tilda's form service. The form itself is still drawn by the Tilda scripts; this file only takes
 // over what happens when it is submitted, and adds the Cloudflare Turnstile check.
 (function () {
   var ENDPOINT = 'https://aventurine.tech/static-forms/';
@@ -85,9 +85,15 @@
     holder.style.marginTop = '14px';
     status = document.createElement('p');
     status.setAttribute('role', 'status');
-    status.style.cssText = 'display:none;margin:12px 0 0;font:400 15px/1.4 Arial,sans-serif';
+    status.style.cssText = 'display:none;margin:12px 0 0;padding:8px 10px;background:rgba(255,255,255,.94);border-radius:4px;font:400 15px/1.4 Arial,sans-serif';
     box.appendChild(holder);
     box.appendChild(status);
+    // The Tilda block has a fixed height and cuts off anything below the button.
+    var board = form.closest && form.closest('.t396__artboard');
+    if (board) board.style.overflow = 'visible';
+    // On phones the decorative triangle sits over the button; keep the form on top of it.
+    var elem = form.closest && form.closest('.tn-elem');
+    if (elem) elem.style.zIndex = '50';
 
     window.bestlabTurnstile = function () {
       widget = window.turnstile.render(holder, { sitekey: SITEKEY, language: lang, theme: 'light', appearance: 'interaction-only' });
