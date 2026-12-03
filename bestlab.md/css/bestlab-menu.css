@@ -1,0 +1,39 @@
+/* Site menu (replaces the Tilda menu blocks). Same on every page. */
+html{scroll-padding-top:100px}
+body{padding-top:90px}
+.bl-head{position:fixed;top:0;left:0;right:0;z-index:990;background:#f0f9f3;font-family:'TildaSans',Arial,sans-serif}
+.bl-wrap{max-width:1200px;margin:0 auto;height:90px;padding:0 20px;display:flex;align-items:center;gap:28px;box-sizing:border-box}
+.bl-brand{display:block;flex:none;line-height:0}
+.bl-brand img{width:81px;height:auto;display:block}
+.bl-nav{display:flex;align-items:center;gap:26px;margin-right:auto}
+.bl-nav a{color:#000;font-size:18px;font-weight:600;text-decoration:none;white-space:nowrap;transition:color .2s}
+.bl-nav a:hover,.bl-nav a.on{color:#05a84b}
+.bl-nav a.bl-cta{display:none}
+.bl-lang{display:flex;flex:none;margin-left:auto;background:#05a84b;border-radius:30px;overflow:hidden}
+.bl-lang a{color:#fff;font-size:15px;font-weight:400;line-height:31px;padding:0 12px;text-decoration:none}
+.bl-lang a+a{border-left:1px solid rgba(255,255,255,.55)}
+.bl-lang a.on{font-weight:700}
+.bl-burger{display:none;flex:none;width:44px;height:44px;padding:10px 8px;border:0;background:none;cursor:pointer;box-sizing:border-box}
+.bl-burger span{display:block;height:3px;margin:5px 0;background:#000;border-radius:2px;transition:transform .2s,opacity .2s}
+.bl-burger.open span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+.bl-burger.open span:nth-child(2){opacity:0}
+.bl-burger.open span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+@media (max-width:1239px){
+  .bl-nav{gap:18px}
+  .bl-nav a{font-size:16px}
+}
+@media (max-width:1099px){
+  html{scroll-padding-top:80px}
+  body{padding-top:70px}
+  .bl-wrap{height:70px;gap:14px}
+  .bl-brand img{width:66px}
+  .bl-burger{display:block}
+  .bl-nav{display:none;position:absolute;top:100%;left:0;right:0;margin:0;flex-direction:column;align-items:stretch;gap:0;padding:6px 20px 20px;background:#f0f9f3;border-top:1px solid rgba(0,0,0,.08);box-shadow:0 14px 24px rgba(0,0,0,.08);max-height:calc(100vh - 70px);overflow:auto;box-sizing:border-box}
+  .bl-nav.open{display:flex}
+  .bl-nav a{font-size:18px;padding:13px 0;border-bottom:1px solid rgba(0,0,0,.08)}
+  .bl-nav a.bl-cta{display:block;margin-top:16px;padding:12px 0;border:0;border-radius:30px;background:#05a84b;color:#fff;text-align:center}
+}
+
+/* First screen: keep the text and the button in front of the moving ball images */
+#rec656956302 .tn-elem[data-elem-type="text"],#rec656956302 .tn-elem[data-elem-type="button"],
+#rec660164257 .tn-elem[data-elem-type="text"],#rec660164257 .tn-elem[data-elem-type="button"]{z-index:20 !important}
