@@ -1,0 +1,118 @@
+// Sends the contact form to the form worker (see /form-worker) instead of Tilda's form
+// service. The form itself is still drawn by the Tilda scripts; this file only takes
+// over what happens when it is submitted, and adds the Cloudflare Turnstile check.
+(function () {
+  var ENDPOINT = 'https://static-forms.aventurine.workers.dev/';
+  var SITEKEY = '0x4AAAAAAGVUwIDya3U090BK';
+  var me = document.currentScript;
+  var lang = (me && me.getAttribute('data-lang')) || 'ro';
+  var MSG = {
+    ro: {
+      required: 'Vă rugăm să completați toate câmpurile.',
+      contact: 'La „Contact” scrieți un număr de telefon sau o adresă de email.',
+      captcha: 'Vă rugăm să confirmați că nu sunteți robot și să încercați din nou.',
+      sending: 'Se trimite…',
+      error: 'Mesajul nu a putut fi trimis. Vă rugăm să ne sunați la (+373) 79 845 275 sau să ne scrieți la info@bestlab.md.'
+    },
+    ru: {
+      required: 'Пожалуйста, заполните все поля.',
+      contact: 'В поле «Контакт» укажите номер телефона или адрес электронной почты.',
+      captcha: 'Пожалуйста, подтвердите, что вы не робот, и попробуйте ещё раз.',
+      sending: 'Отправляем…',
+      error: 'Не удалось отправить сообщение. Позвоните нам по номеру (+373) 79 845 275 или напишите на info@bestlab.md.'
+    }
+  }[lang === 'ru' ? 'ru' : 'ro'];
+
+  var form, status, widget, busy = false;
+
+  function say(text, bad) {
+    status.textContent = text;
+    status.style.color = bad ? '#c0271b' : '#000';
+    status.style.display = text ? 'block' : 'none';
+  }
+
+  function send() {
+    if (busy) return;
+    var inputs = form.querySelectorAll('.t-input-group .t-input');
+    var v = [];
+    for (var i = 0; i < inputs.length; i++) v.push(inputs[i].value.trim());
+    if (v.length < 4 || v.some(function (x) { return !x; })) { say(MSG.required, true); return; }
+    var contact = v[2];
+    var isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact);
+    if (!isEmail && (contact.match(/\d/g) || []).length < 6) { say(MSG.contact, true); return; }
+    var token = window.turnstile && widget !== undefined ? window.turnstile.getResponse(widget) : '';
+    if (!token) { say(MSG.captcha, true); return; }
+
+    var data = new FormData();
+    data.append('site', 'bestlab.md');
+    data.append('lang', lang);
+    data.append('name', v[0]);
+    data.append('company', v[1]);
+    data.append(isEmail ? 'email' : 'phone', contact);
+    data.append('message', v[3]);
+    data.append('website', form.querySelector('input[name=website]').value);
+    data.append('cf-turnstile-response', token);
+
+    busy = true;
+    say(MSG.sending);
+    fetch(ENDPOINT, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return r.ok && j.success ? 'ok' : j.reason === 'captcha' ? 'captcha' : 'error'; }); })
+      .catch(function () { return 'error'; })
+      .then(function (result) {
+        busy = false;
+        if (window.turnstile) window.turnstile.reset(widget);
+        if (result !== 'ok') { say(MSG[result], true); return; }
+        say('');
+        form.reset();
+        var box = form.querySelector('.t-form__inputsbox');
+        var done = form.querySelector('.js-successbox');
+        if (box && done) { box.style.display = 'none'; done.style.display = 'block'; }
+      });
+  }
+
+  function setup(f) {
+    form = f;
+    form.removeAttribute('action');
+
+    var trap = document.createElement('div');
+    trap.setAttribute('aria-hidden', 'true');
+    trap.style.cssText = 'position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden';
+    trap.innerHTML = '<label>Website<input name="website" tabindex="-1" autocomplete="off"></label>';
+    form.appendChild(trap);
+
+    var box = form.querySelector('.t-form__inputsbox') || form;
+    var holder = document.createElement('div');
+    holder.style.marginTop = '14px';
+    status = document.createElement('p');
+    status.setAttribute('role', 'status');
+    status.style.cssText = 'display:none;margin:12px 0 0;font:400 15px/1.4 Arial,sans-serif';
+    box.appendChild(holder);
+    box.appendChild(status);
+
+    window.bestlabTurnstile = function () {
+      widget = window.turnstile.render(holder, { sitekey: SITEKEY, language: lang, theme: 'light', appearance: 'interaction-only' });
+    };
+    var s = document.createElement('script');
+    s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=bestlabTurnstile';
+    s.async = true;
+    document.head.appendChild(s);
+
+    // Run before the Tilda handlers and keep them from sending the form to Tilda.
+    function take(e) {
+      if (!form.contains(e.target)) return;
+      if (e.type === 'click' && !(e.target.closest && e.target.closest('[type=submit], .t-submit'))) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      send();
+    }
+    document.addEventListener('submit', take, true);
+    document.addEventListener('click', take, true);
+  }
+
+  var tries = 0;
+  (function wait() {
+    var f = document.querySelector('.tn-atom__form form');
+    if (f) { setup(f); return; }
+    if (++tries < 150) setTimeout(wait, 200);
+  })();
+})();

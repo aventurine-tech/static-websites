@@ -29,6 +29,7 @@ const SITES = {
     from: 'BestLab <website@bestlab.md>',
     hosts: ['bestlab.md', 'www.bestlab.md', 'aventurine-tech.github.io'],
     color: '#05a84b',
+    allowEmailOnly: true,
   },
 };
 
@@ -162,15 +163,17 @@ export default {
     const oneLine = (s) => s.replace(/[\r\n]+/g, ' ');
     const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email);
     const phoneOk = (f.phone.match(/\d/g) ?? []).length >= 6;
-    // A name and a phone number are enough; the email is optional.
-    if (!f.name || !phoneOk || (f.email && !emailOk)) return json(422, { success: false, reason: 'invalid' });
+    // A name and a phone number are enough; the email is optional. A site whose form
+    // has one free "contact" field (allowEmailOnly) may send an email address instead.
+    const reachable = phoneOk || (site.allowEmailOnly && emailOk && !f.phone);
+    if (!f.name || !reachable || (f.email && !emailOk)) return json(422, { success: false, reason: 'invalid' });
 
     const text = [
       `Mesaj din formularul de pe ${site.name}`,
       '',
       `Nume: ${oneLine(f.name)}`,
       ...(f.company ? [`Companie: ${oneLine(f.company)}`] : []),
-      `Telefon: ${oneLine(f.phone)}`,
+      `Telefon: ${oneLine(f.phone) || '-'}`,
       `Email: ${f.email || '-'}`,
       `Produs: ${oneLine(f.product) || '-'}`,
       ...(f.quantity ? [`Cantitate (tone): ${oneLine(f.quantity)}`] : []),
@@ -184,7 +187,7 @@ export default {
       from: site.from,
       to: [site.to],
       ...(f.email ? { reply_to: f.email } : {}),
-      subject: oneLine(`Cerere de ofertă: ${f.name} (${f.phone})`),
+      subject: oneLine(`Cerere de ofertă: ${f.name} (${f.phone || f.email})`),
       text,
     });
     if (!ok) return json(502, { success: false, reason: 'error' });
