@@ -39,6 +39,18 @@
     });
   });
 
+  // The phone bar at the bottom repeats the hero buttons, so it only shows once they are out of view.
+  var mbar = document.querySelector('.mbar'), heroCta = document.querySelector('.hero .cta');
+  if (mbar) {
+    if (heroCta && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        mbar.classList.toggle('show', !entries[0].isIntersecting);
+      }).observe(heroCta);
+    } else {
+      mbar.classList.add('show');
+    }
+  }
+
   // Close the phone menu after choosing a link.
   var nav = document.getElementById('nav');
   if (nav) nav.addEventListener('click', function (e) { if (e.target.tagName === 'A') nav.classList.remove('open'); });

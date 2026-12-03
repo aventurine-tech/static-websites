@@ -255,7 +255,8 @@ footer a:hover{color:#fff}
   .offer-card.wide h3{font-size:28px}
   .faq-wrap{grid-template-columns:1fr;gap:28px}
   .faq-wrap .sec-head{position:static}
-  .mbar{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(23,18,15,.94);backdrop-filter:blur(10px)}
+  .mbar{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(23,18,15,.94);backdrop-filter:blur(10px);transform:translateY(110%);transition:transform .25s ease}
+  .mbar.show{transform:none}
   .mbar a{display:flex;align-items:center;justify-content:center;gap:8px;padding:13px;border-radius:999px;font-weight:800;font-size:15px;color:#fff;border:1.5px solid rgba(255,255,255,.3)}
   .mbar a.go{background:var(--ember);border-color:var(--ember)}
   .mbar svg{width:17px;height:17px;color:var(--gold)}
