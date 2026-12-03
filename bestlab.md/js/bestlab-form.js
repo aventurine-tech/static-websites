@@ -8,7 +8,8 @@
   var lang = (me && me.getAttribute('data-lang')) || 'ro';
   var MSG = {
     ro: {
-      required: 'Vă rugăm să completați toate câmpurile.',
+      required: 'Vă rugăm să completați câmpurile marcate cu *.',
+      optional: ' (opțional)',
       phone: 'Vă rugăm să scrieți un număr de telefon valid.',
       email: 'Vă rugăm să scrieți o adresă de email validă.',
       labels: ['Telefon', 'Email'],
@@ -18,7 +19,8 @@
       error: 'Mesajul nu a putut fi trimis. Vă rugăm să ne sunați la (+373) 79 845 275 sau să ne scrieți la info@bestlab.md.'
     },
     ru: {
-      required: 'Пожалуйста, заполните все поля.',
+      required: 'Пожалуйста, заполните поля, отмеченные *.',
+      optional: ' (необязательно)',
       phone: 'Пожалуйста, укажите правильный номер телефона.',
       email: 'Пожалуйста, укажите правильный адрес электронной почты.',
       labels: ['Телефон', 'Email'],
@@ -41,6 +43,7 @@
     '.bl-form .t-input-group{margin-bottom:16px !important}',
     '.bl-form .t-input-title{font-family:' + FONT + ' !important;font-size:14px !important;font-weight:600 !important;color:#2b2b2b !important;letter-spacing:.01em;padding-bottom:6px !important}',
     '.bl-form .t-input-title:after{content:" *";color:#05a84b}',
+    '.bl-form .t-input-title.bl-optional:after{content:""}',
     '.bl-form .t-input{font-family:' + FONT + ' !important;font-size:16px !important;border:1px solid #bfdccb !important;border-radius:8px !important;background:#fff !important;padding:0 16px !important;box-sizing:border-box;width:100%;transition:border-color .15s,box-shadow .15s}',
     '.bl-form textarea.t-input{padding:12px 16px !important;min-height:110px;resize:vertical}',
     '.bl-form .t-input::placeholder{color:#9aa7a0 !important;opacity:1}',
@@ -67,8 +70,8 @@
     var inputs = form.querySelectorAll('.t-input-group .t-input');
     var v = [];
     for (var i = 0; i < inputs.length; i++) v.push(inputs[i].value.trim());
-    // Fields in order: name, company, phone, email, message.
-    if (v.length < 5 || v.some(function (x) { return !x; })) { say(MSG.required, true); return; }
+    // Fields in order: name, company (optional), phone, email, message.
+    if (v.length < 5 || v.some(function (x, n) { return !x && n !== 1; })) { say(MSG.required, true); return; }
     if ((v[2].match(/\d/g) || []).length < 6) { say(MSG.phone, true); return; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v[3])) { say(MSG.email, true); return; }
     var token = window.turnstile && widget !== undefined ? window.turnstile.getResponse(widget) : '';
@@ -132,6 +135,11 @@
       relabel(mail, MSG.labels[1], 'email', 'Email', 'input_bestlab_email');
       mail.removeAttribute('data-input-lid');
       tel.parentNode.insertBefore(mail, tel.nextSibling);
+      // The company is optional: say so in its label and drop the star.
+      var co = groups[1].querySelector('label');
+      if (co) { co.textContent += MSG.optional; co.className += ' bl-optional'; }
+      var coIn = groups[1].querySelector('input');
+      if (coIn) coIn.removeAttribute('data-tilda-req');
       // The labels already say what each field is, so the grey text inside is only a hint.
       var fields = form.querySelectorAll('.t-input-group .t-input');
       for (var k = 0; k < fields.length; k++) fields[k].placeholder = MSG.hints[k] || '';
