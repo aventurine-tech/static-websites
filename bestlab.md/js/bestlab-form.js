@@ -9,14 +9,18 @@
   var MSG = {
     ro: {
       required: 'Vă rugăm să completați toate câmpurile.',
-      contact: 'La „Contact” scrieți un număr de telefon sau o adresă de email.',
+      phone: 'Vă rugăm să scrieți un număr de telefon valid.',
+      email: 'Vă rugăm să scrieți o adresă de email validă.',
+      labels: ['Telefon', 'Email'],
       captcha: 'Vă rugăm să confirmați că nu sunteți robot și să încercați din nou.',
       sending: 'Se trimite…',
       error: 'Mesajul nu a putut fi trimis. Vă rugăm să ne sunați la (+373) 79 845 275 sau să ne scrieți la info@bestlab.md.'
     },
     ru: {
       required: 'Пожалуйста, заполните все поля.',
-      contact: 'В поле «Контакт» укажите номер телефона или адрес электронной почты.',
+      phone: 'Пожалуйста, укажите правильный номер телефона.',
+      email: 'Пожалуйста, укажите правильный адрес электронной почты.',
+      labels: ['Телефон', 'Email'],
       captcha: 'Пожалуйста, подтвердите, что вы не робот, и попробуйте ещё раз.',
       sending: 'Отправляем…',
       error: 'Не удалось отправить сообщение. Позвоните нам по номеру (+373) 79 845 275 или напишите на info@bestlab.md.'
@@ -37,10 +41,10 @@
     var inputs = form.querySelectorAll('.t-input-group .t-input');
     var v = [];
     for (var i = 0; i < inputs.length; i++) v.push(inputs[i].value.trim());
-    if (v.length < 4 || v.some(function (x) { return !x; })) { say(MSG.required, true); return; }
-    var contact = v[2];
-    var isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact);
-    if (!isEmail && (contact.match(/\d/g) || []).length < 6) { say(MSG.contact, true); return; }
+    // Fields in order: name, company, phone, email, message.
+    if (v.length < 5 || v.some(function (x) { return !x; })) { say(MSG.required, true); return; }
+    if ((v[2].match(/\d/g) || []).length < 6) { say(MSG.phone, true); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v[3])) { say(MSG.email, true); return; }
     var token = window.turnstile && widget !== undefined ? window.turnstile.getResponse(widget) : '';
     if (!token) { say(MSG.captcha, true); return; }
 
@@ -49,8 +53,9 @@
     data.append('lang', lang);
     data.append('name', v[0]);
     data.append('company', v[1]);
-    data.append(isEmail ? 'email' : 'phone', contact);
-    data.append('message', v[3]);
+    data.append('phone', v[2]);
+    data.append('email', v[3]);
+    data.append('message', v[4]);
     data.append('website', form.querySelector('input[name=website]').value);
     data.append('cf-turnstile-response', token);
 
@@ -81,6 +86,25 @@
     trap.innerHTML = '<label>Website<input name="website" tabindex="-1" autocomplete="off"></label>';
     form.appendChild(trap);
 
+    // The original form has one "Contact" field. Turn it into "Telefon" and add an
+    // "Email" field after it, built as a copy so it looks exactly the same.
+    var added = 0;
+    var groups = form.querySelectorAll('.t-input-group');
+    if (groups.length === 4) {
+      var tel = groups[2], mail = tel.cloneNode(true);
+      var relabel = function (g, text, type, name, id) {
+        var l = g.querySelector('label'), i = g.querySelector('input');
+        if (l) { l.textContent = text; l.setAttribute('for', id); }
+        i.id = id; i.type = type; i.name = name; i.placeholder = text; i.value = '';
+        g.setAttribute('data-field-name', name);
+      };
+      relabel(tel, MSG.labels[0], 'tel', 'Phone', tel.querySelector('input').id);
+      relabel(mail, MSG.labels[1], 'email', 'Email', 'input_bestlab_email');
+      mail.removeAttribute('data-input-lid');
+      tel.parentNode.insertBefore(mail, tel.nextSibling);
+      added = mail.offsetHeight + 20;
+    }
+
     var box = form.querySelector('.t-form__inputsbox') || form;
     var holder = document.createElement('div');
     holder.style.marginTop = '14px';
@@ -105,7 +129,7 @@
     if (elem) elem.style.zIndex = '50';
     function fit() {
       if (!board || !elem) return;
-      var extra = (holder.offsetHeight ? holder.offsetHeight + 16 : 0) + (status.offsetHeight ? status.offsetHeight + 12 : 0);
+      var extra = added + (holder.offsetHeight ? holder.offsetHeight + 16 : 0) + (status.offsetHeight ? status.offsetHeight + 12 : 0);
       var all = board.querySelectorAll('.tn-elem');
       var i, r, line = elem.getBoundingClientRect().bottom - extra - 90;
       for (i = 0; i < all.length; i++) {
