@@ -38,6 +38,8 @@
   var FONT = "TildaSans, Arial, sans-serif";
   var CSS = [
     '.bl-form .t-form__inputsbox{display:flex !important;flex-flow:row wrap !important;justify-content:space-between;align-items:flex-start}',
+    '.bl-form.bl-done .t-form__inputsbox{display:none !important}',
+    '.bl-form .js-successbox{border-radius:8px !important;font-family:' + FONT + ' !important;padding:28px 20px !important;box-sizing:border-box}',
     '.bl-form .t-form__inputsbox>*{flex:0 0 100%;max-width:100%;min-width:0;box-sizing:border-box}',
     '.bl-form.bl-two .t-form__inputsbox>.t-input-group_nm,.bl-form.bl-two .t-form__inputsbox>.t-input-group_in{flex-basis:calc(50% - 8px);max-width:calc(50% - 8px)}',
     '.bl-form .t-input-group{margin-bottom:16px !important}',
@@ -101,7 +103,12 @@
         form.reset();
         var box = form.querySelector('.t-form__inputsbox');
         var done = form.querySelector('.js-successbox');
-        if (box && done) { box.style.display = 'none'; done.style.display = 'block'; }
+        if (box && done) {
+          form.classList.add('bl-done');
+          done.style.display = 'block';
+          if (refit) refit();
+          if (done.scrollIntoView) done.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        }
       });
   }
 
