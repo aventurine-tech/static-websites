@@ -1,0 +1,62 @@
+/* Site header (replaces the Tilda menu blocks) and small additions. Same on every page. */
+html{scroll-padding-top:20px}
+.ag-head{position:fixed;top:6px;left:0;right:0;z-index:990;pointer-events:none;font-family:'TildaSans',Arial,sans-serif;transition:transform .3s linear}
+.ag-head.ag-hide{transform:translateY(-130%)}
+.ag-bar{pointer-events:auto;position:relative;width:calc(100% - 60px);max-width:1162px;height:69px;margin:0 auto;padding-right:15px;box-sizing:border-box;display:flex;align-items:center;border-radius:24px;background:rgba(30,134,86,.35);-webkit-backdrop-filter:blur(32px);backdrop-filter:blur(32px);transition:background-color .3s}
+.ag-head.ag-solid .ag-bar,.ag-head.ag-open .ag-bar{background:rgba(0,125,68,.92)}
+.ag-brand{flex:none;display:flex;align-items:center;justify-content:center;width:149px;height:69px;border-radius:24px;background:#fff}
+.ag-brand img{display:block;width:97px;height:auto}
+.ag-nav{display:flex;align-items:center;gap:48px;margin-left:auto;margin-right:66px}
+.ag-nav a{color:#fff;font-size:20px;font-weight:400;line-height:31px;text-decoration:none;white-space:nowrap;transition:opacity .2s}
+.ag-nav a:hover{opacity:.75}
+.ag-lang{flex:none;display:flex;height:46px;border-radius:15px;background:#fff;overflow:hidden}
+.ag-lang a{display:block;width:52px;color:#007d44;font-size:20px;font-weight:400;line-height:44px;text-align:center;text-decoration:none}
+.ag-lang a.on{width:67px;border-radius:15px;background:#daf0cc}
+.ag-burger{display:none;flex:none;width:56px;height:44px;margin-left:36px;padding:0 8px 0 0;border:0;background:none;cursor:pointer;box-sizing:border-box}
+.ag-burger span{display:block;height:1.5px;margin:6px 0 6px auto;background:#fff;transition:transform .2s,width .2s}
+.ag-burger span:nth-child(1){width:40px}
+.ag-burger span:nth-child(2){width:31px}
+.ag-head.ag-open .ag-burger span{width:34px}
+.ag-head.ag-open .ag-burger span:nth-child(1){transform:translateY(3.75px) rotate(45deg)}
+.ag-head.ag-open .ag-burger span:nth-child(2){transform:translateY(-3.75px) rotate(-45deg)}
+@media (max-width:1099px){
+  .ag-nav{gap:25px;margin-right:60px}
+}
+@media (max-width:959px){
+  .ag-nav{display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;margin:0;flex-direction:column;align-items:stretch;gap:0;padding:10px 24px 16px;border-radius:15px;background:#007d44;box-shadow:0 14px 30px rgba(0,0,0,.18);max-height:calc(100vh - 100px);overflow:auto;box-sizing:border-box}
+  .ag-head.ag-open .ag-nav{display:flex}
+  .ag-nav a{padding:12px 0;border-bottom:1px solid rgba(255,255,255,.25)}
+  .ag-nav a:last-child{border-bottom:0}
+  .ag-lang{margin-left:auto;height:32px;background:none}
+  .ag-lang a{width:52px;line-height:30px;border-radius:15px;background:#daf0cc}
+  .ag-lang a.on{display:none}
+  .ag-burger{display:block}
+}
+@media (max-width:639px){
+  .ag-head{top:9px}
+  .ag-bar{width:calc(100% - 20px);height:52px;padding-right:6px;border-radius:15px}
+  .ag-brand{width:118px;height:52px;border-radius:15px}
+  .ag-brand img{width:80px}
+}
+/* named places the menu links to */
+.ag-anchor{display:block;height:0;overflow:hidden}
+
+/* Contact forms (drawn by the Tilda scripts, sent by js/agos-form.js) */
+.ag-form .t-form__inputsbox{display:flex !important;flex-flow:row wrap !important;justify-content:space-between;align-items:flex-start}
+.ag-form .t-form__inputsbox>*{flex:0 0 100%;max-width:100%;min-width:0;box-sizing:border-box}
+.ag-form.ag-two .t-form__inputsbox>.ag-half{flex-basis:calc(50% - 8px);max-width:calc(50% - 8px)}
+.ag-form.ag-done .t-form__inputsbox{display:none !important}
+.ag-form .ag-turnstile{margin:0 0 18px;min-height:65px}
+.ag-form .js-successbox{border-radius:20px !important;padding:28px 20px !important;box-sizing:border-box;font-family:'TildaSans',Arial,sans-serif !important}
+.ag-status{display:none;margin:14px 0 0;padding:10px 16px;border-radius:15px;background:#fff;color:#1c1c1c;font:400 15px/1.45 'TildaSans',Arial,sans-serif}
+.ag-status.ag-bad{background:#fff6f5;color:#b3261e}
+
+/* "Main goals": on tablets the round graphic and its caption were parked outside the page
+   and showed up cut in half on wider tablets. They stay hidden there, as designed. */
+@media (min-width:640px) and (max-width:959px){
+  #rec615240033 .tn-elem[data-elem-id="1690369114063"],#rec615240033 .tn-elem[data-elem-id="1689145728768"],
+  #rec620476445 .tn-elem[data-elem-id="1690398493006"],#rec620476445 .tn-elem[data-elem-id="1690398493007"]{display:none !important}
+}
+
+/* Footer links stay on one line each (the English ones wrapped onto each other on tablets) */
+.t396 a[href*="terms-and-conditions"],.t396 a[href*="termeni-si-conditii"],.t396 a[href*="privacy-policy"],.t396 a[href*="politica-de-confidentialitate"]{white-space:nowrap}
