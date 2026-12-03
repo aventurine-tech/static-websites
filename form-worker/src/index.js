@@ -20,7 +20,7 @@ const SITES = {
     to: 'info@landresource.md',
     from: 'Land Resource <website@landresource.md>',
     hosts: ['landresource.md', 'www.landresource.md', 'aventurine-tech.github.io'],
-    color: '#e2541b',
+    color: '#1c9547',
   },
 };
 
