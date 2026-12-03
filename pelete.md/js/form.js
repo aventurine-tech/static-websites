@@ -1,4 +1,4 @@
-// Sends the offer form in the background to the form worker (see /form-worker)
+// Sends the offer form in the background to the form handler at aventurine.tech/static-forms/ (django-websites repo, staticforms app)
 // and shows the result in place. The worker address is in the form's data-endpoint.
 (function () {
   var form = document.querySelector('form.offer');
