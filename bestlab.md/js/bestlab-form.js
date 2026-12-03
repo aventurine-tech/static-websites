@@ -23,12 +23,13 @@
     }
   }[lang === 'ru' ? 'ru' : 'ro'];
 
-  var form, status, widget, busy = false;
+  var form, status, widget, refit, busy = false;
 
   function say(text, bad) {
     status.textContent = text;
     status.style.color = bad ? '#c0271b' : '#000';
     status.style.display = text ? 'block' : 'none';
+    if (refit) refit();
   }
 
   function send() {
@@ -86,17 +87,43 @@
     status = document.createElement('p');
     status.setAttribute('role', 'status');
     status.style.cssText = 'display:none;margin:12px 0 0;padding:8px 10px;background:rgba(255,255,255,.94);border-radius:4px;font:400 15px/1.4 Arial,sans-serif';
-    box.appendChild(holder);
+    // The robot check is always shown, between the last field and the button.
+    var btnWrap = form.querySelector('.tn-form__submit');
+    if (btnWrap && btnWrap.parentNode) {
+      holder.style.margin = '0 0 16px';
+      btnWrap.parentNode.insertBefore(holder, btnWrap);
+    } else {
+      box.appendChild(holder);
+    }
     box.appendChild(status);
-    // The Tilda block has a fixed height and cuts off anything below the button.
+    // The Tilda block has a fixed height and fixed positions, so it has no room for the
+    // robot check and the messages. Let the block show what is below the button, make it
+    // taller, and move whatever sits under the form (on phones: the triangle) down as well.
     var board = form.closest && form.closest('.t396__artboard');
-    if (board) board.style.overflow = 'visible';
-    // On phones the decorative triangle sits over the button; keep the form on top of it.
     var elem = form.closest && form.closest('.tn-elem');
+    if (board) board.style.overflow = 'visible';
     if (elem) elem.style.zIndex = '50';
+    function fit() {
+      if (!board || !elem) return;
+      var extra = (holder.offsetHeight ? holder.offsetHeight + 16 : 0) + (status.offsetHeight ? status.offsetHeight + 12 : 0);
+      var all = board.querySelectorAll('.tn-elem');
+      var i, r, line = elem.getBoundingClientRect().bottom - extra - 90;
+      for (i = 0; i < all.length; i++) {
+        if (all[i] === elem) continue;
+        all[i].style.translate = '';
+        r = all[i].getBoundingClientRect();
+        if (extra && r.top > line) all[i].style.translate = '0 ' + extra + 'px';
+      }
+      board.style.marginBottom = extra + 'px';
+    }
+    refit = fit;
+    var fitTimer;
+    function fitSoon() { clearTimeout(fitTimer); fitTimer = setTimeout(fit, 250); }
+    window.addEventListener('resize', fitSoon);
+    if (window.ResizeObserver) new ResizeObserver(fitSoon).observe(holder);
 
     window.bestlabTurnstile = function () {
-      widget = window.turnstile.render(holder, { sitekey: SITEKEY, language: lang, theme: 'light', appearance: 'interaction-only' });
+      widget = window.turnstile.render(holder, { sitekey: SITEKEY, language: lang, theme: 'light', appearance: 'always', size: 'flexible' });
     };
     var s = document.createElement('script');
     s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=bestlabTurnstile';
