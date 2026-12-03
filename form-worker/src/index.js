@@ -14,6 +14,14 @@ const SITES = {
     hosts: ['pelete.md', 'www.pelete.md', 'aventurine-tech.github.io'],
     color: '#e2541b',
   },
+  'landresource.md': {
+    name: 'Land Resource',
+    url: 'https://landresource.md',
+    to: 'info@landresource.md',
+    from: 'Land Resource <website@landresource.md>',
+    hosts: ['landresource.md', 'www.landresource.md', 'aventurine-tech.github.io'],
+    color: '#e2541b',
+  },
 };
 
 const LIMITS = { name: 120, phone: 40, email: 200, product: 120, message: 5000 };
