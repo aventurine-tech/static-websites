@@ -4,10 +4,30 @@ Static sites, one folder per domain. Each folder is the web root for that domain
 
 | Folder | Status |
 |---|---|
-| `pelete.md/` | Redesign draft (RO + RU). Not live yet. Contact form not wired yet. |
+| `pelete.md/` | Redesign draft (RO + RU). Not live yet. Form posts to the form worker. |
 
 `deploy/static_preview.sh` puts a zipped site folder on the server's preview port (8088) without touching the live sites.
 
 Preview of the `dev` branch: https://aventurine-tech.github.io/static-websites/
+
+## Forms
+
+The sites' forms post to one small Cloudflare Worker in `form-worker/` (same approach as
+logitrade.md). It checks Cloudflare Turnstile, ignores honeypot hits, emails the message to
+the site's office address through Resend and sends the visitor a short confirmation in their
+language. Per-site settings (recipient, sender, allowed addresses) are in `form-worker/src/index.js`.
+
+To turn it on, add these under Settings > Secrets and variables > Actions:
+
+| Kind | Name | Value |
+| --- | --- | --- |
+| Secret | `CLOUDFLARE_API_TOKEN` | Cloudflare API token with "Edit Cloudflare Workers" |
+| Secret | `CLOUDFLARE_ACCOUNT_ID` | Cloudflare account ID |
+| Secret | `TURNSTILE_SECRET` | Turnstile widget secret key |
+| Secret | `RESEND_API_KEY` | Resend API key |
+| Variable | `FORM_WORKER_ENABLED` | `true` |
+
+Then run the "Deploy form worker" workflow. The Turnstile widget must list every address a
+form is shown on, and each sender domain must be verified in Resend.
 
 Work happens on `dev`.

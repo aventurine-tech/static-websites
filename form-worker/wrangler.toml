@@ -1,0 +1,14 @@
+# Cloudflare Worker that receives the forms of the static sites in this repository,
+# checks Cloudflare Turnstile and emails the message through Resend.
+# Same approach as the logitrade.md form worker. Per-site settings are in src/index.js.
+# Deployed by .github/workflows/form-worker.yml. Secrets (set by that workflow):
+#   TURNSTILE_SECRET  Turnstile widget secret key
+#   RESEND_API_KEY    Resend API key
+name = "static-forms"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+# Keep the worker's logs (including rejected Turnstile checks) in the Cloudflare dashboard.
+[observability]
+enabled = true

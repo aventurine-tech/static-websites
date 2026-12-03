@@ -222,7 +222,7 @@
         <li><span class="ic"><svg><use href="#i-pin"/></svg></span><span><small>Адрес</small><b>мун. Кишинёв, ул. Валя Кручий, 26</b></span></li>
       </ul>
     </div>
-    <form class="offer" method="post" data-endpoint="" data-msg-sending="Отправляем…" data-msg-ok="Спасибо! Мы получили ваше сообщение и скоро свяжемся с вами." data-msg-error="Не удалось отправить сообщение. Пожалуйста, позвоните нам по номеру +373 611 56 004 или напишите на info@landresource.md.">
+    <form class="offer" method="post" data-endpoint="https://static-forms.aventurine.workers.dev/" data-msg-captcha="Пожалуйста, подтвердите, что вы не робот, и попробуйте ещё раз." data-msg-sending="Отправляем…" data-msg-ok="Спасибо! Мы получили ваше сообщение и скоро свяжемся с вами." data-msg-error="Не удалось отправить сообщение. Пожалуйста, позвоните нам по номеру +373 611 56 004 или напишите на info@landresource.md.">
       <input type="hidden" name="site" value="pelete.md">
       <input type="hidden" name="lang" value="ru">
       <div class="trap" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
@@ -236,6 +236,7 @@
       </div>
       <label>Ваше сообщение<textarea name="message" placeholder="Количество, населённый пункт, другие детали"></textarea></label>
       <button class="btn btn-primary" type="submit">Отправить сообщение <svg><use href="#i-arrow"/></svg></button>
+      <div class="cf-turnstile" data-sitekey="0x4AAAAAAGVUwIDya3U090BK" data-theme="light" data-language="ru" data-size="flexible"></div>
       <p class="form-status" role="status" hidden></p>
       <span class="note">Отвечаем в тот же рабочий день.</span>
     </form>
@@ -253,5 +254,6 @@
 </footer>
 
 <script src="../js/form.js" defer></script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </body>
 </html>

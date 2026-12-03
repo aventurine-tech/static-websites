@@ -222,7 +222,7 @@
         <li><span class="ic"><svg><use href="#i-pin"/></svg></span><span><small>Adresă</small><b>mun. Chișinău, str. Valea Crucii 26</b></span></li>
       </ul>
     </div>
-    <form class="offer" method="post" data-endpoint="" data-msg-sending="Se trimite…" data-msg-ok="Mulțumim! Am primit mesajul și revenim în cel mai scurt timp." data-msg-error="Mesajul nu a putut fi trimis. Te rugăm să ne suni la +373 611 56 004 sau să ne scrii la info@landresource.md.">
+    <form class="offer" method="post" data-endpoint="https://static-forms.aventurine.workers.dev/" data-msg-captcha="Te rugăm să confirmi că nu ești robot și să încerci din nou." data-msg-sending="Se trimite…" data-msg-ok="Mulțumim! Am primit mesajul și revenim în cel mai scurt timp." data-msg-error="Mesajul nu a putut fi trimis. Te rugăm să ne suni la +373 611 56 004 sau să ne scrii la info@landresource.md.">
       <input type="hidden" name="site" value="pelete.md">
       <input type="hidden" name="lang" value="ro">
       <div class="trap" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
@@ -236,6 +236,7 @@
       </div>
       <label>Mesajul tău<textarea name="message" placeholder="Cantitate, localitate, alte detalii"></textarea></label>
       <button class="btn btn-primary" type="submit">Trimite mesajul <svg><use href="#i-arrow"/></svg></button>
+      <div class="cf-turnstile" data-sitekey="0x4AAAAAAGVUwIDya3U090BK" data-theme="light" data-language="ro" data-size="flexible"></div>
       <p class="form-status" role="status" hidden></p>
       <span class="note">Îți răspundem în aceeași zi lucrătoare.</span>
     </form>
@@ -253,5 +254,6 @@
 </footer>
 
 <script src="js/form.js" defer></script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </body>
 </html>
