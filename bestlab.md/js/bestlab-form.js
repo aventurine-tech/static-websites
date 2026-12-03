@@ -12,6 +12,7 @@
       phone: 'Vă rugăm să scrieți un număr de telefon valid.',
       email: 'Vă rugăm să scrieți o adresă de email validă.',
       labels: ['Telefon', 'Email'],
+      hints: ['', '', '+373 …', 'nume@companie.md', ''],
       captcha: 'Vă rugăm să confirmați că nu sunteți robot și să încercați din nou.',
       sending: 'Se trimite…',
       error: 'Mesajul nu a putut fi trimis. Vă rugăm să ne sunați la (+373) 79 845 275 sau să ne scrieți la info@bestlab.md.'
@@ -21,6 +22,7 @@
       phone: 'Пожалуйста, укажите правильный номер телефона.',
       email: 'Пожалуйста, укажите правильный адрес электронной почты.',
       labels: ['Телефон', 'Email'],
+      hints: ['', '', '+373 …', 'name@company.md', ''],
       captcha: 'Пожалуйста, подтвердите, что вы не робот, и попробуйте ещё раз.',
       sending: 'Отправляем…',
       error: 'Не удалось отправить сообщение. Позвоните нам по номеру (+373) 79 845 275 или напишите на info@bestlab.md.'
@@ -29,9 +31,33 @@
 
   var form, status, widget, refit, busy = false;
 
+  // Look of the form. The Tilda scripts write their own styles on every field, so these
+  // rules need !important to win.
+  var FONT = "TildaSans, Arial, sans-serif";
+  var CSS = [
+    '.bl-form .t-form__inputsbox{display:flex !important;flex-flow:row wrap !important;justify-content:space-between;align-items:flex-start}',
+    '.bl-form .t-form__inputsbox>*{flex:0 0 100%;max-width:100%;min-width:0;box-sizing:border-box}',
+    '.bl-form.bl-two .t-form__inputsbox>.t-input-group_nm,.bl-form.bl-two .t-form__inputsbox>.t-input-group_in{flex-basis:calc(50% - 8px);max-width:calc(50% - 8px)}',
+    '.bl-form .t-input-group{margin-bottom:16px !important}',
+    '.bl-form .t-input-title{font-family:' + FONT + ' !important;font-size:14px !important;font-weight:600 !important;color:#2b2b2b !important;letter-spacing:.01em;padding-bottom:6px !important}',
+    '.bl-form .t-input-title:after{content:" *";color:#05a84b}',
+    '.bl-form .t-input{font-family:' + FONT + ' !important;font-size:16px !important;border:1px solid #bfdccb !important;border-radius:8px !important;background:#fff !important;padding:0 16px !important;box-sizing:border-box;width:100%;transition:border-color .15s,box-shadow .15s}',
+    '.bl-form textarea.t-input{padding:12px 16px !important;min-height:110px;resize:vertical}',
+    '.bl-form .t-input::placeholder{color:#9aa7a0 !important;opacity:1}',
+    '.bl-form .t-input:hover{border-color:#05a84b !important}',
+    '.bl-form .t-input:focus{border-color:#05a84b !important;box-shadow:0 0 0 3px rgba(5,168,75,.18);outline:0}',
+    '.bl-form .t-submit{border-radius:8px !important;font-family:' + FONT + ' !important;font-size:16px !important;width:100% !important;height:52px !important;cursor:pointer;transition:background-color .15s,transform .05s}',
+    '.bl-form .t-submit:hover{background-color:#048a3e !important}',
+    '.bl-form .t-submit:active{transform:translateY(1px)}',
+    '.bl-form .t-submit:focus-visible{outline:3px solid rgba(5,168,75,.4);outline-offset:2px}',
+    '.bl-form.bl-two .t-submit{width:220px !important}',
+    '.bl-status{margin:14px 0 0;padding:10px 14px;border-radius:8px;background:#fff;border:1px solid #bfdccb;color:#1c1c1c;font:400 15px/1.45 ' + FONT + '}',
+    '.bl-status.bl-bad{border-color:#f0b8b2;background:#fff6f5;color:#b3261e}'
+  ].join('');
+
   function say(text, bad) {
     status.textContent = text;
-    status.style.color = bad ? '#c0271b' : '#000';
+    status.className = 'bl-status' + (bad ? ' bl-bad' : '');
     status.style.display = text ? 'block' : 'none';
     if (refit) refit();
   }
@@ -79,6 +105,11 @@
   function setup(f) {
     form = f;
     form.removeAttribute('action');
+    var baseHeight = form.offsetHeight;
+    form.classList.add('bl-form');
+    var css = document.createElement('style');
+    css.textContent = CSS;
+    document.head.appendChild(css);
 
     var trap = document.createElement('div');
     trap.setAttribute('aria-hidden', 'true');
@@ -88,7 +119,6 @@
 
     // The original form has one "Contact" field. Turn it into "Telefon" and add an
     // "Email" field after it, built as a copy so it looks exactly the same.
-    var added = 0;
     var groups = form.querySelectorAll('.t-input-group');
     if (groups.length === 4) {
       var tel = groups[2], mail = tel.cloneNode(true);
@@ -102,7 +132,9 @@
       relabel(mail, MSG.labels[1], 'email', 'Email', 'input_bestlab_email');
       mail.removeAttribute('data-input-lid');
       tel.parentNode.insertBefore(mail, tel.nextSibling);
-      added = mail.offsetHeight + 20;
+      // The labels already say what each field is, so the grey text inside is only a hint.
+      var fields = form.querySelectorAll('.t-input-group .t-input');
+      for (var k = 0; k < fields.length; k++) fields[k].placeholder = MSG.hints[k] || '';
     }
 
     var box = form.querySelector('.t-form__inputsbox') || form;
@@ -110,11 +142,12 @@
     holder.style.marginTop = '14px';
     status = document.createElement('p');
     status.setAttribute('role', 'status');
-    status.style.cssText = 'display:none;margin:12px 0 0;padding:8px 10px;background:rgba(255,255,255,.94);border-radius:4px;font:400 15px/1.4 Arial,sans-serif';
+    status.className = 'bl-status';
+    status.style.display = 'none';
     // The robot check is always shown, between the last field and the button.
     var btnWrap = form.querySelector('.tn-form__submit');
     if (btnWrap && btnWrap.parentNode) {
-      holder.style.margin = '0 0 16px';
+      holder.style.margin = '2px 0 18px';
       btnWrap.parentNode.insertBefore(holder, btnWrap);
     } else {
       box.appendChild(holder);
@@ -129,9 +162,10 @@
     if (elem) elem.style.zIndex = '50';
     function fit() {
       if (!board || !elem) return;
-      var extra = added + (holder.offsetHeight ? holder.offsetHeight + 16 : 0) + (status.offsetHeight ? status.offsetHeight + 12 : 0);
+      form.classList.toggle('bl-two', form.offsetWidth >= 440);
+      var extra = Math.max(0, form.offsetHeight - baseHeight);
       var all = board.querySelectorAll('.tn-elem');
-      var i, r, line = elem.getBoundingClientRect().bottom - extra - 90;
+      var i, r, line = elem.getBoundingClientRect().top + baseHeight - 90;
       for (i = 0; i < all.length; i++) {
         if (all[i] === elem) continue;
         all[i].style.translate = '';
