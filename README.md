@@ -8,4 +8,6 @@ Static sites, one folder per domain. Each folder is the web root for that domain
 
 `deploy/static_preview.sh` puts a zipped site folder on the server's preview port (8088) without touching the live sites.
 
+Preview of the `dev` branch: https://aventurine-tech.github.io/static-websites/
+
 Work happens on `dev`.
