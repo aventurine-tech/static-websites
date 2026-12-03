@@ -219,6 +219,9 @@ footer a:hover{color:#fff}
 .offer-card h3{font-size:28px}
 .offer-card p{color:var(--ink-2);font-size:16px}
 .offer-card .btn,.offer-card .more{margin-top:auto;align-self:flex-start}
+.offer-card.wide{grid-column:span 2}
+.offer-card.wide h3{font-size:36px}
+.offer-card.wide p{max-width:520px}
 .offer-card.hot{background:var(--char);border-color:var(--char);color:#fff}
 .offer-card.hot .k{background:rgba(242,163,58,.18);color:var(--gold)}
 .offer-card.hot h3{color:var(--gold)}
@@ -246,6 +249,8 @@ footer a:hover{color:#fff}
 .mbar{display:none}
 @media (max-width:960px){
   .offers,.steps{grid-template-columns:1fr}
+  .offer-card.wide{grid-column:auto}
+  .offer-card.wide h3{font-size:28px}
   .faq-wrap{grid-template-columns:1fr;gap:28px}
   .faq-wrap .sec-head{position:static}
   .mbar{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(23,18,15,.94);backdrop-filter:blur(10px)}
