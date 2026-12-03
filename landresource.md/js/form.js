@@ -1,5 +1,5 @@
-// Sends the offer form in the background to the form worker (see /form-worker)
-// and shows the result in place. The worker address is in the form's data-endpoint.
+// Sends the offer form in the background to the form handler
+// and shows the result in place. The handler address is in the form's data-endpoint.
 (function () {
   var form = document.querySelector('form.offer');
   if (!form) return;

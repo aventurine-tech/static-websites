@@ -5,7 +5,7 @@ Static sites, one folder per domain. Each folder is the web root for that domain
 | Folder | Status |
 |---|---|
 | `pelete.md/` | Redesign draft (RO + RU). Not live yet. Form posts to the form worker. |
-| `landresource.md/` | Redesign draft (RO + RU). Not live yet. Form posts to the form worker. |
+| `landresource.md/` | Redesign draft (RO + RU). Not live yet. Form posts to the form handler on the server (`https://aventurine.tech/static-forms/`). |
 | `bestlab.md/` | Original Tilda design, kept as it was (RO + RU). Pages moved into folders named after their addresses (`ru/`, `instruiri/`, `termeni-si-conditii/` and so on) with relative links. The contact form is still drawn by the Tilda scripts; `js/bestlab-form.js` sends it to the form worker. Not live yet. |
 
 `deploy/static_preview.sh` puts a zipped site folder on the server's preview port (8088) without touching the live sites.
