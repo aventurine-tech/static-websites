@@ -134,13 +134,6 @@ section{padding:96px 0}
 .more{margin-top:auto;padding-top:8px;font-weight:700;color:var(--ember);display:inline-flex;gap:6px;align-items:center}
 .more svg{width:16px;height:16px}
 
-/* reviews */
-.reviews{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-.review{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:32px;margin:0}
-.review .stars{color:var(--gold);letter-spacing:3px;font-size:18px;margin-bottom:14px}
-.review blockquote{margin:0 0 20px;color:var(--ink-2)}
-.review figcaption{font-weight:800}
-
 /* contact */
 .contact{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
 .contact h2{font-size:clamp(30px,4vw,44px);margin:14px 0 14px}
@@ -183,7 +176,7 @@ footer a:hover{color:#fff}
   .tel span{display:none}
   .hero .wrap,.split,.band .wrap,.contact{grid-template-columns:1fr;gap:40px}
   .hero .wrap{padding-top:64px;padding-bottom:72px}
-  .products,.reviews{grid-template-columns:1fr}
+  .products{grid-template-columns:1fr}
   .grid-3,.news{grid-template-columns:1fr 1fr}
   .split .pic{aspect-ratio:16/10;order:-1}
 }
