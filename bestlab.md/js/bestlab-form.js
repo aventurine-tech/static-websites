@@ -3,7 +3,7 @@
 // over what happens when it is submitted, and adds the Cloudflare Turnstile check.
 (function () {
   var ENDPOINT = 'https://aventurine.tech/static-forms/';
-  var SITEKEY = '0x4AAAAAAGVUwIDya3U090BK';
+  var SITEKEY = '0x4AAAAAAGeHM0noiBVOKX2n';
   var me = document.currentScript;
   var lang = (me && me.getAttribute('data-lang')) || 'ro';
   var MSG = {
