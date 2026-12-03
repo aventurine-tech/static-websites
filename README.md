@@ -6,6 +6,7 @@ Static sites, one folder per domain. Each folder is the web root for that domain
 |---|---|
 | `pelete.md/` | Redesign draft (RO + RU). Not live yet. Form posts to the form worker. |
 | `landresource.md/` | Redesign draft (RO + RU). Not live yet. Form posts to the form worker. |
+| `bestlab.md/` | Redesign draft (RO + RU). Not live yet. Form posts to the form worker. Old page addresses are kept as folders (`ru/`, `instuiri/`, `termeni-si-conditii/` and so on). |
 
 `deploy/static_preview.sh` puts a zipped site folder on the server's preview port (8088) without touching the live sites.
 

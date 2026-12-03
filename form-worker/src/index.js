@@ -22,9 +22,17 @@ const SITES = {
     hosts: ['landresource.md', 'www.landresource.md', 'aventurine-tech.github.io'],
     color: '#1c9547',
   },
+  'bestlab.md': {
+    name: 'BestLab',
+    url: 'https://bestlab.md',
+    to: 'info@bestlab.md',
+    from: 'BestLab <website@bestlab.md>',
+    hosts: ['bestlab.md', 'www.bestlab.md', 'aventurine-tech.github.io'],
+    color: '#05a84b',
+  },
 };
 
-const LIMITS = { name: 120, phone: 40, email: 200, product: 120, quantity: 20, town: 120, message: 5000 };
+const LIMITS = { name: 120, company: 160, phone: 40, email: 200, product: 120, quantity: 20, town: 120, message: 5000 };
 
 /** Confirmation email sent to the visitor. It never repeats what they typed,
  *  so the form can't be used to send someone else arbitrary text. */
@@ -161,6 +169,7 @@ export default {
       `Mesaj din formularul de pe ${site.name}`,
       '',
       `Nume: ${oneLine(f.name)}`,
+      ...(f.company ? [`Companie: ${oneLine(f.company)}`] : []),
       `Telefon: ${oneLine(f.phone)}`,
       `Email: ${f.email || '-'}`,
       `Produs: ${oneLine(f.product) || '-'}`,
