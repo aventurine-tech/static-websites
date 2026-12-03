@@ -2,7 +2,7 @@
 // service. The form itself is still drawn by the Tilda scripts; this file only takes
 // over what happens when it is submitted, and adds the Cloudflare Turnstile check.
 (function () {
-  var ENDPOINT = 'https://static-forms.aventurine.workers.dev/';
+  var ENDPOINT = 'https://aventurine.tech/static-forms/';
   var SITEKEY = '0x4AAAAAAGVUwIDya3U090BK';
   var me = document.currentScript;
   var lang = (me && me.getAttribute('data-lang')) || 'ro';
