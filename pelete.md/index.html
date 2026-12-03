@@ -222,7 +222,10 @@
         <li><span class="ic"><svg><use href="#i-pin"/></svg></span><span><small>Adresă</small><b>mun. Chișinău, str. Valea Crucii 26</b></span></li>
       </ul>
     </div>
-    <form class="offer" action="#" method="post" onsubmit="return false">
+    <form class="offer" method="post" data-endpoint="" data-msg-sending="Se trimite…" data-msg-ok="Mulțumim! Am primit mesajul și revenim în cel mai scurt timp." data-msg-error="Mesajul nu a putut fi trimis. Te rugăm să ne suni la +373 611 56 004 sau să ne scrii la info@landresource.md.">
+      <input type="hidden" name="site" value="pelete.md">
+      <input type="hidden" name="lang" value="ro">
+      <div class="trap" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
       <div class="two">
         <label>Nume și prenume *<input name="name" required autocomplete="name"></label>
         <label>Telefon *<input name="phone" type="tel" required autocomplete="tel" placeholder="+373"></label>
@@ -233,6 +236,7 @@
       </div>
       <label>Mesajul tău<textarea name="message" placeholder="Cantitate, localitate, alte detalii"></textarea></label>
       <button class="btn btn-primary" type="submit">Trimite mesajul <svg><use href="#i-arrow"/></svg></button>
+      <p class="form-status" role="status" hidden></p>
       <span class="note">Îți răspundem în aceeași zi lucrătoare.</span>
     </form>
   </div>
@@ -248,5 +252,6 @@
   </div>
 </footer>
 
+<script src="js/form.js" defer></script>
 </body>
 </html>

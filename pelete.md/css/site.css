@@ -160,6 +160,12 @@ form.offer{background:#fff;border:1px solid var(--line);border-radius:24px;paddi
 .offer .note{font-size:13px;color:var(--muted);font-weight:500}
 .offer .btn{justify-content:center}
 
+.trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.form-status{padding:13px 16px;border-radius:12px;font-size:15px;font-weight:600;background:var(--paper);border:1.5px solid var(--line)}
+.form-status.ok{background:#e9f3e3;border-color:#bfd9b0;color:#2f5a1f}
+.form-status.error{background:#fdecea;border-color:#f3c2bc;color:#9c2b1e}
+.offer button:disabled{opacity:.6;cursor:wait}
+
 /* footer */
 footer{background:var(--char);color:rgba(255,255,255,.7);padding:44px 0;font-size:15px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:18px 32px;align-items:center;justify-content:space-between}
