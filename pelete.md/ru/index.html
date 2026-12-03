@@ -6,6 +6,16 @@
 <title>Pelete.md – ЭКО-пеллеты для эффективного отопления</title>
 <meta name="description" content="Пеллеты из 100% натуральных опилок, произведённые в Молдове. Класс A1 для дома и A3 для промышленных котельных. Быстрая доставка по всей стране.">
 <meta name="robots" content="noindex, nofollow"><!-- remove when the site goes live -->
+<link rel="canonical" href="https://pelete.md/ru/">
+<link rel="alternate" hreflang="ro" href="https://pelete.md/">
+<link rel="alternate" hreflang="ru" href="https://pelete.md/ru/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pelete.md – ЭКО-пеллеты для эффективного отопления">
+<meta property="og:description" content="Пеллеты из 100% натуральных опилок, произведённые в Молдове. Класс A1 для дома и A3 для промышленных котельных. Быстрая доставка по всей стране.">
+<meta property="og:url" content="https://pelete.md/ru/">
+<meta property="og:image" content="https://pelete.md/img/og.jpg">
+<meta name="theme-color" content="#17120f">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Pelete.md", "legalName": "Landresource SRL", "url": "https://pelete.md/", "telephone": "+37361156004", "email": "info@landresource.md", "image": "https://pelete.md/img/a1.webp", "address": {"@type": "PostalAddress", "streetAddress": "str. Valea Crucii 26", "addressLocality": "Chișinău", "postalCode": "MD-2072", "addressCountry": "MD"}, "areaServed": "MD"}</script>
 <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../css/site.css">
 </head>
@@ -29,15 +39,17 @@
   </defs>
 </svg>
 
+<div class="promo-strip"><a href="#oferte"><b>Бесплатная доставка</b> при заказе от 3 тонн <i>·</i> <b>−15%</b> при заказе от 5 тонн пеллет A1</a></div>
+
 <header class="site-head">
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Pelete.md"><svg style="color:#f2a33a"><use href="#i-flame"/></svg><b>pelete<span>.md</span></b></a>
     <nav class="nav" id="nav">
       <a href="#produse">Продукция</a>
+      <a href="#calculator">Калькулятор</a>
       <a href="#avantaje">Преимущества</a>
-      <a href="#de-ce">Почему пеллеты</a>
-      <a href="#despre-noi">О нас</a>
-      <a href="#noutati">Новости</a>
+      <a href="#oferte">Акции</a>
+      <a href="#intrebari">Вопросы</a>
       <a href="#contact">Контакты</a>
     </nav>
     <div class="head-right">
@@ -59,7 +71,7 @@
       <p class="lead">Натуральные решения для отопления с минимальным воздействием на окружающую среду. Произведено в Молдове из чистых опилок, без химических добавок.</p>
       <div class="cta">
         <a class="btn btn-primary" href="#contact">Запросить предложение <svg><use href="#i-arrow"/></svg></a>
-        <a class="btn btn-ghost" href="#produse">Смотреть продукцию</a>
+        <a class="btn btn-ghost" href="tel:+37361156004"><svg><use href="#i-phone"/></svg> Позвонить: +373 611 56 004</a>
       </div>
       <ul class="ticks">
         <li><svg><use href="#i-check"/></svg>100% натуральные опилки</li>
@@ -67,14 +79,14 @@
         <li><svg><use href="#i-check"/></svg>Бесплатная консультация</li>
       </ul>
     </div>
-    <aside class="equiv" aria-label="Сравнение пеллет и газа">
-      <small>Знаете ли вы?</small>
-      <div class="row">
-        <div><div class="n">2<sub>кг</sub></div><div class="u">пеллет A1</div></div>
-        <div class="eq">=</div>
-        <div><div class="n">1<sub>м³</sub></div><div class="u">природного газа</div></div>
-      </div>
-      <p>При небольших вложениях вы существенно снижаете расходы на отопление и больше не зависите от газа.</p>
+    <aside class="equiv calc" id="calculator" data-ton="т">
+      <small>Рассчитайте, сколько пеллет вам нужно</small>
+      <label class="calc-in"><span>Ваш расход газа за сезон</span><span class="calc-num"><input type="number" id="calc-gas" min="100" max="20000" step="100" value="1500" inputmode="numeric"> м³</span></label>
+      <input type="range" id="calc-range" min="300" max="10000" step="100" value="1500" aria-label="Ваш расход газа за сезон">
+      <div class="calc-out"><span class="n"><span id="calc-tons">3</span><sub>т</sub></span><span class="u">пеллет A1 на сезон</span></div>
+      <div class="calc-badges"><span id="calc-free" hidden>Бесплатная доставка</span><span id="calc-disc" hidden>−15% на A1</span></div>
+      <a class="btn btn-primary" href="#contact" id="calc-cta" data-label="Узнать цену на">Узнать цену на 3 т <svg><use href="#i-arrow"/></svg></a>
+      <p>Ориентировочный расчёт: 2 кг пеллет A1 заменяют примерно 1 м³ природного газа.</p>
     </aside>
   </div>
 </section>
@@ -99,7 +111,7 @@
             <tr><td>Влажность</td><td>5,3–9 %</td></tr>
             <tr><td>Применение</td><td>Автоматические бытовые котлы</td></tr>
           </table>
-          <a class="btn btn-primary" href="#contact">Заказать A1</a>
+          <a class="btn btn-primary" href="#contact" data-pick="0">Узнать цену на A1 <svg><use href="#i-arrow"/></svg></a>
         </div>
       </article>
       <article class="product">
@@ -114,7 +126,7 @@
             <tr><td>Влажность</td><td>8–10 %</td></tr>
             <tr><td>Применение</td><td>Промышленные котлы и котельные</td></tr>
           </table>
-          <a class="btn btn-primary" href="#contact">Заказать A3</a>
+          <a class="btn btn-primary" href="#contact" data-pick="1">Узнать цену на A3 <svg><use href="#i-arrow"/></svg></a>
         </div>
       </article>
     </div>
@@ -174,26 +186,28 @@
   </div>
 </section>
 
-<section id="noutati">
+<section id="oferte">
   <div class="wrap">
     <div class="sec-head">
-      <span class="eyebrow">Новости</span>
-      <h2>Предложения и новости о биотопливе</h2>
+      <span class="eyebrow">Акции</span>
+      <h2>Заказываете больше, платите меньше</h2>
+      <p>Акции учитываются автоматически при расчёте цены. Сообщите нужный объём, и мы пришлём предложение.</p>
     </div>
-    <div class="news">
-      <article class="card">
-        <div class="ph"><img src="../img/news1.webp" alt="" width="800" height="533" loading="lazy"></div>
-        <div class="body"><span class="pill">Акция</span><h3>Скидка 15% на пеллеты A1</h3><p>При заказе от 5 тонн пеллет A1 из опилок твёрдых пород древесины.</p><a class="more" href="#contact">Заказать сейчас <svg><use href="#i-arrow"/></svg></a></div>
-      </article>
-      <article class="card">
-        <div class="ph"><img src="../img/news2.webp" alt="" width="800" height="420" loading="lazy"></div>
-        <div class="body"><span class="pill g">Новости</span><h3>Молдова запускает национальную кампанию по продвижению биотоплива</h3><p>Правительство поддерживает переход на возобновляемую энергию и местных производителей биотоплива.</p><a class="more" href="https://point.md/ru/novosti/obschestvo/moldova-zapuskaet-natsional-nuiu-kampaniiu-po-prodvizheniiu-biotopliva/" target="_blank" rel="noopener">Читать далее <svg><use href="#i-arrow"/></svg></a></div>
-      </article>
-      <article class="card">
-        <div class="ph"><img src="../img/news3.webp" alt="" width="800" height="448" loading="lazy"></div>
-        <div class="body"><span class="pill">Сезон</span><h3>Подготовьтесь к зиме!</h3><p>Закажите пеллеты на холодный сезон уже сейчас и получите бесплатную доставку при заказе от 3 тонн.</p><a class="more" href="#contact">Запросить предложение <svg><use href="#i-arrow"/></svg></a></div>
-      </article>
+    <div class="offers">
+      <article class="offer-card hot"><span class="k">От 3 тонн</span><h3>Бесплатная доставка</h3><p>Закажите пеллеты на холодный сезон, и доставка в любую точку Молдовы будет за наш счёт.</p><a class="btn btn-primary" href="#contact">Запросить предложение <svg><use href="#i-arrow"/></svg></a></article>
+      <article class="offer-card hot"><span class="k">От 5 тонн A1</span><h3>Скидка 15%</h3><p>Для крупных заказов пеллет A1 из опилок твёрдых пород древесины.</p><a class="btn btn-primary" href="#contact" data-pick="0">Запросить предложение <svg><use href="#i-arrow"/></svg></a></article>
+      <article class="offer-card"><span class="k">Новости</span><h3>Молдова продвигает биотопливо</h3><p>Правительство поддерживает переход на возобновляемую энергию и местных производителей.</p><a class="more" href="https://point.md/ru/novosti/obschestvo/moldova-zapuskaet-natsional-nuiu-kampaniiu-po-prodvizheniiu-biotopliva/" target="_blank" rel="noopener">Читать на point.md <svg><use href="#i-arrow"/></svg></a></article>
     </div>
+  </div>
+</section>
+
+<section id="cum-comanzi">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Как заказать</span>
+      <h2>Три шага до тепла</h2>
+    </div>
+    <ol class="steps"><li><span class="num">1</span><h3>Отправляете заявку</h3><p>Заполняете форму или звоните нам. Сообщаете продукт, количество и населённый пункт.</p></li><li><span class="num">2</span><h3>Получаете предложение</h3><p>Мы отвечаем с ценой и сроком доставки. Консультация бесплатна.</p></li><li><span class="num">3</span><h3>Доставляем вам</h3><p>Привозим пеллеты по вашему адресу, в любую точку Молдовы.</p></li></ol>
   </div>
 </section>
 
@@ -210,7 +224,23 @@
   </div>
 </section>
 
-<section id="contact">
+<section id="intrebari">
+  <div class="wrap faq-wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Частые вопросы</span>
+      <h2>Что клиенты хотят знать перед заказом</h2>
+    </div>
+    <div class="faq">
+      <details><summary>Чем отличаются пеллеты A1 и A3?</summary><p>A1 сделаны на 100% из опилок твёрдых пород древесины, имеют теплотворную способность 19–20 МДж/кг и оставляют мало золы (0,35–2,7%). Они подходят для автоматических бытовых котлов. A3 состоят на 50% из древесных опилок и на 50% из растительных остатков, дают 17–18 МДж/кг и 2,7–4% золы и предназначены для промышленных котлов и котельных.</p></details>
+      <details><summary>Сколько пеллет нужно на сезон?</summary><p>Примерно 2 кг пеллет A1 заменяют 1 м³ природного газа. Введите свой расход газа в калькулятор выше, а мы бесплатно поможем подобрать нужный объём.</p></details>
+      <details><summary>Вы доставляете в мой населённый пункт?</summary><p>Да, мы доставляем по всей Молдове. При заказе от 3 тонн доставка бесплатная.</p></details>
+      <details><summary>Как хранить пеллеты?</summary><p>В сухом проветриваемом месте, защищённом от дождя и влаги, желательно на поддонах, а не прямо на земле. В сухости пеллеты сохраняют своё качество.</p></details>
+      <details><summary>Как узнать цену?</summary><p>Отправьте заявку через форму или позвоните нам. Цена зависит от продукта, количества и места доставки, а предложение вы получите в тот же рабочий день.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="alt">
   <div class="wrap contact">
     <div class="info">
       <span class="eyebrow">Контакты</span>
@@ -231,10 +261,14 @@
         <label>Телефон *<input name="phone" type="tel" required autocomplete="tel" placeholder="+373"></label>
       </div>
       <div class="two">
-        <label>Email<input name="email" type="email" autocomplete="email"></label>
         <label>Продукт<select name="product"><option>Пеллеты A1 (для дома)</option><option>Пеллеты A3 (промышленные)</option><option>Не уверен</option></select></label>
+        <label>Количество (тонн)<input name="quantity" inputmode="decimal" maxlength="20" placeholder="3"></label>
       </div>
-      <label>Ваше сообщение<textarea name="message" placeholder="Количество, населённый пункт, другие детали"></textarea></label>
+      <div class="two">
+        <label>Населённый пункт<input name="town" autocomplete="address-level2" maxlength="120"></label>
+        <label>Email<input name="email" type="email" autocomplete="email"></label>
+      </div>
+      <label>Ваше сообщение<textarea name="message" placeholder="Другие детали (необязательно)"></textarea></label>
       <button class="btn btn-primary" type="submit">Отправить сообщение <svg><use href="#i-arrow"/></svg></button>
       <div class="cf-turnstile" data-sitekey="0x4AAAAAAGVUwIDya3U090BK" data-theme="light" data-language="ru" data-size="flexible"></div>
       <p class="form-status" role="status" hidden></p>
@@ -248,11 +282,14 @@
 <footer>
   <div class="wrap">
     <a class="brand" href="#top"><svg style="color:#f2a33a"><use href="#i-flame"/></svg><b>pelete<span>.md</span></b></a>
-    <nav><a href="#produse">Продукция</a><a href="#avantaje">Преимущества</a><a href="#despre-noi">О нас</a><a href="#contact">Контакты</a></nav>
+    <nav><a href="#produse">Продукция</a><a href="#calculator">Калькулятор</a><a href="#oferte">Акции</a><a href="#intrebari">Вопросы</a><a href="#contact">Контакты</a></nav>
     <span>© 2026 Landresource SRL</span>
   </div>
 </footer>
 
+<div class="mbar"><a href="tel:+37361156004"><svg><use href="#i-phone"/></svg>Позвонить</a><a class="go" href="#contact">Запросить цену</a></div>
+
+<script src="../js/site.js" defer></script>
 <script src="../js/form.js" defer></script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </body>

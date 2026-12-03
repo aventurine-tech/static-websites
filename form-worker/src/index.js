@@ -24,7 +24,7 @@ const SITES = {
   },
 };
 
-const LIMITS = { name: 120, phone: 40, email: 200, product: 120, message: 5000 };
+const LIMITS = { name: 120, phone: 40, email: 200, product: 120, quantity: 20, town: 120, message: 5000 };
 
 /** Confirmation email sent to the visitor. It never repeats what they typed,
  *  so the form can't be used to send someone else arbitrary text. */
@@ -164,6 +164,8 @@ export default {
       `Telefon: ${oneLine(f.phone)}`,
       `Email: ${f.email || '-'}`,
       `Produs: ${oneLine(f.product) || '-'}`,
+      ...(f.quantity ? [`Cantitate (tone): ${oneLine(f.quantity)}`] : []),
+      ...(f.town ? [`Localitate: ${oneLine(f.town)}`] : []),
       `Limba site-ului: ${lang}`,
       '',
       f.message || '(fără mesaj)',
