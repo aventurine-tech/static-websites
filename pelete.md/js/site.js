@@ -9,6 +9,7 @@
     var range = document.getElementById('calc-range');
     var out = document.getElementById('calc-tons');
     var cta = document.getElementById('calc-cta');
+    var disc = document.getElementById('calc-disc');
     var ton = calc.getAttribute('data-ton');
     var arrow = cta.querySelector('svg');
     var tons = 3;
@@ -18,6 +19,7 @@
       tons = Math.round(gas * 2 / 100) / 10;
       var shown = String(tons).replace('.', ',');
       out.textContent = shown;
+      disc.hidden = tons < 20; // discounts of up to 15% start at 20 tons
       cta.textContent = cta.getAttribute('data-label') + ' ' + shown + ' ' + ton + ' ';
       cta.appendChild(arrow);
     };
