@@ -1,0 +1,12 @@
+{
+  "phones": [
+    "(+373) 79 845 275",
+    "(+373) 69 695 293",
+    "(+373) 69 062 167"
+  ],
+  "email": "info@bestlab.md",
+  "address_ro": "Republica Moldova, Chișinău, strada Valea Crucii 26, MD-2072.",
+  "address_ru": "Республика Молдова, Кишинев, ул. Валя Кручий 26, MD-2072.",
+  "hours_ro": "Luni – Vineri\nde la 7:30 până la 16:00\n(pauză 12:00–12:30)",
+  "hours_ru": "Понедельник – Пятница\nс 7:30 до 16:00\n(перерыв на обед с 12:00 до 12:30)"
+}

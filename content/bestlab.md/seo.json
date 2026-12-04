@@ -1,0 +1,26 @@
+{
+  "home": {
+    "title_ro": "BestLab – laborator independent de încercări, Chișinău",
+    "description_ro": "Cu o echipă experimentată de peste 40 de ani și metode variate de încercare, suntem partenerul de încredere pentru evaluarea și îmbunătățirea produselor dvs.",
+    "title_ru": "BestLab – независимая испытательная лаборатория, Кишинев",
+    "description_ru": "С опытной командой более 40 лет и различными методами тестирования, мы являемся надежным партнером для оценки и улучшения вашей продукции."
+  },
+  "courses": {
+    "title_ro": "Instruiri | BestLab",
+    "description_ro": "Instruirile și cursurile absolvite de personalul laboratorului de încercări BestLab.",
+    "title_ru": "Учебные курсы | BestLab",
+    "description_ru": "Обучение и курсы, пройденные сотрудниками испытательной лаборатории BestLab."
+  },
+  "terms": {
+    "title_ro": "Termeni și condiții | BestLab",
+    "description_ro": "Termenii și condițiile de utilizare a site-ului bestlab.md.",
+    "title_ru": "Условия и положения | BestLab",
+    "description_ru": "Условия и положения использования сайта bestlab.md."
+  },
+  "privacy": {
+    "title_ro": "Politica de confidențialitate | BestLab",
+    "description_ro": "Politica de confidențialitate a site-ului bestlab.md.",
+    "title_ru": "Политика конфиденциальности | BestLab",
+    "description_ru": "Политика конфиденциальности сайта bestlab.md."
+  }
+}

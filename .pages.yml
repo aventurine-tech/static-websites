@@ -11,6 +11,12 @@ media:
     label: "agosgreen.com: pictures"
     input: agosgreen.com/images/uploads
     output: /images/uploads
+  - name: bestlab-team
+    label: "bestlab.md: team photos"
+    input: bestlab.md/images/team
+    output: /images/team
+    categories: [image]
+    rename: safe
 content:
   - name: agosgreen-contacts
     label: "agosgreen.com: contact details"
@@ -508,6 +514,119 @@ content:
             label: Answer (Russian)
             type: text
 
+  - name: bestlab-contact
+    label: "bestlab.md: contact details and working hours"
+    type: file
+    path: content/bestlab.md/contact.json
+    fields:
+      - name: phones
+        label: Phone numbers
+        description: "As they should be shown, for example (+373) 79 845 275. Up to three numbers, shown at the bottom of every page."
+        type: string
+        list:
+          min: 1
+          max: 3
+      - name: email
+        label: Email shown on the site
+        description: "Only the address visitors see. Where the contact form messages are delivered is set separately."
+        type: string
+        required: true
+      - name: address_ro
+        label: Address (Romanian pages)
+        type: string
+        required: true
+      - name: address_ru
+        label: Address (Russian pages)
+        type: string
+        required: true
+      - name: hours_ro
+        label: Working hours (Romanian pages)
+        description: "Each line here is a line on the site. Three short lines fit best."
+        type: text
+        required: true
+      - name: hours_ru
+        label: Working hours (Russian pages)
+        description: "Each line here is a line on the site. Three short lines fit best."
+        type: text
+        required: true
+
+  - name: bestlab-team
+    label: "bestlab.md: team"
+    type: file
+    path: content/bestlab.md/team.json
+    fields:
+      - name: people
+        label: Team members
+        description: "One card per person in the Echipa section of the home pages, in this order. Three cards fill one row."
+        type: object
+        list:
+          min: 1
+          collapsible:
+            collapsed: true
+            summary: "{name_ro}"
+        fields:
+          - name: photo
+            label: Photo
+            description: "A square picture, about 360 x 360 px."
+            type: image
+            options:
+              media: bestlab-team
+          - name: name_ro
+            label: Name (Romanian)
+            type: string
+            required: true
+          - name: name_ru
+            label: Name (Russian)
+            description: "If empty, the Russian page shows the Romanian text. The same goes for the fields below."
+            type: string
+          - name: title_ro
+            label: Job title (Romanian)
+            type: string
+          - name: title_ru
+            label: Job title (Russian)
+            type: string
+          - name: text_ro
+            label: Text under the name (Romanian)
+            description: "Years of experience and type of tests. Each line here is a line on the card."
+            type: text
+          - name: text_ru
+            label: Text under the name (Russian)
+            type: text
+
+  - name: bestlab-courses
+    label: "bestlab.md: courses page (Instruiri / Курсы)"
+    type: file
+    path: content/bestlab.md/courses.json
+    fields:
+      - { name: text_ro, label: "Text (Romanian)", component: bestlab-page-text }
+      - { name: text_ru, label: "Text (Russian)", component: bestlab-page-text }
+
+  - name: bestlab-terms
+    label: "bestlab.md: terms and conditions"
+    type: file
+    path: content/bestlab.md/terms.json
+    fields:
+      - { name: text_ro, label: "Text (Romanian)", component: bestlab-page-text }
+      - { name: text_ru, label: "Text (Russian)", component: bestlab-page-text }
+
+  - name: bestlab-privacy
+    label: "bestlab.md: privacy policy"
+    type: file
+    path: content/bestlab.md/privacy.json
+    fields:
+      - { name: text_ro, label: "Text (Romanian)", component: bestlab-page-text }
+      - { name: text_ru, label: "Text (Russian)", component: bestlab-page-text }
+
+  - name: bestlab-seo
+    label: "bestlab.md: search and sharing texts"
+    type: file
+    path: content/bestlab.md/seo.json
+    fields:
+      - { name: home, label: "Home page", component: bestlab-seo-page }
+      - { name: courses, label: "Courses page (Instruiri / Курсы)", component: bestlab-seo-page }
+      - { name: terms, label: "Terms and conditions", component: bestlab-seo-page }
+      - { name: privacy, label: "Privacy policy", component: bestlab-seo-page }
+
 components:
   agosgreen-seo-page:
     type: object
@@ -520,5 +639,32 @@ components:
       - name: description
         label: Description
         description: "The grey text under the title in Google results. About 150 characters."
+        type: text
+        required: true
+  bestlab-page-text:
+    type: rich-text
+    description: "Any heading is shown as a green title directly above its text. Bold, italic, links and lists work; pictures and tables do not."
+    required: true
+    options:
+      media: false
+  bestlab-seo-page:
+    type: object
+    fields:
+      - name: title_ro
+        label: Title (Romanian)
+        description: "The blue line in Google results and the name of the browser tab. About 50 to 60 characters."
+        type: string
+        required: true
+      - name: description_ro
+        label: Description (Romanian)
+        description: "The grey text under the title in Google results, also shown when the link is shared. About 150 characters."
+        type: text
+        required: true
+      - name: title_ru
+        label: Title (Russian)
+        type: string
+        required: true
+      - name: description_ru
+        label: Description (Russian)
         type: text
         required: true

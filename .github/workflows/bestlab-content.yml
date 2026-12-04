@@ -1,0 +1,41 @@
+# When the content of bestlab.md is saved in Pages CMS, write it into the pages.
+name: bestlab.md content
+
+on:
+  push:
+    branches: [dev]
+    paths:
+      - content/bestlab.md/**
+      - content/apply_bestlab.py
+      - .github/workflows/bestlab-content.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bestlab-content
+  cancel-in-progress: false
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dev
+      - name: Write the content into the pages
+        run: python3 content/apply_bestlab.py
+      - name: Commit the updated pages
+        run: |
+          set -e
+          if git diff --quiet -- bestlab.md; then echo "Pages already match the content."; exit 0; fi
+          git config user.name "aventurine-tech"
+          git config user.email "312470499+aventurine-tech@users.noreply.github.com"
+          git add bestlab.md
+          git commit -q -m "bestlab.md: pages updated from the edited content"
+          for try in 1 2 3; do
+            if git push origin HEAD:dev; then exit 0; fi
+            git pull --rebase origin dev
+          done
+          exit 1

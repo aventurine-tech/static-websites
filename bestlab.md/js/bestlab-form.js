@@ -67,6 +67,16 @@
     if (refit) refit();
   }
 
+  // The phone and email in the error text come from the page footer, which is filled from
+  // the editable contact details, so the text never shows an old number.
+  function errorText() {
+    var tel = document.querySelector('a[href^="tel:"]'), mail = document.querySelector('a[href^="mailto:"]');
+    var t = MSG.error;
+    if (tel && tel.textContent.trim()) t = t.replace('(+373) 79 845 275', tel.textContent.trim());
+    if (mail && mail.textContent.trim()) t = t.replace('info@bestlab.md', mail.textContent.trim());
+    return t;
+  }
+
   function send() {
     if (busy) return;
     var inputs = form.querySelectorAll('.t-input-group .t-input');
@@ -98,7 +108,7 @@
       .then(function (result) {
         busy = false;
         if (window.turnstile) window.turnstile.reset(widget);
-        if (result !== 'ok') { say(MSG[result], true); return; }
+        if (result !== 'ok') { say(result === 'error' ? errorText() : MSG[result], true); return; }
         say('');
         form.reset();
         var box = form.querySelector('.t-form__inputsbox');

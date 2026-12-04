@@ -1,0 +1,31 @@
+{
+  "people": [
+    {
+      "photo": "/images/team/buzco-rodica.jpg",
+      "name_ro": "Buzco Rodica",
+      "name_ru": "Буско Родика",
+      "title_ro": "Șef laborator",
+      "title_ru": "Директор лаборатории",
+      "text_ro": "45 ani de experiență\nTip de încercări efectuate: Metode dimensionale, gravimetrice",
+      "text_ru": "45 лет опыта.\nВид проводимых исследований: Размерные, Гравиметрические."
+    },
+    {
+      "photo": "/images/team/carlig-jana.jpg",
+      "name_ro": "Cîrlig Jana",
+      "name_ru": "Кырлиг Яна",
+      "title_ro": "Inginer tehnologie chimică",
+      "title_ru": "Инженер химик-технолог",
+      "text_ro": "28 ani de experiență\nTip de încercări efectuate: Metode spectrometrice cu absorbție moleculară (UV-VIS), Gaz-cromatografice",
+      "text_ru": "28 лет опыта.\nВид проводимых исследований: Спектрометрические методы с молекулярным поглощением (UV-VIS), Газохроматографический."
+    },
+    {
+      "photo": "/images/team/scandevici-elena.jpg",
+      "name_ro": "Șcandevici Elena",
+      "name_ru": "Шкандевич Елена",
+      "title_ro": "Inginer tehnologie chimică",
+      "title_ru": "Инженер химик-технолог",
+      "text_ro": "26 ani de experiență\nTip de încercări efectuate: Metode gravimetrice, Metode de calcul, Spectrometrice cu infraroșu (IRND)",
+      "text_ru": "26 лет опыта.\nВид проводимых испытаний: Гравиметрические испытания, Расчетные методы. Инфракрасные спектрометрические методы (IRND)."
+    }
+  ]
+}
