@@ -87,3 +87,13 @@ html{scroll-padding-top:20px}
 @media screen and (max-width:959px){.ag-jobs__in{max-width:640px;padding:0 20px 60px}.ag-jobs__lead{font-size:22px}.ag-jobs__grid{grid-template-columns:repeat(2,1fr)}}
 @media screen and (max-width:639px){.ag-jobs__in{max-width:480px}.ag-job-pop__title{font-size:26px}.ag-job-pop__text{font-size:16px}}
 @media screen and (max-width:479px){.ag-jobs__lead{font-size:18px}.ag-jobs__grid{grid-template-columns:1fr}.ag-job-pop__in{padding-top:80px}}
+
+/* legal pages: the text comes from content/agosgreen.com/legal/*.md */
+.ag-legal{padding-top:1.55em;padding-top:1lh}
+.ag-legal p,.ag-legal ul,.ag-legal ol,.ag-legal table,.ag-legal h2{margin:0 0 1.55em;margin-bottom:1lh}
+.ag-legal h1,.ag-legal h2,.ag-legal h3,.ag-legal h4{font-size:inherit;line-height:inherit;font-weight:700;color:#007d44}
+.ag-legal h1,.ag-legal h3,.ag-legal h4{margin:0}
+.ag-legal ul,.ag-legal ol{padding-left:1.3em}
+.ag-legal a{color:#125939}
+.ag-legal strong{font-weight:700}
+.ag-legal>:last-child{margin-bottom:0}

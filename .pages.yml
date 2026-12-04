@@ -1,42 +1,167 @@
 # Pages CMS (https://app.pagescms.org): what can be edited in the browser.
 # Each entry points at a content file of one site in this repository.
+media:
+  - name: agosgreen-uploads
+    label: "agosgreen.com pictures"
+    input: agosgreen.com/images/uploads
+    output: /images/uploads
+
 content:
-  - name: agosgreen-jobs
-    label: "agosgreen.com: job vacancies"
-    type: file
-    path: agosgreen.com/data/jobs.json
-    fields:
-      - name: jobs
-        label: Vacancies
-        description: "The Careers section of agosgreen.com shows one card per vacancy. With no vacancies the list is hidden."
-        type: object
-        list:
-          collapsible:
-            collapsed: true
-            summary: "{title_ro}"
+  - name: agosgreen
+    label: agosgreen.com
+    type: group
+    items:
+      - name: agosgreen-contacts
+        label: "Contact details"
+        type: file
+        path: content/agosgreen.com/contacts.json
         fields:
-          - name: active
-            label: Shown on the site
-            type: boolean
-            default: true
-          - name: title_ro
-            label: Job title (Romanian)
+          - name: phone
+            label: Phone
+            description: "As it should be shown, for example +373 60-252-149. Shown on the home pages."
             type: string
             required: true
-          - name: title_en
-            label: Job title (English)
-            description: "If empty, the English page shows the Romanian text."
+          - name: email
+            label: Email shown on the site
+            description: "Only the address visitors see. Where the contact form messages are delivered is set separately."
             type: string
-          - name: summary_ro
-            label: Short text on the card (Romanian)
+            required: true
+          - name: address_ro
+            label: Address (Romanian pages)
             type: text
-          - name: summary_en
-            label: Short text on the card (English)
+            required: true
+          - name: address_en
+            label: Address (English pages)
             type: text
-          - name: details_ro
-            label: Details (Romanian)
-            description: "Opens with the button on the card. An empty line starts a new paragraph; a line starting with - becomes a list item."
-            type: text
-          - name: details_en
-            label: Details (English)
-            type: text
+            required: true
+          - name: instagram
+            label: Instagram link
+            description: "Full link, starting with https://"
+            type: string
+            required: true
+          - name: facebook
+            label: Facebook link
+            description: "Full link, starting with https://"
+            type: string
+            required: true
+
+      - name: agosgreen-seo
+        label: "Search and sharing texts"
+        type: file
+        path: content/agosgreen.com/seo.json
+        fields:
+          - name: share_image
+            label: Picture for shared links
+            description: "Shown when a link to the site is shared (Facebook, WhatsApp, Viber). Best size 1200 x 630 px, JPG. Empty = the standard picture."
+            type: image
+            options:
+              media: agosgreen-uploads
+          - { name: home_ro, label: "Home page (Romanian)", component: agosgreen-seo-page }
+          - { name: home_en, label: "Home page (English)", component: agosgreen-seo-page }
+          - { name: privacy_ro, label: "Politica de confidențialitate", component: agosgreen-seo-page }
+          - { name: privacy_en, label: "Privacy policy", component: agosgreen-seo-page }
+          - { name: terms_ro, label: "Termeni și condiții", component: agosgreen-seo-page }
+          - { name: terms_en, label: "Terms and conditions", component: agosgreen-seo-page }
+
+      - name: agosgreen-privacy-ro
+        label: "Politica de confidențialitate (Romanian)"
+        type: file
+        path: content/agosgreen.com/legal/privacy-ro.md
+        fields:
+          - name: body
+            label: Text
+            description: "Heading 2 = a heading with an empty line under it. Heading 3 = a heading directly above its text."
+            type: rich-text
+            options:
+              media: false
+
+      - name: agosgreen-privacy-en
+        label: "Privacy policy (English)"
+        type: file
+        path: content/agosgreen.com/legal/privacy-en.md
+        fields:
+          - name: body
+            label: Text
+            description: "Heading 2 = a heading with an empty line under it. Heading 3 = a heading directly above its text."
+            type: rich-text
+            options:
+              media: false
+
+      - name: agosgreen-terms-ro
+        label: "Termeni și condiții (Romanian)"
+        type: file
+        path: content/agosgreen.com/legal/terms-ro.md
+        fields:
+          - name: body
+            label: Text
+            description: "Heading 2 = a heading with an empty line under it. Heading 3 = a heading directly above its text."
+            type: rich-text
+            options:
+              media: false
+
+      - name: agosgreen-terms-en
+        label: "Terms and conditions (English)"
+        type: file
+        path: content/agosgreen.com/legal/terms-en.md
+        fields:
+          - name: body
+            label: Text
+            description: "Heading 2 = a heading with an empty line under it. Heading 3 = a heading directly above its text."
+            type: rich-text
+            options:
+              media: false
+
+      - name: agosgreen-jobs
+        label: "Job vacancies"
+        type: file
+        path: agosgreen.com/data/jobs.json
+        fields:
+          - name: jobs
+            label: Vacancies
+            description: "The Careers section of agosgreen.com shows one card per vacancy. With no vacancies the list is hidden."
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{title_ro}"
+            fields:
+              - name: active
+                label: Shown on the site
+                type: boolean
+                default: true
+              - name: title_ro
+                label: Job title (Romanian)
+                type: string
+                required: true
+              - name: title_en
+                label: Job title (English)
+                description: "If empty, the English page shows the Romanian text."
+                type: string
+              - name: summary_ro
+                label: Short text on the card (Romanian)
+                type: text
+              - name: summary_en
+                label: Short text on the card (English)
+                type: text
+              - name: details_ro
+                label: Details (Romanian)
+                description: "Opens with the button on the card. An empty line starts a new paragraph; a line starting with - becomes a list item."
+                type: text
+              - name: details_en
+                label: Details (English)
+                type: text
+
+components:
+  agosgreen-seo-page:
+    type: object
+    fields:
+      - name: title
+        label: Title
+        description: "The blue line in Google results and the name of the browser tab. About 50 to 60 characters."
+        type: string
+        required: true
+      - name: description
+        label: Description
+        description: "The grey text under the title in Google results. About 150 characters."
+        type: text
+        required: true

@@ -1,0 +1,40 @@
+# When the content of agosgreen.com is saved in Pages CMS, write it into the pages.
+name: agosgreen.com content
+
+on:
+  push:
+    branches: [dev]
+    paths:
+      - content/agosgreen.com/**
+      - content/apply_agosgreen.py
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: agosgreen-content
+  cancel-in-progress: false
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dev
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install markdown==3.7
+      - name: Write the content into the pages
+        run: python3 content/apply_agosgreen.py
+      - name: Commit the updated pages
+        run: |
+          if git diff --quiet -- agosgreen.com; then echo "Pages already match the content."; exit 0; fi
+          git config user.name "aventurine-tech"
+          git config user.email "312470499+aventurine-tech@users.noreply.github.com"
+          git add agosgreen.com
+          git commit -m "agosgreen.com: pages updated from the edited content"
+          git pull --rebase origin dev
+          git push origin HEAD:dev
