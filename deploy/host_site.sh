@@ -101,6 +101,8 @@ HAD_LINK=0; [ -L "$ENABLED" ] && HAD_LINK=1
 
 mkdir -p "$NGINX/snippets" "$NGINX/sites-available" "$NGINX/sites-enabled"
 sed -e "s|__DOMAIN__|$DOMAIN|g" -e "s|__ROOT__|$ROOT|g" "$HERE/static-site-files.conf.template" > "$SNIPPET"
+# rules that only this site has (old addresses, its own 404 page), if any
+if [ -f "$HERE/sites/$DOMAIN.conf" ]; then { echo; cat "$HERE/sites/$DOMAIN.conf"; } >> "$SNIPPET"; fi
 sed -e "s|__DOMAIN__|$DOMAIN|g" -e "s|__ROOT__|$ROOT|g" -e "s|__CERT_DIR__|$CERT_DIR|g" \
     "$HERE/static-site.conf.template" > "$AVAIL"
 ln -sfn "$AVAIL" "$ENABLED"
