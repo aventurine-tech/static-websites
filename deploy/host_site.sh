@@ -1,8 +1,10 @@
 #!/bin/bash
 # Serves one site of this repository from this server, on its own domain.
 #
-#   bash host_site.sh pelete.md           # step 1: put the site on the server (HTTP), safe before DNS is changed
-#   bash host_site.sh pelete.md --tls     # step 2: after DNS points here, get the certificate and switch to HTTPS
+#   bash host_site.sh pelete.md           # step 1: put the site on the server, safe before DNS is changed.
+#                                         #         HTTPS works at once with a temporary self-signed certificate,
+#                                         #         which is enough behind Cloudflare in "Full" or "Flexible" mode.
+#   bash host_site.sh pelete.md --tls     # step 2: after DNS points here, get the Let's Encrypt certificate
 #   bash host_site.sh pelete.md --remove  # take the site off this server again
 #
 # Run it again at any time: it pulls the newest files and re-installs the nginx config.
@@ -10,6 +12,7 @@
 #   /opt/static-websites                              a clone of this repository (branch dev)
 #   /etc/nginx/sites-available/static-<domain>.conf   and its link in sites-enabled
 #   /etc/nginx/snippets/static-site-<domain>.conf
+#   /etc/nginx/ssl/static-<domain>/                   the temporary certificate
 #   /etc/letsencrypt                                  (only with --tls, one new certificate)
 # The Django sites and their nginx files are not changed. If nginx rejects the new
 # config, the previous files are put back and nginx is not reloaded.
@@ -37,6 +40,7 @@ reload_nginx() { if [ -n "${NO_RELOAD:-}" ]; then echo "(reload skipped)"; else 
 
 if [ "$MODE" = "--remove" ]; then
   rm -f "$ENABLED" "$AVAIL" "$SNIPPET"
+  rm -rf "$NGINX/ssl/static-$DOMAIN"
   nginx -t 2>&1 | tail -n 2
   reload_nginx
   echo "$DOMAIN is no longer served from this server. The clone in $CLONE and any certificate were left in place."
@@ -53,7 +57,12 @@ fi
 if [ -d "$CLONE/.git" ]; then
   git -C "$CLONE" fetch --quiet origin "$BRANCH"
   git -C "$CLONE" checkout --quiet "$BRANCH"
+  BEFORE="$(git -C "$CLONE" rev-parse HEAD)"
   git -C "$CLONE" merge --quiet --ff-only "origin/$BRANCH"
+  # the pull may have brought a newer version of this script: start again with it
+  if [ "$BEFORE" != "$(git -C "$CLONE" rev-parse HEAD)" ] && [ -z "${HOST_SITE_RESTARTED:-}" ]; then
+    HOST_SITE_RESTARTED=1 exec bash "$CLONE/deploy/host_site.sh" "$@"
+  fi
 else
   git clone --quiet --branch "$BRANCH" "$REPO_URL" "$CLONE"
 fi
@@ -66,13 +75,25 @@ echo "Files: $ROOT at commit $(git -C "$CLONE" log -1 --format='%h %s')"
 CERT="$LE/live/$DOMAIN/fullchain.pem"
 if [ "$MODE" = "--tls" ] && [ ! -f "$CERT" ]; then
   [ -f "$ENABLED" ] || { echo "ERROR: run step 1 first: bash host_site.sh $DOMAIN"; exit 1; }
+  if ! grep -q acme-challenge "$AVAIL" 2>/dev/null; then echo "ERROR: run step 1 again first: bash host_site.sh $DOMAIN"; exit 1; fi
   mkdir -p "$WEBROOT"
   certbot certonly --webroot -w "$WEBROOT" -d "$DOMAIN" -d "www.$DOMAIN" --non-interactive --agree-tos --keep-until-expiring \
-    || { echo; echo "ERROR: no certificate. Check that $DOMAIN and www.$DOMAIN both point to this server, then run this again."; echo "The site keeps working over HTTP as before."; exit 1; }
+    || { echo; echo "ERROR: no certificate. Check that $DOMAIN and www.$DOMAIN both point to this server, then run this again."; echo "The site keeps working as before, with the temporary certificate."; exit 1; }
 fi
 
 # 3. nginx config, with a way back if nginx does not accept it
-if [ -f "$CERT" ]; then KEEP=HTTPS; else KEEP=HTTP_ONLY; fi
+if [ -f "$CERT" ]; then
+  CERT_DIR="$LE/live/$DOMAIN"
+else
+  CERT_DIR="$NGINX/ssl/static-$DOMAIN"
+  if [ ! -f "$CERT_DIR/fullchain.pem" ]; then
+    mkdir -p "$CERT_DIR"; chmod 700 "$CERT_DIR"
+    openssl req -x509 -newkey rsa:2048 -nodes -days 3650 -subj "/CN=$DOMAIN" \
+      -addext "subjectAltName=DNS:$DOMAIN,DNS:www.$DOMAIN" \
+      -keyout "$CERT_DIR/privkey.pem" -out "$CERT_DIR/fullchain.pem" 2>/dev/null
+    chmod 600 "$CERT_DIR/privkey.pem"
+  fi
+fi
 HERE="$CLONE/deploy/nginx"
 BAK="$(mktemp -d)"
 for f in "$AVAIL" "$SNIPPET"; do [ -f "$f" ] && cp -p "$f" "$BAK/"; done
@@ -80,7 +101,7 @@ HAD_LINK=0; [ -L "$ENABLED" ] && HAD_LINK=1
 
 mkdir -p "$NGINX/snippets" "$NGINX/sites-available" "$NGINX/sites-enabled"
 sed -e "s|__DOMAIN__|$DOMAIN|g" -e "s|__ROOT__|$ROOT|g" "$HERE/static-site-files.conf.template" > "$SNIPPET"
-sed -e "s|^#$KEEP#||" -e '/^#HTTPS\{0,1\}[A-Z_]*#/d' -e "s|__DOMAIN__|$DOMAIN|g" -e "s|__ROOT__|$ROOT|g" \
+sed -e "s|__DOMAIN__|$DOMAIN|g" -e "s|__ROOT__|$ROOT|g" -e "s|__CERT_DIR__|$CERT_DIR|g" \
     "$HERE/static-site.conf.template" > "$AVAIL"
 ln -sfn "$AVAIL" "$ENABLED"
 
@@ -99,27 +120,27 @@ reload_nginx
 rm -rf "$BAK"
 
 # 4. Check, asking this server directly (works before DNS is changed)
-check() { # scheme path
-  curl -s -k --noproxy '*' -o /tmp/host_site_body -w '%{http_code}' --resolve "$DOMAIN:80:127.0.0.1" --resolve "$DOMAIN:443:127.0.0.1" "$1://$DOMAIN$2" || true
+check() { # url [extra curl options]
+  local url="$1"; shift
+  curl -s -k --noproxy '*' -o /tmp/host_site_body -w '%{http_code}' --resolve "$DOMAIN:80:127.0.0.1" --resolve "$DOMAIN:443:127.0.0.1" "$@" "$url" || true
 }
-if [ "$KEEP" = HTTPS ]; then SCHEME=https; else SCHEME=http; fi
 if [ -z "${NO_RELOAD:-}" ]; then
-  CODE="$(check "$SCHEME" /)"
-  echo "Local check: $SCHEME://$DOMAIN/ answers HTTP $CODE"
+  sleep 2   # give nginx a moment to switch to the new config
+  CODE="$(check "https://$DOMAIN/")"
+  echo "Local check: https://$DOMAIN/ answers HTTP $CODE"
   if grep -qi 'name="robots" content="noindex' /tmp/host_site_body 2>/dev/null; then
     echo "WARNING: the home page still carries a noindex tag, search engines will skip it."
   fi
+  echo "Local check: http://$DOMAIN/ as passed on by Cloudflare answers HTTP $(check "http://$DOMAIN/" -H 'X-Forwarded-Proto: https')"
   rm -f /tmp/host_site_body
 fi
 
 MYIP="$(hostname -I 2>/dev/null | awk '{print $1}')"
 DNSIP="$(getent ahostsv4 "$DOMAIN" 2>/dev/null | awk 'NR==1{print $1}')"
 echo "DNS: $DOMAIN points to ${DNSIP:-nothing}; this server is ${MYIP:-unknown}."
-if [ "$KEEP" = HTTPS ]; then
-  echo "Done: $DOMAIN is served over HTTPS from this server."
-elif [ "$DNSIP" = "$MYIP" ]; then
-  echo "Next: bash $CLONE/deploy/host_site.sh $DOMAIN --tls"
+if [ -f "$CERT" ]; then
+  echo "Done: $DOMAIN is served from this server with its Let's Encrypt certificate."
 else
-  echo "Ready over HTTP. Next: point $DOMAIN and www.$DOMAIN to this server, then run:"
+  echo "Ready, with a temporary certificate. Next: point $DOMAIN and www.$DOMAIN to this server, then run:"
   echo "  bash $CLONE/deploy/host_site.sh $DOMAIN --tls"
 fi

@@ -15,7 +15,9 @@ Static sites, one folder per domain. Each folder is the web root for that domain
 `deploy/host_site.sh <domain>` serves one folder of this repository on its own domain from the server
 that also runs the Django sites: a clone in `/opt/static-websites` (branch `dev`) and one nginx file per
 domain, made from the templates in `deploy/nginx/`. Step 1 (`bash host_site.sh pelete.md`) works before
-DNS is changed; step 2 (`--tls`) gets the certificate once the domain points to the server. To publish
+DNS is changed and already answers over HTTPS with a temporary self-signed certificate, which is enough
+behind Cloudflare in Full or Flexible mode; step 2 (`--tls`) gets the Let's Encrypt certificate once the
+domain points to the server. To publish
 later changes, run the script for that domain again (it pulls the newest files). On the real domain nginx
 takes the `noindex` tag out of the pages, so the preview copy stays hidden from search engines while the
 live site is indexed.

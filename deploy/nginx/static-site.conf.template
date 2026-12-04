@@ -1,4 +1,4 @@
-# Template for one static site. deploy/host_site.sh fills in __DOMAIN__ and __ROOT__
+# Template for one static site. deploy/host_site.sh fills in __DOMAIN__, __ROOT__ and __CERT_DIR__
 # and installs the result as /etc/nginx/sites-available/static-__DOMAIN__.conf
 # Do not edit the installed copy: change this template and run host_site.sh again.
 
@@ -8,39 +8,44 @@ server {
 
     server_name __DOMAIN__ www.__DOMAIN__;
 
+    # Plain HTTP goes to HTTPS, except the certificate check and requests that a proxy
+    # in front (Cloudflare) already received over HTTPS and passes on over HTTP.
+    set $to_https 1;
+    if ($http_x_forwarded_proto = "https") { set $to_https 0; }
+    if ($uri ~ "^/\.well-known/acme-challenge/") { set $to_https 0; }
+    if ($to_https) { return 301 https://__DOMAIN__$request_uri; }
+
     location ^~ /.well-known/acme-challenge/ {
         root /var/www/certbot;
         default_type "text/plain";
         try_files $uri =404;
     }
 
-#HTTP_ONLY#    include snippets/static-site-__DOMAIN__.conf;
-#HTTPS#    location / {
-#HTTPS#        return 301 https://__DOMAIN__$request_uri;
-#HTTPS#    }
+    include snippets/static-site-__DOMAIN__.conf;
 }
 
-#HTTPS#server {
-#HTTPS#    listen 443 ssl http2;
-#HTTPS#    listen [::]:443 ssl http2;
-#HTTPS#
-#HTTPS#    server_name __DOMAIN__ www.__DOMAIN__;
-#HTTPS#
-#HTTPS#    # one address per site
-#HTTPS#    if ($host = www.__DOMAIN__) { return 301 https://__DOMAIN__$request_uri; }
-#HTTPS#
-#HTTPS#    ssl_certificate /etc/letsencrypt/live/__DOMAIN__/fullchain.pem;
-#HTTPS#    ssl_certificate_key /etc/letsencrypt/live/__DOMAIN__/privkey.pem;
-#HTTPS#    include /etc/letsencrypt/options-ssl-nginx.conf;
-#HTTPS#    ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem;
-#HTTPS#
-#HTTPS#    add_header Strict-Transport-Security "max-age=86400" always;
-#HTTPS#
-#HTTPS#    location ^~ /.well-known/acme-challenge/ {
-#HTTPS#        root /var/www/certbot;
-#HTTPS#        default_type "text/plain";
-#HTTPS#        try_files $uri =404;
-#HTTPS#    }
-#HTTPS#
-#HTTPS#    include snippets/static-site-__DOMAIN__.conf;
-#HTTPS#}
+server {
+    listen 443 ssl http2;
+    listen [::]:443 ssl http2;
+
+    server_name __DOMAIN__ www.__DOMAIN__;
+
+    # one address per site
+    if ($host = www.__DOMAIN__) { return 301 https://__DOMAIN__$request_uri; }
+
+    # Let's Encrypt certificate once "host_site.sh <domain> --tls" has run,
+    # until then a temporary self-signed one made by host_site.sh.
+    ssl_certificate __CERT_DIR__/fullchain.pem;
+    ssl_certificate_key __CERT_DIR__/privkey.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
+
+    add_header Strict-Transport-Security "max-age=86400" always;
+
+    location ^~ /.well-known/acme-challenge/ {
+        root /var/www/certbot;
+        default_type "text/plain";
+        try_files $uri =404;
+    }
+
+    include snippets/static-site-__DOMAIN__.conf;
+}
