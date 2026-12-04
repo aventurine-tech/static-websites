@@ -40,3 +40,119 @@ content:
           - name: details_en
             label: Details (English)
             type: text
+
+  - name: ernocom-contact
+    label: "ernocom.md: contact details"
+    type: file
+    path: content/ernocom.md/contact.json
+    fields:
+      - name: phone
+        label: Phone
+        description: "Shown in the contact section, the footer and the call button on phones. Example: 068 767 579"
+        type: string
+        required: true
+      - name: email
+        label: Email shown on the site
+        description: "Only what visitors see. Where the form messages are delivered is set on the server."
+        type: string
+        required: true
+      - name: address_ro
+        label: Address (Romanian)
+        type: string
+        required: true
+      - name: address_ru
+        label: Address (Russian)
+        description: "If empty, the Russian page shows the Romanian text."
+        type: string
+
+  - name: ernocom-faq
+    label: "ernocom.md: frequently asked questions"
+    type: file
+    path: content/ernocom.md/faq.json
+    fields:
+      - name: items
+        label: Questions
+        description: "Shown in this order. The first one is open when the page loads."
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{q_ro}"
+        fields:
+          - name: q_ro
+            label: Question (Romanian)
+            type: string
+            required: true
+          - name: a_ro
+            label: Answer (Romanian)
+            type: text
+            required: true
+          - name: q_ru
+            label: Question (Russian)
+            description: "If empty, the Russian page shows the Romanian text."
+            type: string
+          - name: a_ru
+            label: Answer (Russian)
+            type: text
+
+  - name: ernocom-laws
+    label: "ernocom.md: legislation"
+    type: file
+    path: content/ernocom.md/laws.json
+    fields:
+      - name: items
+        label: Normative acts
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{label_ro}: {title_ro}"
+        fields:
+          - name: label_ro
+            label: Type, number and date (Romanian)
+            description: "Example: Lege Nr. 108 din 27-05-2016"
+            type: string
+            required: true
+          - name: title_ro
+            label: Title (Romanian)
+            type: string
+            required: true
+          - name: text_ro
+            label: Short description (Romanian)
+            type: text
+          - name: label_ru
+            label: Type, number and date (Russian)
+            description: "If a Russian field is empty, the Russian page shows the Romanian text."
+            type: string
+          - name: title_ru
+            label: Title (Russian)
+            type: string
+          - name: text_ru
+            label: Short description (Russian)
+            type: text
+          - name: link
+            label: Link to the official text
+            description: "Optional. A full address starting with https://. The title then becomes a link."
+            type: string
+
+  - name: ernocom-seo
+    label: "ernocom.md: search and share texts"
+    type: file
+    path: content/ernocom.md/seo.json
+    fields:
+      - name: title_ro
+        label: Page title (Romanian)
+        description: "Shown in the browser tab and as the blue line in Google. Best under 60 characters."
+        type: string
+        required: true
+      - name: description_ro
+        label: Description (Romanian)
+        description: "The grey text under the title in Google and in shared links. Best under 160 characters."
+        type: text
+        required: true
+      - name: title_ru
+        label: Page title (Russian)
+        type: string
+      - name: description_ru
+        label: Description (Russian)
+        type: text
