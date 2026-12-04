@@ -1,0 +1,25 @@
+{
+  "offers": [
+    {
+      "active": true,
+      "label_ro": "Peste 3 tone",
+      "title_ro": "Transport gratuit",
+      "text_ro": "Comandă peleții pentru sezonul rece și livrarea este din partea noastră, oriunde în Moldova.",
+      "label_ru": "От 3 тонн",
+      "title_ru": "Бесплатная доставка",
+      "text_ru": "Закажите пеллеты на холодный сезон, и доставка в любую точку Молдовы будет за наш счёт."
+    },
+    {
+      "active": true,
+      "label_ro": "De la 20 de tone",
+      "title_ro": "Reduceri până la 15%",
+      "text_ro": "Pentru comenzi mari de peleți. Cu cât cantitatea este mai mare, cu atât prețul pe tonă este mai bun.",
+      "label_ru": "От 20 тонн",
+      "title_ru": "Скидки до 15%",
+      "text_ru": "Для крупных заказов пеллет. Чем больше объём, тем выгоднее цена за тонну."
+    }
+  ],
+  "calc_discount_from": 20,
+  "calc_badge_ro": "Reducere de până la 15%",
+  "calc_badge_ru": "Скидка до 15%"
+}

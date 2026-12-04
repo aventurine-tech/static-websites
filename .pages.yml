@@ -268,6 +268,7 @@ content:
         label: Description (Russian)
         type: text
 
+<<<<<<< Updated upstream
   - name: tutunmoldova-news
     label: "tutunmoldova.md: news"
     type: file
@@ -276,16 +277,67 @@ content:
       - name: news
         label: News
         description: "The News section of tutunmoldova.md shows one card per item, newest first. With no news the section and its menu link are hidden."
+=======
+  - name: pelete-contact
+    label: "pelete.md: contact details"
+    type: file
+    path: content/pelete.md/contact.json
+    fields:
+      - name: phone
+        label: Phone
+        description: "Shown in the header, the contact section, the footer and the call buttons. Example: +373 611 56 004"
+        type: string
+        required: true
+      - name: email
+        label: Email shown on the site
+        description: "Only what visitors see. Where the form messages are delivered is set on the server."
+        type: string
+        required: true
+      - name: postcode
+        label: Post code
+        description: "Shown in front of the address in the About section. Example: MD-2072"
+        type: string
+      - name: address_ro
+        label: Address (Romanian)
+        type: string
+        required: true
+      - name: address_ru
+        label: Address (Russian)
+        description: "If empty, the Russian page shows the Romanian text."
+        type: string
+      - name: hours_ro
+        label: Working hours (Romanian)
+        description: "Optional. Example: Luni - Vineri, 9:00 - 18:00. Left empty, no working hours are shown."
+        type: string
+      - name: hours_ru
+        label: Working hours (Russian)
+        description: "If empty, the Russian page shows the Romanian text."
+        type: string
+
+  - name: pelete-offers
+    label: "pelete.md: offers"
+    type: file
+    path: content/pelete.md/offers.json
+    fields:
+      - name: offers
+        label: Offer cards
+        description: "The dark cards in the Offers section, in this order. The news card after them is not edited here. Two cards fit best next to it."
+>>>>>>> Stashed changes
         type: object
         list:
           collapsible:
             collapsed: true
+<<<<<<< Updated upstream
             summary: "{date} {title_ro}"
+=======
+            summary: "{title_ro}"
+>>>>>>> Stashed changes
         fields:
           - name: active
             label: Shown on the site
             type: boolean
             default: true
+<<<<<<< Updated upstream
           - name: date
             label: Date
             type: date
@@ -319,10 +371,78 @@ content:
       - name: members
         label: Founding members
         description: "One card per member, in this order."
+=======
+          - name: label_ro
+            label: Small label (Romanian)
+            description: "The condition, in a few words. Example: Peste 3 tone"
+            type: string
+          - name: title_ro
+            label: Title (Romanian)
+            description: "Keep it short. Example: Transport gratuit"
+            type: string
+            required: true
+          - name: text_ro
+            label: Text (Romanian)
+            type: text
+          - name: label_ru
+            label: Small label (Russian)
+            type: string
+          - name: title_ru
+            label: Title (Russian)
+            description: "If a Russian field is empty, the Russian page shows the Romanian text."
+            type: string
+          - name: text_ru
+            label: Text (Russian)
+            type: text
+      - name: calc_discount_from
+        label: "Calculator: show the discount badge from (tons)"
+        description: "When the calculator result reaches this many tons, the badge below appears. 0 hides the badge."
+        type: number
+        default: 20
+      - name: calc_badge_ro
+        label: "Calculator: badge text (Romanian)"
+        description: "Example: Reducere de până la 15%"
+        type: string
+      - name: calc_badge_ru
+        label: "Calculator: badge text (Russian)"
+        type: string
+
+  - name: pelete-prices
+    label: "pelete.md: prices"
+    type: file
+    path: content/pelete.md/prices.json
+    fields:
+      - name: a1
+        label: "Pellets A1: price per ton, in lei"
+        description: "Only the number, for example 4500. Left empty, the card shows no price and the button says \"Cere prețul\"."
+        type: string
+      - name: a3
+        label: "Pellets A3: price per ton, in lei"
+        description: "Only the number. Left empty, the card shows no price."
+        type: string
+      - name: note_ro
+        label: Small note under the price (Romanian)
+        description: "Optional. Example: preț cu TVA, fără transport"
+        type: string
+      - name: note_ru
+        label: Small note under the price (Russian)
+        description: "If empty, the Russian page shows the Romanian text."
+        type: string
+
+  - name: pelete-faq
+    label: "pelete.md: frequently asked questions"
+    type: file
+    path: content/pelete.md/faq.json
+    fields:
+      - name: items
+        label: Questions
+        description: "Shown in this order. Two answers mention the offers (free transport, discounts): keep them in step with the offers."
+>>>>>>> Stashed changes
         type: object
         list:
           collapsible:
             collapsed: true
+<<<<<<< Updated upstream
             summary: "{name}"
         fields:
           - name: name
@@ -381,3 +501,22 @@ components:
         description: "The grey text under the title in Google results. About 150 characters."
         type: text
         required: true
+=======
+            summary: "{q_ro}"
+        fields:
+          - name: q_ro
+            label: Question (Romanian)
+            type: string
+            required: true
+          - name: a_ro
+            label: Answer (Romanian)
+            type: text
+            required: true
+          - name: q_ru
+            label: Question (Russian)
+            description: "If a Russian field is empty, the Russian page shows the Romanian text."
+            type: string
+          - name: a_ru
+            label: Answer (Russian)
+            type: text
+>>>>>>> Stashed changes
