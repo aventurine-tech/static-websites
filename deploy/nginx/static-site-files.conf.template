@@ -1,0 +1,37 @@
+# How the files of one static site are served. Shared by its HTTP and HTTPS server blocks.
+# Installed by deploy/host_site.sh as /etc/nginx/snippets/static-site-__DOMAIN__.conf
+
+root __ROOT__;
+index index.html;
+charset utf-8;
+
+add_header X-Content-Type-Options "nosniff" always;
+add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+
+gzip on;
+gzip_types text/css application/javascript application/json image/svg+xml text/plain application/xml;
+
+# The pages in the repository carry a "noindex" tag so that the preview copy stays out
+# of search engines. On the real domain the tag is taken out as the page is sent.
+sub_filter '<meta name="robots" content="noindex, nofollow">' '';
+sub_filter_once on;
+
+# bots probing for PHP, hidden files, and files that belong to the old hosting
+location ~* \.php$ { return 404; }
+location ~ /\.(?!well-known) { deny all; access_log off; log_not_found off; }
+
+location ~* \.(?:woff2?|webp|jpe?g|png|gif|svg|ico|mp4|webm)$ {
+    expires 7d;
+    add_header X-Content-Type-Options "nosniff" always;
+    try_files $uri =404;
+}
+
+location ~* \.(?:css|js)$ {
+    expires 1h;
+    add_header X-Content-Type-Options "nosniff" always;
+    try_files $uri =404;
+}
+
+location / {
+    try_files $uri $uri/ =404;
+}
