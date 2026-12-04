@@ -1,155 +1,371 @@
 # Pages CMS (https://app.pagescms.org): what can be edited in the browser.
 # Each entry points at a content file of one site in this repository.
 media:
+  - name: tutunmoldova
+    label: "tutunmoldova.md: images"
+    input: tutunmoldova.md/img/uploads
+    output: /img/uploads
+    categories: [image]
+    rename: safe
   - name: agosgreen-uploads
-    label: "agosgreen.com pictures"
+    label: "agosgreen.com: pictures"
     input: agosgreen.com/images/uploads
     output: /images/uploads
-
 content:
-  - name: agosgreen
-    label: agosgreen.com
-    type: group
-    items:
-      - name: agosgreen-contacts
-        label: "Contact details"
-        type: file
-        path: content/agosgreen.com/contacts.json
-        fields:
-          - name: phone
-            label: Phone
-            description: "As it should be shown, for example +373 60-252-149. Shown on the home pages."
-            type: string
-            required: true
-          - name: email
-            label: Email shown on the site
-            description: "Only the address visitors see. Where the contact form messages are delivered is set separately."
-            type: string
-            required: true
-          - name: address_ro
-            label: Address (Romanian pages)
-            type: text
-            required: true
-          - name: address_en
-            label: Address (English pages)
-            type: text
-            required: true
-          - name: instagram
-            label: Instagram link
-            description: "Full link, starting with https://"
-            type: string
-            required: true
-          - name: facebook
-            label: Facebook link
-            description: "Full link, starting with https://"
-            type: string
-            required: true
+  - name: agosgreen-contacts
+    label: "agosgreen.com: contact details"
+    type: file
+    path: content/agosgreen.com/contacts.json
+    fields:
+      - name: phone
+        label: Phone
+        description: "As it should be shown, for example +373 60-252-149. Shown on the home pages."
+        type: string
+        required: true
+      - name: email
+        label: Email shown on the site
+        description: "Only the address visitors see. Where the contact form messages are delivered is set separately."
+        type: string
+        required: true
+      - name: address_ro
+        label: Address (Romanian pages)
+        type: text
+        required: true
+      - name: address_en
+        label: Address (English pages)
+        type: text
+        required: true
+      - name: instagram
+        label: Instagram link
+        description: "Full link, starting with https://"
+        type: string
+        required: true
+      - name: facebook
+        label: Facebook link
+        description: "Full link, starting with https://"
+        type: string
+        required: true
 
-      - name: agosgreen-seo
-        label: "Search and sharing texts"
-        type: file
-        path: content/agosgreen.com/seo.json
+  - name: agosgreen-seo
+    label: "agosgreen.com: search and sharing texts"
+    type: file
+    path: content/agosgreen.com/seo.json
+    fields:
+      - name: share_image
+        label: Picture for shared links
+        description: "Shown when a link to the site is shared (Facebook, WhatsApp, Viber). Best size 1200 x 630 px, JPG. Empty = the standard picture."
+        type: image
+        options:
+          media: agosgreen-uploads
+      - { name: home_ro, label: "Home page (Romanian)", component: agosgreen-seo-page }
+      - { name: home_en, label: "Home page (English)", component: agosgreen-seo-page }
+      - { name: privacy_ro, label: "Politica de confidențialitate", component: agosgreen-seo-page }
+      - { name: privacy_en, label: "Privacy policy", component: agosgreen-seo-page }
+      - { name: terms_ro, label: "Termeni și condiții", component: agosgreen-seo-page }
+      - { name: terms_en, label: "Terms and conditions", component: agosgreen-seo-page }
+
+  - name: agosgreen-privacy-ro
+    label: "agosgreen.com: politica de confidențialitate (Romanian)"
+    type: file
+    path: content/agosgreen.com/legal/privacy-ro.md
+    fields:
+      - name: body
+        label: Text
+        description: "Heading 2 = a heading with an empty line under it. Heading 3 = a heading directly above its text."
+        type: rich-text
+        options:
+          media: false
+
+  - name: agosgreen-privacy-en
+    label: "agosgreen.com: privacy policy (English)"
+    type: file
+    path: content/agosgreen.com/legal/privacy-en.md
+    fields:
+      - name: body
+        label: Text
+        description: "Heading 2 = a heading with an empty line under it. Heading 3 = a heading directly above its text."
+        type: rich-text
+        options:
+          media: false
+
+  - name: agosgreen-terms-ro
+    label: "agosgreen.com: termeni și condiții (Romanian)"
+    type: file
+    path: content/agosgreen.com/legal/terms-ro.md
+    fields:
+      - name: body
+        label: Text
+        description: "Heading 2 = a heading with an empty line under it. Heading 3 = a heading directly above its text."
+        type: rich-text
+        options:
+          media: false
+
+  - name: agosgreen-terms-en
+    label: "agosgreen.com: terms and conditions (English)"
+    type: file
+    path: content/agosgreen.com/legal/terms-en.md
+    fields:
+      - name: body
+        label: Text
+        description: "Heading 2 = a heading with an empty line under it. Heading 3 = a heading directly above its text."
+        type: rich-text
+        options:
+          media: false
+
+  - name: agosgreen-jobs
+    label: "agosgreen.com: job vacancies"
+    type: file
+    path: agosgreen.com/data/jobs.json
+    fields:
+      - name: jobs
+        label: Vacancies
+        description: "The Careers section of agosgreen.com shows one card per vacancy. With no vacancies the list is hidden."
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{title_ro}"
         fields:
-          - name: share_image
-            label: Picture for shared links
-            description: "Shown when a link to the site is shared (Facebook, WhatsApp, Viber). Best size 1200 x 630 px, JPG. Empty = the standard picture."
+          - name: active
+            label: Shown on the site
+            type: boolean
+            default: true
+          - name: title_ro
+            label: Job title (Romanian)
+            type: string
+            required: true
+          - name: title_en
+            label: Job title (English)
+            description: "If empty, the English page shows the Romanian text."
+            type: string
+          - name: summary_ro
+            label: Short text on the card (Romanian)
+            type: text
+          - name: summary_en
+            label: Short text on the card (English)
+            type: text
+          - name: details_ro
+            label: Details (Romanian)
+            description: "Opens with the button on the card. An empty line starts a new paragraph; a line starting with - becomes a list item."
+            type: text
+          - name: details_en
+            label: Details (English)
+            type: text
+
+  - name: ernocom-contact
+    label: "ernocom.md: contact details"
+    type: file
+    path: content/ernocom.md/contact.json
+    fields:
+      - name: phone
+        label: Phone
+        description: "Shown in the contact section, the footer and the call button on phones. Example: 068 767 579"
+        type: string
+        required: true
+      - name: email
+        label: Email shown on the site
+        description: "Only what visitors see. Where the form messages are delivered is set on the server."
+        type: string
+        required: true
+      - name: address_ro
+        label: Address (Romanian)
+        type: string
+        required: true
+      - name: address_ru
+        label: Address (Russian)
+        description: "If empty, the Russian page shows the Romanian text."
+        type: string
+
+  - name: ernocom-faq
+    label: "ernocom.md: frequently asked questions"
+    type: file
+    path: content/ernocom.md/faq.json
+    fields:
+      - name: items
+        label: Questions
+        description: "Shown in this order. The first one is open when the page loads."
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{q_ro}"
+        fields:
+          - name: q_ro
+            label: Question (Romanian)
+            type: string
+            required: true
+          - name: a_ro
+            label: Answer (Romanian)
+            type: text
+            required: true
+          - name: q_ru
+            label: Question (Russian)
+            description: "If empty, the Russian page shows the Romanian text."
+            type: string
+          - name: a_ru
+            label: Answer (Russian)
+            type: text
+
+  - name: ernocom-laws
+    label: "ernocom.md: legislation"
+    type: file
+    path: content/ernocom.md/laws.json
+    fields:
+      - name: items
+        label: Normative acts
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{label_ro}: {title_ro}"
+        fields:
+          - name: label_ro
+            label: Type, number and date (Romanian)
+            description: "Example: Lege Nr. 108 din 27-05-2016"
+            type: string
+            required: true
+          - name: title_ro
+            label: Title (Romanian)
+            type: string
+            required: true
+          - name: text_ro
+            label: Short description (Romanian)
+            type: text
+          - name: label_ru
+            label: Type, number and date (Russian)
+            description: "If a Russian field is empty, the Russian page shows the Romanian text."
+            type: string
+          - name: title_ru
+            label: Title (Russian)
+            type: string
+          - name: text_ru
+            label: Short description (Russian)
+            type: text
+          - name: link
+            label: Link to the official text
+            description: "Optional. A full address starting with https://. The title then becomes a link."
+            type: string
+
+  - name: ernocom-seo
+    label: "ernocom.md: search and share texts"
+    type: file
+    path: content/ernocom.md/seo.json
+    fields:
+      - name: title_ro
+        label: Page title (Romanian)
+        description: "Shown in the browser tab and as the blue line in Google. Best under 60 characters."
+        type: string
+        required: true
+      - name: description_ro
+        label: Description (Romanian)
+        description: "The grey text under the title in Google and in shared links. Best under 160 characters."
+        type: text
+        required: true
+      - name: title_ru
+        label: Page title (Russian)
+        type: string
+      - name: description_ru
+        label: Description (Russian)
+        type: text
+
+  - name: tutunmoldova-news
+    label: "tutunmoldova.md: news"
+    type: file
+    path: tutunmoldova.md/data/news.json
+    fields:
+      - name: news
+        label: News
+        description: "The News section of tutunmoldova.md shows one card per item, newest first. With no news the section and its menu link are hidden."
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{date} {title_ro}"
+        fields:
+          - name: active
+            label: Shown on the site
+            type: boolean
+            default: true
+          - name: date
+            label: Date
+            type: date
+            required: true
+          - name: title_ro
+            label: Title (Romanian)
+            type: string
+            required: true
+          - name: title_ru
+            label: Title (Russian)
+            description: "If empty, the Russian page shows the Romanian text."
+            type: string
+          - name: text_ro
+            label: Text (Romanian)
+            description: "An empty line starts a new paragraph."
+            type: text
+          - name: text_ru
+            label: Text (Russian)
+            type: text
+          - name: image
+            label: Photo
+            description: "Optional. A wide photo works best."
             type: image
             options:
-              media: agosgreen-uploads
-          - { name: home_ro, label: "Home page (Romanian)", component: agosgreen-seo-page }
-          - { name: home_en, label: "Home page (English)", component: agosgreen-seo-page }
-          - { name: privacy_ro, label: "Politica de confidențialitate", component: agosgreen-seo-page }
-          - { name: privacy_en, label: "Privacy policy", component: agosgreen-seo-page }
-          - { name: terms_ro, label: "Termeni și condiții", component: agosgreen-seo-page }
-          - { name: terms_en, label: "Terms and conditions", component: agosgreen-seo-page }
-
-      - name: agosgreen-privacy-ro
-        label: "Politica de confidențialitate (Romanian)"
-        type: file
-        path: content/agosgreen.com/legal/privacy-ro.md
+              media: tutunmoldova
+  - name: tutunmoldova-members
+    label: "tutunmoldova.md: founding members"
+    type: file
+    path: tutunmoldova.md/data/members.json
+    fields:
+      - name: members
+        label: Founding members
+        description: "One card per member, in this order."
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{name}"
         fields:
-          - name: body
-            label: Text
-            description: "Heading 2 = a heading with an empty line under it. Heading 3 = a heading directly above its text."
-            type: rich-text
+          - name: name
+            label: Name
+            type: string
+            required: true
+          - name: logo
+            label: Logo
+            type: image
             options:
-              media: false
-
-      - name: agosgreen-privacy-en
-        label: "Privacy policy (English)"
-        type: file
-        path: content/agosgreen.com/legal/privacy-en.md
-        fields:
-          - name: body
-            label: Text
-            description: "Heading 2 = a heading with an empty line under it. Heading 3 = a heading directly above its text."
-            type: rich-text
-            options:
-              media: false
-
-      - name: agosgreen-terms-ro
-        label: "Termeni și condiții (Romanian)"
-        type: file
-        path: content/agosgreen.com/legal/terms-ro.md
-        fields:
-          - name: body
-            label: Text
-            description: "Heading 2 = a heading with an empty line under it. Heading 3 = a heading directly above its text."
-            type: rich-text
-            options:
-              media: false
-
-      - name: agosgreen-terms-en
-        label: "Terms and conditions (English)"
-        type: file
-        path: content/agosgreen.com/legal/terms-en.md
-        fields:
-          - name: body
-            label: Text
-            description: "Heading 2 = a heading with an empty line under it. Heading 3 = a heading directly above its text."
-            type: rich-text
-            options:
-              media: false
-
-      - name: agosgreen-jobs
-        label: "Job vacancies"
-        type: file
-        path: agosgreen.com/data/jobs.json
-        fields:
-          - name: jobs
-            label: Vacancies
-            description: "The Careers section of agosgreen.com shows one card per vacancy. With no vacancies the list is hidden."
-            type: object
-            list:
-              collapsible:
-                collapsed: true
-                summary: "{title_ro}"
-            fields:
-              - name: active
-                label: Shown on the site
-                type: boolean
-                default: true
-              - name: title_ro
-                label: Job title (Romanian)
-                type: string
-                required: true
-              - name: title_en
-                label: Job title (English)
-                description: "If empty, the English page shows the Romanian text."
-                type: string
-              - name: summary_ro
-                label: Short text on the card (Romanian)
-                type: text
-              - name: summary_en
-                label: Short text on the card (English)
-                type: text
-              - name: details_ro
-                label: Details (Romanian)
-                description: "Opens with the button on the card. An empty line starts a new paragraph; a line starting with - becomes a list item."
-                type: text
-              - name: details_en
-                label: Details (English)
-                type: text
+              media: tutunmoldova
+          - name: url
+            label: Website
+            description: "Optional. With an address the card becomes a link."
+            type: string
+          - name: text_ro
+            label: Short description (Romanian)
+            type: text
+          - name: text_ru
+            label: Short description (Russian)
+            description: "If empty, the Russian page shows the Romanian text."
+            type: text
+  - name: tutunmoldova-contact
+    label: "tutunmoldova.md: contact details"
+    type: file
+    path: tutunmoldova.md/data/contact.json
+    fields:
+      - name: phone
+        label: Phone
+        description: "As it should be shown, for example 060 534 645."
+        type: string
+        required: true
+      - name: email
+        label: Email shown on the site
+        description: "Only the address visitors see. Where the form sends messages is set on the server."
+        type: string
+        required: true
+      - name: address_ro
+        label: Address (Romanian)
+        type: string
+      - name: address_ru
+        label: Address (Russian)
+        type: string
 
 components:
   agosgreen-seo-page:

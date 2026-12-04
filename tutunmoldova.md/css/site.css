@@ -166,3 +166,20 @@ footer .bot{margin-top:48px;padding-top:22px;border-top:1px solid rgba(255,255,2
  form.offer{padding:22px}form.offer .two{grid-template-columns:1fr}
  .facts{gap:22px}
 }
+
+/* content from data files */
+[hidden]{display:none!important}
+.mcard p{font-size:13.5px;line-height:1.5;color:var(--muted)}
+.news{background:var(--warm)}
+.ngrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:start}
+.ncard{background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
+.ncard>img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.nbody{padding:24px}
+.ncard time{font:700 12.5px Montserrat,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--b600)}
+.ncard h3{margin:8px 0 10px;font-size:20px;line-height:1.25}
+.ntext{font-size:15.5px;color:var(--muted);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;line-clamp:5;overflow:hidden}
+.ntext p+p{margin-top:10px}
+.ncard.open .ntext{display:block}
+.nmore{margin-top:14px;padding:0;border:0;background:none;font:700 13.5px Montserrat,sans-serif;color:var(--b700);cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:1020px){.ngrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.ngrid{grid-template-columns:1fr}}

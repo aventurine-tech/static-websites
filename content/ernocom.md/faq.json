@@ -1,0 +1,64 @@
+{
+  "items": [
+    {
+      "q_ro": "Cine poate schimba furnizorul de gaze naturale?",
+      "a_ro": "Orice consumator casnic sau noncasnic care îndeplinește condițiile procedurale prevăzute de reglementări și de contractele aplicabile.",
+      "q_ru": "Кто может сменить поставщика природного газа?",
+      "a_ru": "Любой бытовой или небытовой потребитель, при соблюдении условий и процедур, предусмотренных применимыми регламентами и действующими договорами."
+    },
+    {
+      "q_ro": "Schimbarea furnizorului înseamnă că se schimbă țeava sau contorul?",
+      "a_ro": "De regulă, nu. Rețeaua și contorul rămân aceleași; se schimbă contractul de furnizare și furnizorul care facturează energia consumată.",
+      "q_ru": "Смена поставщика означает замену трубы или счётчика?",
+      "a_ru": "Как правило, нет. Сеть и счётчик остаются прежними: меняется поставщик и договор поставки."
+    },
+    {
+      "q_ro": "Cât durează schimbarea furnizorului?",
+      "a_ro": "Termenele depind de procedura aplicabilă și de situația concretă (documente, date de consum, confirmări). Noi îți explicăm pașii și te ghidăm ca să fie cât mai simplu.",
+      "q_ru": "Сколько времени занимает смена поставщика?",
+      "a_ru": "Сроки зависят от процедуры и вашей ситуации (документы, данные по потреблению, подтверждения). Мы объясняем шаги и сопровождаем процесс, чтобы он прошёл максимально просто."
+    },
+    {
+      "q_ro": "Ce documente sunt necesare?",
+      "a_ro": "În mod uzual: date de identificare, adresa locului de consum și informații din documentele de furnizare existente (acolo unde există). Pentru noncasnici pot fi necesare documente suplimentare. Ne scrii și îți spunem exact ce trebuie.",
+      "q_ru": "Какие документы нужны?",
+      "a_ru": "Обычно требуются: идентификационные данные, адрес точки потребления и информация из действующих документов по поставке (если есть). Для небытовых потребителей могут понадобиться дополнительные документы. Напишите нам, и мы дадим точный перечень."
+    },
+    {
+      "q_ro": "Există costuri pentru schimbarea furnizorului?",
+      "a_ro": "Procedura este reglementată. Costurile pot varia în funcție de situație și servicii conexe. Îți oferim claritate înainte de a începe.",
+      "q_ru": "Есть ли расходы при смене поставщика?",
+      "a_ru": "Процедура регулируется. Возможные расходы зависят от конкретных условий и сопутствующих услуг. Мы заранее разъясняем все детали до старта процесса."
+    },
+    {
+      "q_ro": "Ce se întâmplă cu datoriile la furnizorul anterior?",
+      "a_ro": "Obligațiile deja apărute (de ex. facturi neachitate) rămân în sarcina consumatorului conform contractelor și reglementărilor aplicabile.",
+      "q_ru": "Что происходит с задолженностью у предыдущего поставщика?",
+      "a_ru": "Обязательства, уже возникшие (например, неоплаченные счета), сохраняются за потребителем в соответствии с договором и применимыми нормами."
+    },
+    {
+      "q_ro": "Risc întreruperea furnizării în timpul schimbării?",
+      "a_ro": "Scopul procedurilor reglementate este continuitatea. Noi te ghidăm ca tranziția să fie corectă și fără complicații.",
+      "q_ru": "Есть ли риск перерыва в поставке во время перехода?",
+      "a_ru": "Процедуры построены так, чтобы обеспечивать непрерывность. Мы сопровождаем процесс, чтобы переход был корректным и без лишних осложнений."
+    },
+    {
+      "q_ro": "Pot schimba furnizorul dacă am contract pe perioadă determinată?",
+      "a_ro": "Depinde de clauzele contractului existent. Îți recomandăm să verificăm împreună condițiile și pașii posibili.",
+      "q_ru": "Можно ли сменить поставщика при договоре на определённый срок?",
+      "a_ru": "Зависит от условий действующего договора. Мы поможем оценить ситуацию и возможные варианты."
+    },
+    {
+      "q_ro": "Cum voi primi factura și cum pot plăti?",
+      "a_ro": "Stabilim împreună modalitatea de comunicare și plată, astfel încât să fie ușor de gestionat.",
+      "q_ru": "Как я буду получать счета и как оплачивать?",
+      "a_ru": "Мы согласуем удобный формат взаимодействия и оплаты, чтобы это было просто в управлении."
+    },
+    {
+      "q_ro": "Oferiți suport dedicat pentru companii?",
+      "a_ro": "Da. Pentru consumatorii noncasnici, oferim suport adaptat, inclusiv clarificarea documentelor și pașilor de trecere.",
+      "q_ru": "Есть ли отдельная поддержка для компаний?",
+      "a_ru": "Да. Для небытовых потребителей мы предлагаем сопровождение с учётом специфики: документы, шаги перехода, коммуникация по процессу."
+    }
+  ]
+}
