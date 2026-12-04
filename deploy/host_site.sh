@@ -14,6 +14,7 @@
 #   /etc/nginx/snippets/static-site-<domain>.conf
 #   /etc/nginx/ssl/static-<domain>/                   the temporary certificate
 #   /etc/letsencrypt                                  (only with --tls, one new certificate)
+#   /etc/letsencrypt/renewal-hooks/deploy/reload-nginx.sh   reloads nginx after any certificate renewal
 # The Django sites and their nginx files are not changed. If nginx rejects the new
 # config, the previous files are put back and nginx is not reloaded.
 set -euo pipefail
@@ -79,6 +80,15 @@ if [ "$MODE" = "--tls" ] && [ ! -f "$CERT" ]; then
   mkdir -p "$WEBROOT"
   certbot certonly --webroot -w "$WEBROOT" -d "$DOMAIN" -d "www.$DOMAIN" --non-interactive --agree-tos --keep-until-expiring \
     || { echo; echo "ERROR: no certificate. Check that $DOMAIN and www.$DOMAIN both point to this server, then run this again."; echo "The site keeps working as before, with the temporary certificate."; exit 1; }
+fi
+
+# A renewed certificate is only used after nginx reloads: make sure that happens.
+HOOK="$LE/renewal-hooks/deploy/reload-nginx.sh"
+if [ -d "$LE" ] && [ ! -f "$HOOK" ]; then
+  mkdir -p "$(dirname "$HOOK")"
+  printf '#!/bin/sh\n# Runs after certbot renews a certificate (installed by static-websites deploy/host_site.sh).\nnginx -t && systemctl reload nginx\n' > "$HOOK"
+  chmod 755 "$HOOK"
+  echo "Installed $HOOK"
 fi
 
 # 3. nginx config, with a way back if nginx does not accept it
