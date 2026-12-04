@@ -1,0 +1,34 @@
+{
+  "items": [
+    {
+      "q_ro": "Cum aflu prețul?",
+      "a_ro": "Prețul depinde de produs și de cantitate. Completați [formularul](#contact) sau sunați la {telefon} și vă răspundem în aceeași zi lucrătoare.",
+      "q_ru": "Как узнать цену?",
+      "a_ru": "Цена зависит от продукта и количества. Заполните [форму](#contact) или позвоните по номеру {telefon}, и мы ответим в тот же рабочий день."
+    },
+    {
+      "q_ro": "Din ce sunt făcuți peleții?",
+      "a_ro": "Din rumeguș 100% natural. Nu adăugăm scoarță, rășini, vopsele, conservanți sau alte substanțe chimice de legare.",
+      "q_ru": "Из чего сделаны пеллеты?",
+      "a_ru": "Из 100% натуральных опилок. Мы не добавляем кору, смолы, краски, консерванты и другие химические связующие вещества."
+    },
+    {
+      "q_ro": "Pentru ce animale este lucerna granulată?",
+      "a_ro": "Pentru cai și vite. Este un produs 100% natural, cu 15–20 % proteină, bogat în nutrienți și în vitaminele A, B, C, E și K.",
+      "q_ru": "Для каких животных гранулированная люцерна?",
+      "a_ru": "Для лошадей и крупного рогатого скота. Это 100% натуральный продукт с 15–20 % протеина, богатый питательными веществами и витаминами A, B, C, E и K."
+    },
+    {
+      "q_ro": "Cum se face livrarea?",
+      "a_ro": "Termenul și modul de livrare sau de ridicare le stabilim împreună la comandă, în funcție de cantitate și de localitate.",
+      "q_ru": "Как происходит доставка?",
+      "a_ru": "Срок и способ доставки или самовывоза согласуем при заказе, в зависимости от количества и населённого пункта."
+    },
+    {
+      "q_ro": "Unde vă găsim?",
+      "a_ro": "În mun. Chișinău, str. Valea Crucii 26. Vă rugăm să ne sunați înainte de vizită.",
+      "q_ru": "Где вы находитесь?",
+      "a_ru": "В мун. Кишинёв, ул. Валя Кручий 26. Пожалуйста, позвоните нам перед визитом."
+    }
+  ]
+}

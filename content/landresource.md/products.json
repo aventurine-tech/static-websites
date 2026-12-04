@@ -1,0 +1,86 @@
+{
+  "peleti": {
+    "active": true,
+    "name_ro": "Peleți pentru încălzire",
+    "name_ru": "Топливные пеллеты",
+    "short_ro": "Pentru case și afaceri",
+    "short_ru": "Для домов и предприятий",
+    "text_ro": "100% peleți din rumeguș, pentru o căldură curată și constantă. Fără adaos de scoarță, rășini, vopsele sau conservanți.",
+    "text_ru": "100% пеллеты из опилок для чистого и ровного тепла. Без добавления коры, смол, красок и консервантов.",
+    "facts_ro": [
+      "Putere calorifică 18–20 MJ/kg",
+      "Cenușă doar 0,5–1 %",
+      "Umiditate 8–10 %"
+    ],
+    "facts_ru": [
+      "Теплота сгорания 18–20 МДж/кг",
+      "Зольность всего 0,5–1 %",
+      "Влажность 8–10 %"
+    ],
+    "price_ro": "",
+    "price_ru": ""
+  },
+  "lucerna": {
+    "active": true,
+    "name_ro": "Lucernă granulată",
+    "name_ru": "Гранулированная люцерна",
+    "short_ro": "Pentru cai și vite",
+    "short_ru": "Для лошадей и КРС",
+    "text_ro": "Granule de cea mai înaltă calitate pentru cai și vite. Produs 100% natural, bogat în nutrienți.",
+    "text_ru": "Гранулы высочайшего качества для лошадей и крупного рогатого скота. 100% натуральный продукт, богатый питательными веществами.",
+    "facts_ro": [
+      "Proteină 15–20 %",
+      "Vitaminele A, B, C, E și K",
+      "Diametru 6–8 mm, umiditate 8–12 %"
+    ],
+    "facts_ru": [
+      "Протеин 15–20 %",
+      "Витамины A, B, C, E и K",
+      "Диаметр 6–8 мм, влажность 8–12 %"
+    ],
+    "price_ro": "",
+    "price_ru": ""
+  },
+  "furaj": {
+    "active": true,
+    "name_ro": "Furaj combinat granulat",
+    "name_ru": "Гранулированный комбикорм",
+    "short_ro": "Hrană echilibrată",
+    "short_ru": "Сбалансированный корм",
+    "text_ro": "Amestec echilibrat de furaje pentru o alimentație sănătoasă a animalelor.",
+    "text_ru": "Сбалансированная смесь кормов для здорового питания животных.",
+    "facts_ro": [
+      "Proteină 14–20 %",
+      "Valoare energetică 10–12 MJ/kg",
+      "Fibre 5–10 %, diametru 4–8 mm"
+    ],
+    "facts_ru": [
+      "Протеин 14–20 %",
+      "Энергетическая ценность 10–12 МДж/кг",
+      "Клетчатка 5–10 %, диаметр 4–8 мм"
+    ],
+    "price_ro": "",
+    "price_ru": ""
+  },
+  "asternut": {
+    "active": true,
+    "name_ro": "Așternut igienic pentru animale de companie",
+    "name_ru": "Гигиенический наполнитель для домашних животных",
+    "short_ro": "Pentru animale de companie",
+    "short_ru": "Для домашних животных",
+    "text_ro": "Asigură confortul și igiena animalelor de companie, fără să încarce mediul.",
+    "text_ru": "Обеспечивает комфорт и гигиену домашних животных и не вредит природе.",
+    "facts_ro": [
+      "100% natural și ecologic",
+      "Biodegradabil",
+      "Fără conservanți sau substanțe chimice de legare"
+    ],
+    "facts_ru": [
+      "100% натуральный и экологичный",
+      "Биоразлагаемый",
+      "Без консервантов и химических связующих веществ"
+    ],
+    "price_ro": "",
+    "price_ru": ""
+  }
+}
