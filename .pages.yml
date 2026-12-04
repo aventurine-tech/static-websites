@@ -17,6 +17,12 @@ media:
     output: /images/team
     categories: [image]
     rename: safe
+  - name: landresource-share
+    label: "landresource.md: share pictures"
+    input: landresource.md/img/share
+    output: /img/share
+    extensions: [jpg, jpeg, png]
+    rename: safe
 content:
   - name: agosgreen-contacts
     label: "agosgreen.com: contact details"
@@ -626,6 +632,372 @@ content:
       - { name: courses, label: "Courses page (Instruiri / Курсы)", component: bestlab-seo-page }
       - { name: terms, label: "Terms and conditions", component: bestlab-seo-page }
       - { name: privacy, label: "Privacy policy", component: bestlab-seo-page }
+
+  - name: landresource-contact
+    label: "landresource.md: contact details"
+    type: file
+    path: content/landresource.md/contact.json
+    operations: false
+    fields:
+      - name: phone
+        label: Phone
+        description: "Shown in the header, the buttons, the contact block and the questions. Write it the way visitors should see it, for example +373 611 56 004."
+        type: string
+        required: true
+      - name: email
+        label: Email shown on the site
+        description: "Only the address visitors see. Where the form messages are delivered is set on the server."
+        type: string
+        required: true
+      - name: address_ro
+        label: Address (Romanian)
+        type: string
+        required: true
+      - name: address_ru
+        label: Address (Russian)
+        type: string
+      - name: map_url
+        label: Map link
+        description: "Link opened by \"Vezi pe hartă\", for example a Google Maps share link."
+        type: string
+        required: true
+
+  - name: landresource-products
+    label: "landresource.md: products and prices"
+    type: file
+    path: content/landresource.md/products.json
+    operations: false
+    fields:
+      - name: peleti
+        label: "Heating pellets"
+        type: object
+        fields:
+          - name: active
+            label: Shown on the site
+            type: boolean
+          - name: name_ro
+            label: Name (Romanian)
+            type: string
+            required: true
+          - name: name_ru
+            label: Name (Russian)
+            type: string
+          - name: short_ro
+            label: Short line in the product chooser (Romanian)
+            type: string
+          - name: short_ru
+            label: Short line in the product chooser (Russian)
+            type: string
+          - name: text_ro
+            label: Description (Romanian)
+            type: text
+            required: true
+          - name: text_ru
+            label: Description (Russian)
+            type: text
+          - name: facts_ro
+            label: Key figures (Romanian)
+            description: "Up to three short lines with a check mark, for example: Proteină 15–20 %."
+            type: string
+            list:
+              max: 3
+          - name: facts_ru
+            label: Key figures (Russian)
+            type: string
+            list:
+              max: 3
+          - name: price_ro
+            label: Price line (Romanian)
+            description: "Optional, for example: de la 4 500 lei / tonă. Nothing is shown while it is empty."
+            type: string
+          - name: price_ru
+            label: Price line (Russian)
+            type: string
+      - name: lucerna
+        label: "Alfalfa pellets"
+        type: object
+        fields:
+          - name: active
+            label: Shown on the site
+            type: boolean
+          - name: name_ro
+            label: Name (Romanian)
+            type: string
+            required: true
+          - name: name_ru
+            label: Name (Russian)
+            type: string
+          - name: short_ro
+            label: Short line in the product chooser (Romanian)
+            type: string
+          - name: short_ru
+            label: Short line in the product chooser (Russian)
+            type: string
+          - name: text_ro
+            label: Description (Romanian)
+            type: text
+            required: true
+          - name: text_ru
+            label: Description (Russian)
+            type: text
+          - name: facts_ro
+            label: Key figures (Romanian)
+            description: "Up to three short lines with a check mark, for example: Proteină 15–20 %."
+            type: string
+            list:
+              max: 3
+          - name: facts_ru
+            label: Key figures (Russian)
+            type: string
+            list:
+              max: 3
+          - name: price_ro
+            label: Price line (Romanian)
+            description: "Optional, for example: de la 4 500 lei / tonă. Nothing is shown while it is empty."
+            type: string
+          - name: price_ru
+            label: Price line (Russian)
+            type: string
+      - name: furaj
+        label: "Compound feed"
+        type: object
+        fields:
+          - name: active
+            label: Shown on the site
+            type: boolean
+          - name: name_ro
+            label: Name (Romanian)
+            type: string
+            required: true
+          - name: name_ru
+            label: Name (Russian)
+            type: string
+          - name: short_ro
+            label: Short line in the product chooser (Romanian)
+            type: string
+          - name: short_ru
+            label: Short line in the product chooser (Russian)
+            type: string
+          - name: text_ro
+            label: Description (Romanian)
+            type: text
+            required: true
+          - name: text_ru
+            label: Description (Russian)
+            type: text
+          - name: facts_ro
+            label: Key figures (Romanian)
+            description: "Up to three short lines with a check mark, for example: Proteină 15–20 %."
+            type: string
+            list:
+              max: 3
+          - name: facts_ru
+            label: Key figures (Russian)
+            type: string
+            list:
+              max: 3
+          - name: price_ro
+            label: Price line (Romanian)
+            description: "Optional, for example: de la 4 500 lei / tonă. Nothing is shown while it is empty."
+            type: string
+          - name: price_ru
+            label: Price line (Russian)
+            type: string
+      - name: asternut
+        label: "Pet litter"
+        type: object
+        fields:
+          - name: active
+            label: Shown on the site
+            type: boolean
+          - name: name_ro
+            label: Name (Romanian)
+            type: string
+            required: true
+          - name: name_ru
+            label: Name (Russian)
+            type: string
+          - name: short_ro
+            label: Short line in the product chooser (Romanian)
+            type: string
+          - name: short_ru
+            label: Short line in the product chooser (Russian)
+            type: string
+          - name: text_ro
+            label: Description (Romanian)
+            type: text
+            required: true
+          - name: text_ru
+            label: Description (Russian)
+            type: text
+          - name: facts_ro
+            label: Key figures (Romanian)
+            description: "Up to three short lines with a check mark, for example: Proteină 15–20 %."
+            type: string
+            list:
+              max: 3
+          - name: facts_ru
+            label: Key figures (Russian)
+            type: string
+            list:
+              max: 3
+          - name: price_ro
+            label: Price line (Romanian)
+            description: "Optional, for example: de la 4 500 lei / tonă. Nothing is shown while it is empty."
+            type: string
+          - name: price_ru
+            label: Price line (Russian)
+            type: string
+
+  - name: landresource-offer
+    label: "landresource.md: offer line"
+    type: file
+    path: content/landresource.md/offer.json
+    operations: false
+    fields:
+      - name: active
+        label: Shown on the site
+        description: "An orange line at the very top of the home page, with a link to the form."
+        type: boolean
+      - name: text_ro
+        label: Text (Romanian)
+        description: "One short sentence, for example: Transport gratuit pentru comenzi de peste 3 tone."
+        type: string
+      - name: text_ru
+        label: Text (Russian)
+        description: "If empty, the Russian page shows the Romanian text."
+        type: string
+
+  - name: landresource-numbers
+    label: "landresource.md: numbers strip"
+    type: file
+    path: content/landresource.md/numbers.json
+    operations: false
+    fields:
+      - name: numbers
+        label: Numbers under the first screen
+        type: object
+        list:
+          min: 2
+          max: 4
+          collapsible:
+            collapsed: true
+            summary: "{value} {unit_ro}: {label_ro}"
+        fields:
+          - name: value
+            label: Number
+            type: string
+            required: true
+          - name: unit_ro
+            label: Unit (Romanian)
+            description: "Small text after the number, for example tone or %."
+            type: string
+          - name: unit_ru
+            label: Unit (Russian)
+            type: string
+          - name: label_ro
+            label: Text under the number (Romanian)
+            type: string
+            required: true
+          - name: label_ru
+            label: Text under the number (Russian)
+            type: string
+
+  - name: landresource-faq
+    label: "landresource.md: frequent questions"
+    type: file
+    path: content/landresource.md/faq.json
+    operations: false
+    fields:
+      - name: items
+        label: Questions
+        description: "In an answer, {telefon} and {email} become links with the current contact details, and [text](#contact) becomes a link to the form."
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{q_ro}"
+        fields:
+          - name: q_ro
+            label: Question (Romanian)
+            type: string
+            required: true
+          - name: a_ro
+            label: Answer (Romanian)
+            type: text
+            required: true
+          - name: q_ru
+            label: Question (Russian)
+            type: string
+          - name: a_ru
+            label: Answer (Russian)
+            type: text
+
+  - name: landresource-seo
+    label: "landresource.md: search and sharing texts"
+    type: file
+    path: content/landresource.md/seo.json
+    operations: false
+    fields:
+      - name: title_ro
+        label: Page title (Romanian)
+        description: "Shown in the browser tab and as the blue line in Google. About 60 characters."
+        type: string
+        required: true
+      - name: title_ru
+        label: Page title (Russian)
+        type: string
+      - name: description_ro
+        label: Description (Romanian)
+        description: "The grey text under the title in Google and in shared links. About 160 characters."
+        type: text
+        required: true
+      - name: description_ru
+        label: Description (Russian)
+        type: text
+      - name: share_image
+        label: Picture for shared links
+        description: "Shown when the site's link is sent on Viber, Telegram, Facebook and so on. Best size 1200 x 630."
+        type: image
+        options:
+          media: landresource-share
+
+  - name: landresource-cookies
+    label: "landresource.md: cookie page"
+    type: file
+    path: content/landresource.md/cookies.json
+    operations: false
+    fields:
+      - name: title_ro
+        label: Page heading (Romanian)
+        type: string
+        required: true
+      - name: title_ru
+        label: Page heading (Russian)
+        type: string
+      - name: sections
+        label: Paragraphs
+        description: "{email} becomes a link with the current email address."
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{heading_ro}"
+        fields:
+          - name: heading_ro
+            label: Heading (Romanian)
+            description: "May stay empty for an opening paragraph."
+            type: string
+          - name: text_ro
+            label: Text (Romanian)
+            type: text
+            required: true
+          - name: heading_ru
+            label: Heading (Russian)
+            type: string
+          - name: text_ru
+            label: Text (Russian)
+            type: text
 
 components:
   agosgreen-seo-page:

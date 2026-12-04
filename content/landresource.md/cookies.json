@@ -1,0 +1,30 @@
+{
+  "title_ro": "Cookie-uri",
+  "title_ru": "Файлы cookie",
+  "sections": [
+    {
+      "heading_ro": "",
+      "text_ro": "Acest site nu folosește cookie-uri de analiză sau de publicitate și nu urmărește vizitatorii.",
+      "heading_ru": "",
+      "text_ru": "Этот сайт не использует аналитические или рекламные файлы cookie и не отслеживает посетителей."
+    },
+    {
+      "heading_ro": "Despre cookie-uri",
+      "text_ro": "Cookie-urile sunt mici fișiere text pe care un site le poate salva în browserul dumneavoastră, pentru a funcționa corect sau pentru a ține minte anumite preferințe.",
+      "heading_ru": "О файлах cookie",
+      "text_ru": "Файлы cookie – это небольшие текстовые файлы, которые сайт может сохранять в вашем браузере, чтобы правильно работать или запоминать некоторые настройки."
+    },
+    {
+      "heading_ro": "Formularul de contact",
+      "text_ro": "Formularul de contact este protejat împotriva mesajelor automate cu serviciul Cloudflare Turnstile. Acesta poate salva în browser date tehnice strict necesare pentru verificare. Datele pe care le scrieți în formular (nume, telefon, email, mesaj) sunt folosite doar pentru a vă răspunde.",
+      "heading_ru": "Контактная форма",
+      "text_ru": "Контактная форма защищена от автоматических сообщений сервисом Cloudflare Turnstile. Он может сохранять в браузере технические данные, строго необходимые для проверки. Данные, которые вы указываете в форме (имя, телефон, email, сообщение), используются только для ответа вам."
+    },
+    {
+      "heading_ro": "Întrebări",
+      "text_ro": "Pentru orice întrebare ne puteți scrie la {email}.",
+      "heading_ru": "Вопросы",
+      "text_ru": "По любым вопросам пишите нам на {email}."
+    }
+  ]
+}

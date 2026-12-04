@@ -1,0 +1,32 @@
+{
+  "numbers": [
+    {
+      "value": "2000",
+      "unit_ro": "tone",
+      "unit_ru": "тонн",
+      "label_ro": "producție anuală",
+      "label_ru": "годовое производство"
+    },
+    {
+      "value": "150",
+      "unit_ro": "tone",
+      "unit_ru": "тонн",
+      "label_ro": "peleți pentru încălzire",
+      "label_ru": "топливные пеллеты"
+    },
+    {
+      "value": "200",
+      "unit_ro": "tone",
+      "unit_ru": "тонн",
+      "label_ro": "furaje combinate",
+      "label_ru": "комбикорма"
+    },
+    {
+      "value": "100",
+      "unit_ro": "%",
+      "unit_ru": "%",
+      "label_ro": "materie primă naturală",
+      "label_ru": "натуральное сырьё"
+    }
+  ]
+}

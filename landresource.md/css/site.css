@@ -38,6 +38,12 @@ section{padding:92px 0}
 .btn-sm{padding:11px 18px;font-size:15px}
 .btn svg{width:18px;height:18px;flex:none}
 
+/* offer line above the header, switched on from the editor */
+.offer-bar{background:var(--ember);color:#fff;font-weight:700;font-size:15px}
+.offer-bar .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 18px;padding-top:10px;padding-bottom:10px;text-align:center}
+.offer-bar a{display:inline-flex;align-items:center;gap:6px;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.offer-bar svg{width:16px;height:16px}
+
 /* header */
 .site-head{position:sticky;top:0;z-index:50;background:rgba(13,42,27,.92);backdrop-filter:blur(12px);color:#fff;border-bottom:1px solid rgba(255,255,255,.08)}
 .site-head .wrap{display:flex;align-items:center;gap:26px;height:72px}
@@ -82,7 +88,7 @@ section{padding:92px 0}
 
 /* numbers strip */
 .strip{padding:0;background:#fff;border-bottom:1px solid var(--line)}
-.strip .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.strip .wrap{display:grid;grid-template-columns:repeat(var(--n,4),1fr)}
 .strip div.cell{padding:30px 24px;border-left:1px solid var(--line)}
 .strip div.cell:first-child{border-left:0;padding-left:0}
 .strip .n{font-size:38px;font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--leaf-d)}
@@ -102,6 +108,7 @@ section{padding:92px 0}
 .facts{list-style:none;margin:2px 0 4px;padding:0;display:grid;gap:7px;font-size:15px;font-weight:600}
 .facts li{display:grid;grid-template-columns:18px 1fr;gap:9px;align-items:start}
 .facts svg{width:18px;height:18px;color:var(--leaf);margin-top:3px}
+.product .price{font-size:19px;font-weight:800;color:var(--leaf-d)}
 .product .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:8px}
 
 /* who it is for */
