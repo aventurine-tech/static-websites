@@ -59,6 +59,12 @@
       "a_ro": "Da. Pentru consumatorii noncasnici, oferim suport adaptat, inclusiv clarificarea documentelor și pașilor de trecere.",
       "q_ru": "Есть ли отдельная поддержка для компаний?",
       "a_ru": "Да. Для небытовых потребителей мы предлагаем сопровождение с учётом специфики: документы, шаги перехода, коммуникация по процессу."
+    },
+    {
+      "q_ro": "Întrebare de probă?",
+      "a_ro": "Răspuns de probă.",
+      "q_ru": "",
+      "a_ru": ""
     }
   ]
 }
