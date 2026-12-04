@@ -30,7 +30,7 @@
 </defs></svg>
 <header class="header"><div class="in">
 <a class="logo" href="#top" aria-label="Tutun Moldova"><img src="../img/logo.svg" alt="Tutun Moldova" width="171" height="36"></a>
-<nav class="nav" id="nav"><a href="#despre">О нас</a><a href="#membri">Члены</a><a href="#servicii">Услуги</a><a href="#istorie">История табака</a><a href="#cultura">Культура табака</a><a href="#contact">Контакты</a></nav>
+<nav class="nav" id="nav"><a href="#despre">О нас</a><a href="#membri">Члены</a><a href="#servicii">Услуги</a><a href="#istorie">История табака</a><a href="#cultura">Культура табака</a><a href="#noutati" data-news-link hidden>Новости</a><a href="#contact">Контакты</a></nav>
 <a class="lang" href="../" hreflang="ro" title="Română">RO</a>
 <a class="cta" href="#contact" data-pick="0">Стать членом</a>
 <button class="burger" type="button" aria-label="Меню" aria-controls="nav" aria-expanded="false"><svg><use href="#i-menu"/></svg></button>
@@ -41,12 +41,12 @@
 <section class="about" id="despre"><div class="wrap grid"><div><span class="eyebrow">Об ассоциации</span><h2>Единый голос табачной отрасли</h2><div class="lead"><p>«Tutun Moldova» — общественная ассоциация, которая объединяет производителей и партнёров табачной отрасли Республики Молдова.</p><p>Наша цель — отстаивать интересы членов в отношениях с государством, дать отрасли единый голос и создать центр поддержки для небольших фермерских хозяйств.</p></div>
 <div class="facts"><div><b>5</b>членов-учредителей</div><div><b>2023</b>год регистрации ассоциации</div><div><b>5</b>этапов, на которых мы помогаем фермерам</div></div></div>
 <div class="pic"><img src="../img/recoltare.webp" alt="Уборка табака" width="1280" height="720" loading="lazy"><div class="motto">Растим традицию, возделываем будущее.</div></div></div></section>
-<section class="members" id="membri"><div class="wrap"><div class="head center"><span class="eyebrow">Члены-учредители</span><h2>Партнёры, заложившие основу ассоциации</h2><p class="lead">Пять членов-учредителей — опора табачной отрасли Республики Молдова.</p></div><div class="mgrid">
-<a class="mcard" href="https://agosgreen.com" target="_blank" rel="noopener"><span class="lg"><img src="../img/m-agos.webp" alt="AGOS Green" loading="lazy"></span><b>AGOS Green</b><small>Член-учредитель</small></a>
-<div class="mcard"><span class="lg"><img src="../img/m-afina.webp" alt="AFINA-Vsh" loading="lazy"></span><b>AFINA-Vsh</b><small>Член-учредитель</small></div>
-<div class="mcard"><span class="lg"><img src="../img/m-citius.webp" alt="Citius-com" loading="lazy"></span><b>Citius-com</b><small>Член-учредитель</small></div>
-<div class="mcard"><span class="lg"><img src="../img/m-sbtobacco.webp" alt="S&amp;B Tobacco" loading="lazy"></span><b>S&amp;B Tobacco</b><small>Член-учредитель</small></div>
-<div class="mcard"><span class="lg"><img src="../img/m-schit.webp" alt="Schit-Agromex" loading="lazy"></span><b>Schit-Agromex</b><small>Член-учредитель</small></div>
+<section class="members" id="membri"><div class="wrap"><div class="head center"><span class="eyebrow">Члены-учредители</span><h2>Партнёры, заложившие основу ассоциации</h2><p class="lead">Пять членов-учредителей — опора табачной отрасли Республики Молдова.</p></div><div class="mgrid" id="members-grid" data-tag="Член-учредитель">
+<a class="mcard" href="https://agosgreen.com" target="_blank" rel="noopener"><span class="lg"><img src="../img/uploads/agos.webp" alt="AGOS Green" loading="lazy"></span><b>AGOS Green</b><small>Член-учредитель</small></a>
+<div class="mcard"><span class="lg"><img src="../img/uploads/afina.webp" alt="AFINA-Vsh" loading="lazy"></span><b>AFINA-Vsh</b><small>Член-учредитель</small></div>
+<div class="mcard"><span class="lg"><img src="../img/uploads/citius.webp" alt="Citius-com" loading="lazy"></span><b>Citius-com</b><small>Член-учредитель</small></div>
+<div class="mcard"><span class="lg"><img src="../img/uploads/sbtobacco.webp" alt="S&amp;B Tobacco" loading="lazy"></span><b>S&amp;B Tobacco</b><small>Член-учредитель</small></div>
+<div class="mcard"><span class="lg"><img src="../img/uploads/schit.webp" alt="Schit-Agromex" loading="lazy"></span><b>Schit-Agromex</b><small>Член-учредитель</small></div>
 </div><div class="head center" style="margin:72px 0 0"><h2>Кто может стать членом?</h2><p class="lead">Ассоциация открыта для всех, кто работает в табачной отрасли Молдовы.</p></div>
 <div class="who" style="margin-top:36px"><div><h3>Фермеры</h3><p>Хозяйства и производители, которые выращивают табак или хотят начать.</p></div><div><h3>Переработчики и экспортёры</h3><p>Компании, которые сушат, ферментируют и реализуют табак.</p></div><div><h3>Партнёры</h3><p>Организации и компании, работающие вместе с отраслью.</p></div></div></div></section>
 <section class="services" id="servicii"><div class="wrap"><div class="head center"><span class="eyebrow">Услуги и поддержка для фермеров</span><h2>От семени до ферментации</h2><p class="lead">АО «Tutun Moldova» сопровождает фермеров, которые хотят выращивать табак, на всём пути: от семени до ферментации.</p></div><div class="sgrid">
@@ -71,11 +71,12 @@
 </div></div></section>
 <section class="culture" id="cultura"><div class="wrap grid"><div class="pics"><img src="../img/camp-aerian.webp" alt="Табачное поле с высоты" width="1280" height="720" loading="lazy"><img src="../img/camp-lucru.webp" alt="Работники на табачном поле" width="1280" height="720" loading="lazy"><img src="../img/uscare.webp" alt="Сушка табачных листьев" width="1280" height="850" loading="lazy"></div>
 <div><span class="eyebrow">Культура табака</span><h2>Подходящие зоны для выращивания</h2><p class="lead">Юг и центр Молдовы дают наилучшие условия для выращивания табака.</p><h3 style="margin-top:36px">Этапы роста и уборки</h3><ol class="steps"><li><span>Подготовка почвы и выращивание рассады</span></li><li><span>Высадка в поле</span></li><li><span>Уход за посевами в течение сезона</span></li><li><span>Уборка листьев</span></li><li><span>Сушка и ферментация</span></li></ol></div></div></section>
+<section class="news" id="noutati" data-more="Читать дальше" data-less="Свернуть" hidden><div class="wrap"><div class="head center"><span class="eyebrow">Новости</span><h2>Новости и сообщения</h2></div><div class="ngrid" id="news-grid"></div></div></section>
 <section class="join"><div class="wrap in"><div><h2>Хочу стать членом</h2><p class="lead">Процесс простой и прозрачный.</p></div><div class="jsteps"><div><span>01</span>Вы заполняете форму</div><div><span>02</span>Мы связываемся с вами</div><div><span>03</span>Вы становитесь действующим членом</div></div></div></section>
 <section class="contact" id="contact"><div class="wrap grid"><div><span class="eyebrow">Контакты</span><h2>Есть вопросы? Мы на связи.</h2><p class="lead">Заполните форму, и мы свяжемся с вами в ближайшее время.</p><ul class="info">
-<li><span class="ic"><svg><use href="#i-phone"/></svg></span><span><small>Телефон</small><a href="tel:+37360534645">060 534 645</a></span></li>
-<li><span class="ic"><svg><use href="#i-mail"/></svg></span><span><small>Email</small><a href="mailto:info@tutunmoldova.md">info@tutunmoldova.md</a></span></li>
-<li><span class="ic"><svg><use href="#i-pin"/></svg></span><span><small>Юридический адрес</small><b>с. Коржова, Криулянский район, Республика Молдова</b></span></li></ul></div>
+<li><span class="ic"><svg><use href="#i-phone"/></svg></span><span><small>Телефон</small><a data-c="phone" href="tel:+37360534645">060 534 645</a></span></li>
+<li><span class="ic"><svg><use href="#i-mail"/></svg></span><span><small>Email</small><a data-c="email" href="mailto:info@tutunmoldova.md">info@tutunmoldova.md</a></span></li>
+<li><span class="ic"><svg><use href="#i-pin"/></svg></span><span><small>Юридический адрес</small><b data-c="address">с. Коржова, Криулянский район, Республика Молдова</b></span></li></ul></div>
 <form class="offer" method="post" data-endpoint="https://aventurine.tech/static-forms/" data-msg-captcha="Пожалуйста, подтвердите, что вы не робот, и попробуйте ещё раз." data-msg-sending="Отправляем…" data-msg-ok="Спасибо! Мы получили сообщение и скоро свяжемся с вами." data-msg-error="Не удалось отправить сообщение. Позвоните нам по номеру 060 534 645 или напишите на info@tutunmoldova.md.">
 <input type="hidden" name="site" value="tutunmoldova.md"><input type="hidden" name="lang" value="ru">
 <div class="trap" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
@@ -88,9 +89,10 @@
 </main>
 <footer><div class="wrap"><div class="top"><div><img src="../img/logo.svg" alt="Tutun Moldova" width="209" height="44"><p>Растим традицию, возделываем будущее. Ассоциация, объединяющая производителей табака Республики Молдова.</p></div>
 <div><h4>Навигация</h4><ul><li><a href="#despre">О нас</a></li><li><a href="#membri">Члены</a></li><li><a href="#servicii">Услуги</a></li><li><a href="#istorie">История табака</a></li><li><a href="#cultura">Культура табака</a></li></ul></div>
-<div><h4>Контакты</h4><ul><li><a href="tel:+37360534645">060 534 645</a></li><li><a href="mailto:info@tutunmoldova.md">info@tutunmoldova.md</a></li><li>с. Коржова, Криулянский район, Республика Молдова</li></ul></div></div>
+<div><h4>Контакты</h4><ul><li><a data-c="phone" href="tel:+37360534645">060 534 645</a></li><li><a data-c="email" href="mailto:info@tutunmoldova.md">info@tutunmoldova.md</a></li><li data-c="address">с. Коржова, Криулянский район, Республика Молдова</li></ul></div></div>
 <div class="bot">© 2026 Общественная ассоциация «Tutun Moldova». Все права защищены.</div></div></footer>
 <script src="../js/site.js" defer></script>
+<script src="../js/content.js" defer></script>
 <script src="../js/form.js" defer></script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </body>

@@ -30,7 +30,7 @@
 </defs></svg>
 <header class="header"><div class="in">
 <a class="logo" href="#top" aria-label="Tutun Moldova"><img src="img/logo.svg" alt="Tutun Moldova" width="171" height="36"></a>
-<nav class="nav" id="nav"><a href="#despre">Despre noi</a><a href="#membri">Membri</a><a href="#servicii">Servicii</a><a href="#istorie">Istoria tutunului</a><a href="#cultura">Cultura tutunului</a><a href="#contact">Contact</a></nav>
+<nav class="nav" id="nav"><a href="#despre">Despre noi</a><a href="#membri">Membri</a><a href="#servicii">Servicii</a><a href="#istorie">Istoria tutunului</a><a href="#cultura">Cultura tutunului</a><a href="#noutati" data-news-link hidden>Noutăți</a><a href="#contact">Contact</a></nav>
 <a class="lang" href="ru/" hreflang="ru" title="Русский">RU</a>
 <a class="cta" href="#contact" data-pick="0">Devino membru</a>
 <button class="burger" type="button" aria-label="Meniu" aria-controls="nav" aria-expanded="false"><svg><use href="#i-menu"/></svg></button>
@@ -41,12 +41,12 @@
 <section class="about" id="despre"><div class="wrap grid"><div><span class="eyebrow">Despre asociație</span><h2>O voce comună pentru sectorul tutunului</h2><div class="lead"><p>„Tutun Moldova” este o asociație obștească ce reunește producători și parteneri din industria tutunului din Republica Moldova.</p><p>Scopul nostru este de a promova interesele membrilor în relația cu statul, de a asigura o voce comună pentru sector și de a crea un hub de sprijin pentru micii fermieri.</p></div>
 <div class="facts"><div><b>5</b>membri fondatori</div><div><b>2023</b>anul înregistrării asociației</div><div><b>5</b>etape în care sprijinim fermierii</div></div></div>
 <div class="pic"><img src="img/recoltare.webp" alt="Recoltarea tutunului" width="1280" height="720" loading="lazy"><div class="motto">Creștem tradiția, cultivăm viitorul.</div></div></div></section>
-<section class="members" id="membri"><div class="wrap"><div class="head center"><span class="eyebrow">Membrii fondatori</span><h2>Partenerii care au pus bazele asociației</h2><p class="lead">Cei 5 membri fondatori reprezintă pilonii industriei tutunului din Republica Moldova.</p></div><div class="mgrid">
-<a class="mcard" href="https://agosgreen.com" target="_blank" rel="noopener"><span class="lg"><img src="img/m-agos.webp" alt="AGOS Green" loading="lazy"></span><b>AGOS Green</b><small>Membru fondator</small></a>
-<div class="mcard"><span class="lg"><img src="img/m-afina.webp" alt="AFINA-Vsh" loading="lazy"></span><b>AFINA-Vsh</b><small>Membru fondator</small></div>
-<div class="mcard"><span class="lg"><img src="img/m-citius.webp" alt="Citius-com" loading="lazy"></span><b>Citius-com</b><small>Membru fondator</small></div>
-<div class="mcard"><span class="lg"><img src="img/m-sbtobacco.webp" alt="S&amp;B Tobacco" loading="lazy"></span><b>S&amp;B Tobacco</b><small>Membru fondator</small></div>
-<div class="mcard"><span class="lg"><img src="img/m-schit.webp" alt="Schit-Agromex" loading="lazy"></span><b>Schit-Agromex</b><small>Membru fondator</small></div>
+<section class="members" id="membri"><div class="wrap"><div class="head center"><span class="eyebrow">Membrii fondatori</span><h2>Partenerii care au pus bazele asociației</h2><p class="lead">Cei 5 membri fondatori reprezintă pilonii industriei tutunului din Republica Moldova.</p></div><div class="mgrid" id="members-grid" data-tag="Membru fondator">
+<a class="mcard" href="https://agosgreen.com" target="_blank" rel="noopener"><span class="lg"><img src="img/uploads/agos.webp" alt="AGOS Green" loading="lazy"></span><b>AGOS Green</b><small>Membru fondator</small></a>
+<div class="mcard"><span class="lg"><img src="img/uploads/afina.webp" alt="AFINA-Vsh" loading="lazy"></span><b>AFINA-Vsh</b><small>Membru fondator</small></div>
+<div class="mcard"><span class="lg"><img src="img/uploads/citius.webp" alt="Citius-com" loading="lazy"></span><b>Citius-com</b><small>Membru fondator</small></div>
+<div class="mcard"><span class="lg"><img src="img/uploads/sbtobacco.webp" alt="S&amp;B Tobacco" loading="lazy"></span><b>S&amp;B Tobacco</b><small>Membru fondator</small></div>
+<div class="mcard"><span class="lg"><img src="img/uploads/schit.webp" alt="Schit-Agromex" loading="lazy"></span><b>Schit-Agromex</b><small>Membru fondator</small></div>
 </div><div class="head center" style="margin:72px 0 0"><h2>Cine poate deveni membru?</h2><p class="lead">Asociația este deschisă tuturor celor implicați în sectorul tutunului din Moldova.</p></div>
 <div class="who" style="margin-top:36px"><div><h3>Fermieri</h3><p>Gospodării și producători care cultivă tutun sau vor să înceapă.</p></div><div><h3>Procesatori și exportatori</h3><p>Companii care usucă, fermentează și valorifică tutunul.</p></div><div><h3>Parteneri</h3><p>Organizații și companii care lucrează alături de sector.</p></div></div></div></section>
 <section class="services" id="servicii"><div class="wrap"><div class="head center"><span class="eyebrow">Servicii și suport pentru fermieri</span><h2>De la sămânță până la fermentare</h2><p class="lead">AO „Tutun Moldova” oferă asistență completă pentru fermierii care doresc să cultive tutun, de la sămânță până la fermentare.</p></div><div class="sgrid">
@@ -71,11 +71,12 @@
 </div></div></section>
 <section class="culture" id="cultura"><div class="wrap grid"><div class="pics"><img src="img/camp-aerian.webp" alt="Câmp de tutun văzut de sus" width="1280" height="720" loading="lazy"><img src="img/camp-lucru.webp" alt="Lucrători într-un câmp de tutun" width="1280" height="720" loading="lazy"><img src="img/uscare.webp" alt="Frunze de tutun la uscat" width="1280" height="850" loading="lazy"></div>
 <div><span class="eyebrow">Cultura tutunului</span><h2>Zone potrivite pentru cultivare</h2><p class="lead">Sudul și centrul Moldovei oferă cele mai bune condiții pentru cultivarea tutunului.</p><h3 style="margin-top:36px">Etapele de creștere și recoltare</h3><ol class="steps"><li><span>Pregătirea solului și producerea răsadului</span></li><li><span>Plantarea în câmp</span></li><li><span>Îngrijirea culturii pe parcursul sezonului</span></li><li><span>Recoltarea frunzelor</span></li><li><span>Uscarea și fermentarea</span></li></ol></div></div></section>
+<section class="news" id="noutati" data-more="Citește mai mult" data-less="Mai puțin" hidden><div class="wrap"><div class="head center"><span class="eyebrow">Noutăți</span><h2>Noutăți și comunicate</h2></div><div class="ngrid" id="news-grid"></div></div></section>
 <section class="join"><div class="wrap in"><div><h2>Vreau să devin membru</h2><p class="lead">Procesul este simplu și transparent.</p></div><div class="jsteps"><div><span>01</span>Completezi formularul</div><div><span>02</span>Te contactăm pentru detalii</div><div><span>03</span>Devii membru activ</div></div></div></section>
 <section class="contact" id="contact"><div class="wrap grid"><div><span class="eyebrow">Contact</span><h2>Ai întrebări? Suntem aici pentru tine.</h2><p class="lead">Completează formularul și te vom contacta în cel mai scurt timp.</p><ul class="info">
-<li><span class="ic"><svg><use href="#i-phone"/></svg></span><span><small>Telefon</small><a href="tel:+37360534645">060 534 645</a></span></li>
-<li><span class="ic"><svg><use href="#i-mail"/></svg></span><span><small>Email</small><a href="mailto:info@tutunmoldova.md">info@tutunmoldova.md</a></span></li>
-<li><span class="ic"><svg><use href="#i-pin"/></svg></span><span><small>Adresă juridică</small><b>sat. Corjova, r-nul Criuleni, Republica Moldova</b></span></li></ul></div>
+<li><span class="ic"><svg><use href="#i-phone"/></svg></span><span><small>Telefon</small><a data-c="phone" href="tel:+37360534645">060 534 645</a></span></li>
+<li><span class="ic"><svg><use href="#i-mail"/></svg></span><span><small>Email</small><a data-c="email" href="mailto:info@tutunmoldova.md">info@tutunmoldova.md</a></span></li>
+<li><span class="ic"><svg><use href="#i-pin"/></svg></span><span><small>Adresă juridică</small><b data-c="address">sat. Corjova, r-nul Criuleni, Republica Moldova</b></span></li></ul></div>
 <form class="offer" method="post" data-endpoint="https://aventurine.tech/static-forms/" data-msg-captcha="Te rugăm să confirmi că nu ești robot și să încerci din nou." data-msg-sending="Se trimite…" data-msg-ok="Mulțumim! Am primit mesajul și te contactăm în cel mai scurt timp." data-msg-error="Mesajul nu a putut fi trimis. Te rugăm să ne suni la 060 534 645 sau să ne scrii la info@tutunmoldova.md.">
 <input type="hidden" name="site" value="tutunmoldova.md"><input type="hidden" name="lang" value="ro">
 <div class="trap" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
@@ -88,9 +89,10 @@
 </main>
 <footer><div class="wrap"><div class="top"><div><img src="img/logo.svg" alt="Tutun Moldova" width="209" height="44"><p>Creștem tradiția, cultivăm viitorul. Asociația care unește producătorii de tutun din Republica Moldova.</p></div>
 <div><h4>Navigare</h4><ul><li><a href="#despre">Despre noi</a></li><li><a href="#membri">Membri</a></li><li><a href="#servicii">Servicii</a></li><li><a href="#istorie">Istoria tutunului</a></li><li><a href="#cultura">Cultura tutunului</a></li></ul></div>
-<div><h4>Contact</h4><ul><li><a href="tel:+37360534645">060 534 645</a></li><li><a href="mailto:info@tutunmoldova.md">info@tutunmoldova.md</a></li><li>sat. Corjova, r-nul Criuleni, Republica Moldova</li></ul></div></div>
+<div><h4>Contact</h4><ul><li><a data-c="phone" href="tel:+37360534645">060 534 645</a></li><li><a data-c="email" href="mailto:info@tutunmoldova.md">info@tutunmoldova.md</a></li><li data-c="address">sat. Corjova, r-nul Criuleni, Republica Moldova</li></ul></div></div>
 <div class="bot">© 2026 Asociația Obștească „Tutun Moldova”. Toate drepturile rezervate.</div></div></footer>
 <script src="js/site.js" defer></script>
+<script src="js/content.js" defer></script>
 <script src="js/form.js" defer></script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </body>

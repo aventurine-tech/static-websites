@@ -1,5 +1,12 @@
 # Pages CMS (https://app.pagescms.org): what can be edited in the browser.
 # Each entry points at a content file of one site in this repository.
+media:
+  - name: tutunmoldova
+    label: "tutunmoldova.md: images"
+    input: tutunmoldova.md/img/uploads
+    output: /img/uploads
+    categories: [image]
+    rename: safe
 content:
   - name: agosgreen-jobs
     label: "agosgreen.com: job vacancies"
@@ -40,3 +47,101 @@ content:
           - name: details_en
             label: Details (English)
             type: text
+  - name: tutunmoldova-news
+    label: "tutunmoldova.md: news"
+    type: file
+    path: tutunmoldova.md/data/news.json
+    fields:
+      - name: news
+        label: News
+        description: "The News section of tutunmoldova.md shows one card per item, newest first. With no news the section and its menu link are hidden."
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{date} {title_ro}"
+        fields:
+          - name: active
+            label: Shown on the site
+            type: boolean
+            default: true
+          - name: date
+            label: Date
+            type: date
+            required: true
+          - name: title_ro
+            label: Title (Romanian)
+            type: string
+            required: true
+          - name: title_ru
+            label: Title (Russian)
+            description: "If empty, the Russian page shows the Romanian text."
+            type: string
+          - name: text_ro
+            label: Text (Romanian)
+            description: "An empty line starts a new paragraph."
+            type: text
+          - name: text_ru
+            label: Text (Russian)
+            type: text
+          - name: image
+            label: Photo
+            description: "Optional. A wide photo works best."
+            type: image
+            options:
+              media: tutunmoldova
+  - name: tutunmoldova-members
+    label: "tutunmoldova.md: founding members"
+    type: file
+    path: tutunmoldova.md/data/members.json
+    fields:
+      - name: members
+        label: Founding members
+        description: "One card per member, in this order."
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{name}"
+        fields:
+          - name: name
+            label: Name
+            type: string
+            required: true
+          - name: logo
+            label: Logo
+            type: image
+            options:
+              media: tutunmoldova
+          - name: url
+            label: Website
+            description: "Optional. With an address the card becomes a link."
+            type: string
+          - name: text_ro
+            label: Short description (Romanian)
+            type: text
+          - name: text_ru
+            label: Short description (Russian)
+            description: "If empty, the Russian page shows the Romanian text."
+            type: text
+  - name: tutunmoldova-contact
+    label: "tutunmoldova.md: contact details"
+    type: file
+    path: tutunmoldova.md/data/contact.json
+    fields:
+      - name: phone
+        label: Phone
+        description: "As it should be shown, for example 060 534 645."
+        type: string
+        required: true
+      - name: email
+        label: Email shown on the site
+        description: "Only the address visitors see. Where the form sends messages is set on the server."
+        type: string
+        required: true
+      - name: address_ro
+        label: Address (Romanian)
+        type: string
+      - name: address_ru
+        label: Address (Russian)
+        type: string

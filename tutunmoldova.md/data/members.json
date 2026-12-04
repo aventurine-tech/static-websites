@@ -1,0 +1,9 @@
+{
+  "members": [
+    { "name": "AGOS Green", "logo": "/img/uploads/agos.webp", "url": "https://agosgreen.com", "text_ro": "", "text_ru": "" },
+    { "name": "AFINA-Vsh", "logo": "/img/uploads/afina.webp", "url": "", "text_ro": "", "text_ru": "" },
+    { "name": "Citius-com", "logo": "/img/uploads/citius.webp", "url": "", "text_ro": "", "text_ru": "" },
+    { "name": "S&B Tobacco", "logo": "/img/uploads/sbtobacco.webp", "url": "", "text_ro": "", "text_ru": "" },
+    { "name": "Schit-Agromex", "logo": "/img/uploads/schit.webp", "url": "", "text_ro": "", "text_ru": "" }
+  ]
+}
