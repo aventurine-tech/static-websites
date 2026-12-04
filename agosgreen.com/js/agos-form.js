@@ -89,10 +89,16 @@
         atom = el.querySelector('.tn-atom');
         if (atom && atom.agGrown) { atom.style.height = ''; atom.agGrown = false; }
       }
-      var extra = Math.max(0, Math.round(form.offsetHeight - it.base));
+      var delta = Math.round(form.offsetHeight - it.base), extra = Math.max(0, delta);
+      var low = anchored(it.elem) && typeof window.t396_elem__renderViewOneField === 'function';
       // The block becomes taller by what the form grew.
       it.rule.textContent = '';
-      if (!extra) return;
+      if (!extra) {
+        // Shorter than designed (only the thank-you box is left): a form fixed to the bottom
+        // would hang at its old place or drop down, so put its top back where it was.
+        if (low && delta) { window.t396_elem__renderViewOneField(it.elem, 'top'); it.elem.style.translate = '0 ' + delta + 'px'; }
+        return;
+      }
       var h = it.board.offsetHeight + extra, id = '#' + it.rec.id;
       it.rule.textContent = id + ' .t396__artboard,' + id + ' .t396__carrier,' + id + ' .t396__filter{height:' + h + 'px !important;min-height:' + h + 'px !important}';
       // A form fixed to the bottom grows upwards: have the Tilda script place it for its
