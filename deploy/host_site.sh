@@ -100,7 +100,7 @@ rm -rf "$BAK"
 
 # 4. Check, asking this server directly (works before DNS is changed)
 check() { # scheme path
-  curl -s -k -o /tmp/host_site_body -w '%{http_code}' --resolve "$DOMAIN:80:127.0.0.1" --resolve "$DOMAIN:443:127.0.0.1" "$1://$DOMAIN$2" || true
+  curl -s -k --noproxy '*' -o /tmp/host_site_body -w '%{http_code}' --resolve "$DOMAIN:80:127.0.0.1" --resolve "$DOMAIN:443:127.0.0.1" "$1://$DOMAIN$2" || true
 }
 if [ "$KEEP" = HTTPS ]; then SCHEME=https; else SCHEME=http; fi
 if [ -z "${NO_RELOAD:-}" ]; then
