@@ -1,0 +1,46 @@
+# Writes the pages of the generated sites again when their content or generator changes.
+# Content files (content/<site>/*.json) are edited in Pages CMS; each save is a commit on dev,
+# and this workflow turns it into HTML and commits the result.
+name: Build pages from content
+
+on:
+  push:
+    branches: [dev]
+    paths:
+      - 'content/**'
+      - 'build/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dev
+      - name: Run every site generator
+        run: |
+          set -e
+          for script in build/*.py; do
+            echo "== $script"
+            python3 "$script"
+          done
+      - name: Commit the pages if they changed
+        run: |
+          set -e
+          if git diff --quiet; then echo "Pages are up to date."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qam "Pages rebuilt from content"
+          for try in 1 2 3; do
+            if git push origin HEAD:dev; then exit 0; fi
+            git pull --rebase origin dev
+          done
+          exit 1
