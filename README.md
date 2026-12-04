@@ -10,6 +10,16 @@ Static sites, one folder per domain. Each folder is the web root for that domain
 | `agosgreen.com/` | Original Tilda design, kept as it was (RO + EN). Built from the Tilda export by a script (kept with the project files, `agosgreen/build.py`): pages in folders named after their addresses, one plain header, self-hosted font, no calls to Tilda. The two forms are still drawn by the Tilda scripts; `js/agos-form.js` sends them to the form handler on the server. Job vacancies are content: `agosgreen.com/data/jobs.json`, edited in Pages CMS (`.pages.yml` in the repo root); `js/agos-jobs.js` draws the cards and hides the list when it is empty. Draft: the pages carry noindex until go-live. |
 | `tutunmoldova.md/` | Site of the association Tutun Moldova (RO + RU), rebuilt as one static page per language from the earlier WordPress theme: same brown and gold look, logo, photos and texts. Both pages are written by a script kept with the project files (`tutunmoldova/build.py`). Form posts to the form handler on the server. Draft: the pages carry noindex until go-live. |
 
+## Hosting on the server
+
+`deploy/host_site.sh <domain>` serves one folder of this repository on its own domain from the server
+that also runs the Django sites: a clone in `/opt/static-websites` (branch `dev`) and one nginx file per
+domain, made from the templates in `deploy/nginx/`. Step 1 (`bash host_site.sh pelete.md`) works before
+DNS is changed; step 2 (`--tls`) gets the certificate once the domain points to the server. To publish
+later changes, run the script for that domain again (it pulls the newest files). On the real domain nginx
+takes the `noindex` tag out of the pages, so the preview copy stays hidden from search engines while the
+live site is indexed.
+
 `deploy/static_preview.sh` puts a zipped site folder on the server's preview port (8088) without touching the live sites.
 
 Preview of the `dev` branch: https://aventurine-tech.github.io/static-websites/

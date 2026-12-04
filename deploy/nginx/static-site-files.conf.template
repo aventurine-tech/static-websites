@@ -22,13 +22,11 @@ location ~ /\.(?!well-known) { deny all; access_log off; log_not_found off; }
 
 location ~* \.(?:woff2?|webp|jpe?g|png|gif|svg|ico|mp4|webm)$ {
     expires 7d;
-    add_header X-Content-Type-Options "nosniff" always;
     try_files $uri =404;
 }
 
 location ~* \.(?:css|js)$ {
     expires 1h;
-    add_header X-Content-Type-Options "nosniff" always;
     try_files $uri =404;
 }
 
