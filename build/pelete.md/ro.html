@@ -80,7 +80,7 @@
     <aside class="equiv calc" id="calculator" data-disc-from="{{DISC_FROM}}" data-gas="{{GAS_PRICE}}" data-a1="{{KG_A1}}" data-a2="{{KG_A2}}" data-cur="lei" data-ton="t">
       <small>Calculează de câți peleți ai nevoie</small>
       <label class="calc-in"><span>Consumul tău de gaz pe sezon</span><span class="calc-num"><input type="number" id="calc-gas" min="100" max="20000" step="100" value="1500" inputmode="numeric"> m³</span></label>
-      <input type="range" id="calc-range" min="300" max="10000" step="100" value="1500" aria-label="Consumul tău de gaz pe sezon">
+      <input type="range" id="calc-range" min="100" max="5000" step="100" value="1500" aria-label="Consumul tău de gaz pe sezon">
       <div class="calc-pick" role="group" aria-label="Produs"><button type="button" data-p="a1" class="on" aria-pressed="true">Peleți A1</button><button type="button" data-p="a2" aria-pressed="false">Peleți A2</button></div>
       <div class="calc-out"><span class="n"><span id="calc-tons">3</span><sub>t</sub></span><span class="u">peleți <span id="calc-name">A1</span> pe sezon</span></div>
       <dl class="calc-money" id="calc-money" hidden><div><dt>Cost peleți</dt><dd id="calc-pellet"></dd></div><div><dt>Cost gaz</dt><dd id="calc-gascost"></dd></div><div class="save" id="calc-save-row"><dt>Economisești</dt><dd id="calc-save"></dd></div></dl>

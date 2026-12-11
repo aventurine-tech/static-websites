@@ -80,7 +80,7 @@
     <aside class="equiv calc" id="calculator" data-disc-from="{{DISC_FROM}}" data-gas="{{GAS_PRICE}}" data-a1="{{KG_A1}}" data-a2="{{KG_A2}}" data-cur="леев" data-ton="т">
       <small>Рассчитайте, сколько пеллет вам нужно</small>
       <label class="calc-in"><span>Ваш расход газа за сезон</span><span class="calc-num"><input type="number" id="calc-gas" min="100" max="20000" step="100" value="1500" inputmode="numeric"> м³</span></label>
-      <input type="range" id="calc-range" min="300" max="10000" step="100" value="1500" aria-label="Ваш расход газа за сезон">
+      <input type="range" id="calc-range" min="100" max="5000" step="100" value="1500" aria-label="Ваш расход газа за сезон">
       <div class="calc-pick" role="group" aria-label="Продукт"><button type="button" data-p="a1" class="on" aria-pressed="true">Пеллеты A1</button><button type="button" data-p="a2" aria-pressed="false">Пеллеты A2</button></div>
       <div class="calc-out"><span class="n"><span id="calc-tons">3</span><sub>т</sub></span><span class="u">пеллет <span id="calc-name">A1</span> на сезон</span></div>
       <dl class="calc-money" id="calc-money" hidden><div><dt>Стоимость пеллет</dt><dd id="calc-pellet"></dd></div><div><dt>Стоимость газа</dt><dd id="calc-gascost"></dd></div><div class="save" id="calc-save-row"><dt>Экономия</dt><dd id="calc-save"></dd></div></dl>
