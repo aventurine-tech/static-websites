@@ -475,11 +475,15 @@ content:
     fields:
       - name: a1
         label: "Pellets A1: price per ton, in lei"
-        description: "Only the number, for example 4500. Left empty, the card shows no price and the button says \"Cere prețul\"."
+        description: "Only the number, for example 8800 (that is 8,80 lei per kg). Left empty, the card shows no price and the button says \"Cere prețul\"."
         type: string
-      - name: a3
-        label: "Pellets A3: price per ton, in lei"
+      - name: a2
+        label: "Pellets A2: price per ton, in lei"
         description: "Only the number. Left empty, the card shows no price."
+        type: string
+      - name: gas
+        label: "Calculator: natural gas price per m3, in lei (with VAT)"
+        description: "The household tariff, for example 26,14. The calculator compares it with the pellet prices above and shows the saving. Update it when the tariff changes. Left empty, the calculator shows only tons."
         type: string
       - name: note_ro
         label: Small note under the price (Romanian)

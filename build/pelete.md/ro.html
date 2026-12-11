@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pelete.md – Peleți ECO pentru încălzire eficientă</title>
-<meta name="description" content="Peleți din rumeguș 100% natural, fabricați în Moldova. Clasa A1 pentru locuințe și A3 pentru centrale industriale. Livrare rapidă în toată țara.">
+<meta name="description" content="Peleți din rumeguș 100% natural, fabricați în Moldova. Clasele A1 și A2 pentru încălzirea locuințelor. Livrare rapidă în toată țara.">
 <meta name="robots" content="noindex, nofollow"><!-- remove when the site goes live -->
 <link rel="canonical" href="https://pelete.md/">
 <link rel="alternate" hreflang="ro" href="https://pelete.md/">
 <link rel="alternate" hreflang="ru" href="https://pelete.md/ru/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Pelete.md – Peleți ECO pentru încălzire eficientă">
-<meta property="og:description" content="Peleți din rumeguș 100% natural, fabricați în Moldova. Clasa A1 pentru locuințe și A3 pentru centrale industriale. Livrare rapidă în toată țara.">
+<meta property="og:description" content="Peleți din rumeguș 100% natural, fabricați în Moldova. Clasele A1 și A2 pentru încălzirea locuințelor. Livrare rapidă în toată țara.">
 <meta property="og:url" content="https://pelete.md/">
 <meta property="og:image" content="https://pelete.md/img/og.jpg">
 <meta name="theme-color" content="#17120f">
@@ -77,14 +77,16 @@
         <li><svg><use href="#i-check"/></svg>Consultanță gratuită</li>
       </ul>
     </div>
-    <aside class="equiv calc" id="calculator" data-disc-from="{{DISC_FROM}}" data-ton="t">
+    <aside class="equiv calc" id="calculator" data-disc-from="{{DISC_FROM}}" data-gas="{{GAS_PRICE}}" data-a1="{{KG_A1}}" data-a2="{{KG_A2}}" data-cur="lei" data-ton="t">
       <small>Calculează de câți peleți ai nevoie</small>
       <label class="calc-in"><span>Consumul tău de gaz pe sezon</span><span class="calc-num"><input type="number" id="calc-gas" min="100" max="20000" step="100" value="1500" inputmode="numeric"> m³</span></label>
       <input type="range" id="calc-range" min="300" max="10000" step="100" value="1500" aria-label="Consumul tău de gaz pe sezon">
-      <div class="calc-out"><span class="n"><span id="calc-tons">3</span><sub>t</sub></span><span class="u">peleți A1 pe sezon</span></div>
+      <div class="calc-pick" role="group" aria-label="Produs"><button type="button" data-p="a1" class="on" aria-pressed="true">Peleți A1</button><button type="button" data-p="a2" aria-pressed="false">Peleți A2</button></div>
+      <div class="calc-out"><span class="n"><span id="calc-tons">3</span><sub>t</sub></span><span class="u">peleți <span id="calc-name">A1</span> pe sezon</span></div>
+      <dl class="calc-money" id="calc-money" hidden><div><dt>Cost peleți</dt><dd id="calc-pellet"></dd></div><div><dt>Cost gaz</dt><dd id="calc-gascost"></dd></div><div class="save" id="calc-save-row"><dt>Economisești</dt><dd id="calc-save"></dd></div></dl>
       {{CALC_BADGE}}
       <a class="btn btn-primary" href="#contact" id="calc-cta" data-label="Cere prețul pentru">Cere prețul pentru 3 t <svg><use href="#i-arrow"/></svg></a>
-      <p>Estimare orientativă: 2 kg de peleți A1 înlocuiesc aproximativ 1 m³ de gaz natural.</p>
+      <p>{{CALC_NOTE}}</p>
     </aside>
   </div>
 </section>
@@ -98,33 +100,31 @@
     </div>
     <div class="products">
       <article class="product">
-        <div class="ph"><img src="img/a1.webp" alt="Peleți A1 din rumeguș de lemn" width="1100" height="733" loading="lazy"><span class="tag">Utilizare casnică</span></div>
+        <div class="ph"><img src="img/a1.webp" alt="Peleți A1 din rumeguș de lemn de conifere" width="1100" height="733" loading="lazy"><span class="tag">Esență moale (conifere)</span></div>
         <div class="body">
           <h3>Peleți <b>A1</b></h3>
-          <p>100% peleți din rumeguș de lemn esență tare pentru încălzirea locuințelor. Fără scoarță, rășini, vopsele, conservanți sau alte substanțe chimice de legare.</p>
+          <p>100% peleți din rumeguș de lemn de esență moale (conifere).</p>
           <table class="spec">
-            <tr><td>Diametru</td><td>6–8 mm</td></tr>
+            <tr><td>Diametru</td><td>6 mm</td></tr>
             <tr><td>Putere calorifică</td><td>19–20 MJ/kg</td></tr>
-            <tr><td>Conținut cenușă</td><td>0,35–2,7 %</td></tr>
+            <tr><td>Conținut cenușă</td><td>0,35–1,2 %</td></tr>
             <tr><td>Umiditate</td><td>5,3–9 %</td></tr>
-            <tr><td>Utilizare</td><td>Cazane casnice automatizate</td></tr>
+            <tr><td>Utilizare</td><td>Cazane Defro, termoșeminee și alte tipuri de cazane performante</td></tr>
           </table>
 {{PRICE_A1}}          <a class="btn btn-primary" href="#contact" data-pick="0">{{BTN_A1}} <svg><use href="#i-arrow"/></svg></a>
         </div>
       </article>
       <article class="product">
-        <div class="ph"><img src="img/a3.webp" alt="Peleți A3 pentru uz industrial" width="1100" height="733" loading="lazy"><span class="tag">Utilizare industrială</span></div>
+        <div class="ph"><img src="img/a2.webp" alt="Peleți A2 din rumeguș de lemn de esență tare" width="1100" height="733" loading="lazy"><span class="tag">Esență tare</span></div>
         <div class="body">
-          <h3>Peleți <b>A3</b></h3>
-          <p>50% rumeguș de lemn, 50% reziduuri vegetale. Peleți pentru cazane industriale și centrale termice, care asigură energie calorică eficientă.</p>
+          <h3>Peleți <b>A2</b></h3>
+          <p>100% peleți din rumeguș de lemn esență tare pentru încălzirea locuințelor. Fără scoarță, rășini, vopsele, conservanți sau alte substanțe chimice de legare.</p>
           <table class="spec">
-            <tr><td>Diametru</td><td>6–8 mm</td></tr>
-            <tr><td>Putere calorifică</td><td>17–18 MJ/kg</td></tr>
-            <tr><td>Conținut cenușă</td><td>2,7–4 %</td></tr>
-            <tr><td>Umiditate</td><td>8–10 %</td></tr>
-            <tr><td>Utilizare</td><td>Centrale și cazane industriale</td></tr>
+            <tr><td>Diametru</td><td>6 mm</td></tr>
+            <tr><td>Conținut cenușă</td><td>2–3 %</td></tr>
+            <tr><td>Utilizare</td><td>Cazane cu curățare automată</td></tr>
           </table>
-{{PRICE_A3}}          <a class="btn btn-primary" href="#contact" data-pick="1">{{BTN_A3}} <svg><use href="#i-arrow"/></svg></a>
+{{PRICE_A2}}          <a class="btn btn-primary" href="#contact" data-pick="1">{{BTN_A2}} <svg><use href="#i-arrow"/></svg></a>
         </div>
       </article>
     </div>
@@ -239,7 +239,7 @@
         <label>Telefon *<input name="phone" type="tel" required autocomplete="tel" placeholder="+373"></label>
       </div>
       <div class="two">
-        <label>Produs<select name="product"><option>Peleți A1 (casnic)</option><option>Peleți A3 (industrial)</option><option>Nu sunt sigur</option></select></label>
+        <label>Produs<select name="product"><option>Peleți A1</option><option>Peleți A2</option><option>Nu sunt sigur</option></select></label>
         <label>Cantitate (tone)<input name="quantity" inputmode="decimal" maxlength="20" placeholder="3"></label>
       </div>
       <div class="two">

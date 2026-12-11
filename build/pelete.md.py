@@ -22,9 +22,13 @@ TEMPLATES = os.path.join(ROOT, 'build', 'pelete.md')
 ARROW = '<svg><use href="#i-arrow"/></svg>'
 TEXT = {
     'ro': {'offer_btn': 'Cere oferta', 'ask': 'Cere prețul pentru %s', 'order': 'Comandă %s',
-           'per_ton': 'lei / tonă', 'hours': 'Program'},
+           'per_ton': 'lei / tonă', 'hours': 'Program',
+           'note': 'Estimare orientativă: 2 kg de peleți înlocuiesc aproximativ 1 m³ de gaz natural.',
+           'note_money': ' Calcul la tariful gazului de %(gas)s lei/m³ (cu TVA) și la prețul peleților de %(a1)s lei/kg pentru A1 și %(a2)s lei/kg pentru A2.'},
     'ru': {'offer_btn': 'Запросить предложение', 'ask': 'Узнать цену на %s', 'order': 'Заказать %s',
-           'per_ton': 'леев за тонну', 'hours': 'График работы'},
+           'per_ton': 'леев за тонну', 'hours': 'График работы',
+           'note': 'Ориентировочный расчёт: 2 кг пеллет заменяют примерно 1 м³ природного газа.',
+           'note_money': ' Расчёт по тарифу на газ %(gas)s лея/м³ (с НДС) и цене пеллет %(a1)s лея/кг для A1 и %(a2)s лея/кг для A2.'},
 }
 
 
@@ -119,8 +123,25 @@ def page(lang):
         'HOURS_ROW': hours_row, 'OFFERS': ''.join(cards), 'CALC_BADGE': calc_badge,
         'DISC_FROM': str(disc_from), 'FAQ': faq,
     }
+    # calculator in lei: gas tariff per m3 and pellet prices per kg (from the prices per ton)
+    def number(value):
+        try:
+            return max(0.0, float(re.sub(r'[^0-9.,]', '', str(value if value is not None else '')).replace(',', '.') or 0))
+        except ValueError:
+            return 0.0
+
+    def shown(value):
+        return ('%.2f' % value).replace('.', ',')
+    gas = number(PRICES.get('gas'))
+    kg = dict((k, int(re.sub(r'\D', '', str(PRICES.get(k) or '')) or 0) / 1000.0) for k in ('a1', 'a2'))
+    values['GAS_PRICE'] = '%g' % gas
+    values['KG_A1'] = '%g' % kg['a1']
+    values['KG_A2'] = '%g' % kg['a2']
+    values['CALC_NOTE'] = t['note']
+    if gas and kg['a1'] and kg['a2']:
+        values['CALC_NOTE'] += t['note_money'] % {'gas': shown(gas), 'a1': shown(kg['a1']), 'a2': shown(kg['a2'])}
     note = pick(PRICES, 'note', lang)
-    for key in ('a1', 'a3'):
+    for key in ('a1', 'a2'):
         name = key.upper()
         amount = price(PRICES.get(key))
         values['PRICE_' + name] = ''

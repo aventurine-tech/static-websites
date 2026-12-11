@@ -2,7 +2,9 @@
 (function () {
   var form = document.querySelector('form.offer');
 
-  // "How many pellets do I need": 2 kg of A1 pellets replace about 1 m3 of gas.
+  // "How many pellets do I need": 2 kg of pellets replace about 1 m3 of gas. With a gas
+  // tariff and pellet prices set (data-gas, data-a1, data-a2, lei per m3 / per kg) it also
+  // shows what the pellets cost, what the gas costs and the difference.
   var calc = document.getElementById('calculator');
   if (calc) {
     var num = document.getElementById('calc-gas');
@@ -15,6 +17,15 @@
     var discFrom = parseFloat(calc.getAttribute('data-disc-from')) || 0;
     var arrow = cta.querySelector('svg');
     var tons = 3;
+    var product = 'a1';
+    var picks = calc.querySelectorAll('.calc-pick button');
+    var nameOut = document.getElementById('calc-name');
+    var money = document.getElementById('calc-money');
+    var gasPrice = parseFloat(calc.getAttribute('data-gas')) || 0;
+    var cur = calc.getAttribute('data-cur') || 'lei';
+    var lei = function (n) {
+      return String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g, '\u00a0') + '\u00a0' + cur;
+    };
     var update = function (src) {
       var gas = Math.max(0, Math.min(20000, parseFloat(src.value) || 0));
       if (src === range) num.value = gas; else range.value = gas;
@@ -24,13 +35,31 @@
       disc.hidden = !discFrom || tons < discFrom;
       cta.textContent = cta.getAttribute('data-label') + ' ' + shown + ' ' + ton + ' ';
       cta.appendChild(arrow);
+      var kgPrice = parseFloat(calc.getAttribute('data-' + product)) || 0;
+      if (money) {
+        money.hidden = !(gasPrice && kgPrice && gas);
+        var pellets = tons * 1000 * kgPrice, gasCost = gas * gasPrice;
+        document.getElementById('calc-pellet').textContent = lei(pellets);
+        document.getElementById('calc-gascost').textContent = lei(gasCost);
+        document.getElementById('calc-save').textContent = lei(gasCost - pellets);
+        document.getElementById('calc-save-row').hidden = gasCost - pellets <= 0;
+      }
     };
+    picks.forEach(function (b) {
+      b.addEventListener('click', function () {
+        product = b.getAttribute('data-p');
+        picks.forEach(function (o) { o.classList.toggle('on', o === b); o.setAttribute('aria-pressed', o === b); });
+        if (nameOut) nameOut.textContent = product.toUpperCase();
+        update(num);
+      });
+    });
+    update(num);
     num.addEventListener('input', function () { update(num); });
     range.addEventListener('input', function () { update(range); });
     cta.addEventListener('click', function () {
       if (!form) return;
       form.quantity.value = String(tons).replace('.', ',');
-      form.product.selectedIndex = 0;
+      form.product.selectedIndex = product === 'a2' ? 1 : 0;
     });
   }
 

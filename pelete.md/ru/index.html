@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pelete.md – ЭКО-пеллеты для эффективного отопления</title>
-<meta name="description" content="Пеллеты из 100% натуральных опилок, произведённые в Молдове. Класс A1 для дома и A3 для промышленных котельных. Быстрая доставка по всей стране.">
+<meta name="description" content="Пеллеты из 100% натуральных опилок, произведённые в Молдове. Классы A1 и A2 для отопления дома. Быстрая доставка по всей стране.">
 <meta name="robots" content="noindex, nofollow"><!-- remove when the site goes live -->
 <link rel="canonical" href="https://pelete.md/ru/">
 <link rel="alternate" hreflang="ro" href="https://pelete.md/">
 <link rel="alternate" hreflang="ru" href="https://pelete.md/ru/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Pelete.md – ЭКО-пеллеты для эффективного отопления">
-<meta property="og:description" content="Пеллеты из 100% натуральных опилок, произведённые в Молдове. Класс A1 для дома и A3 для промышленных котельных. Быстрая доставка по всей стране.">
+<meta property="og:description" content="Пеллеты из 100% натуральных опилок, произведённые в Молдове. Классы A1 и A2 для отопления дома. Быстрая доставка по всей стране.">
 <meta property="og:url" content="https://pelete.md/ru/">
 <meta property="og:image" content="https://pelete.md/img/og.jpg">
 <meta name="theme-color" content="#17120f">
@@ -77,14 +77,16 @@
         <li><svg><use href="#i-check"/></svg>Бесплатная консультация</li>
       </ul>
     </div>
-    <aside class="equiv calc" id="calculator" data-disc-from="20" data-ton="т">
+    <aside class="equiv calc" id="calculator" data-disc-from="20" data-gas="26.14" data-a1="8.8" data-a2="7.8" data-cur="леев" data-ton="т">
       <small>Рассчитайте, сколько пеллет вам нужно</small>
       <label class="calc-in"><span>Ваш расход газа за сезон</span><span class="calc-num"><input type="number" id="calc-gas" min="100" max="20000" step="100" value="1500" inputmode="numeric"> м³</span></label>
       <input type="range" id="calc-range" min="300" max="10000" step="100" value="1500" aria-label="Ваш расход газа за сезон">
-      <div class="calc-out"><span class="n"><span id="calc-tons">3</span><sub>т</sub></span><span class="u">пеллет A1 на сезон</span></div>
+      <div class="calc-pick" role="group" aria-label="Продукт"><button type="button" data-p="a1" class="on" aria-pressed="true">Пеллеты A1</button><button type="button" data-p="a2" aria-pressed="false">Пеллеты A2</button></div>
+      <div class="calc-out"><span class="n"><span id="calc-tons">3</span><sub>т</sub></span><span class="u">пеллет <span id="calc-name">A1</span> на сезон</span></div>
+      <dl class="calc-money" id="calc-money" hidden><div><dt>Стоимость пеллет</dt><dd id="calc-pellet"></dd></div><div><dt>Стоимость газа</dt><dd id="calc-gascost"></dd></div><div class="save" id="calc-save-row"><dt>Экономия</dt><dd id="calc-save"></dd></div></dl>
       <div class="calc-badges"><span id="calc-disc" hidden>Скидка до 15%</span></div>
       <a class="btn btn-primary" href="#contact" id="calc-cta" data-label="Узнать цену на">Узнать цену на 3 т <svg><use href="#i-arrow"/></svg></a>
-      <p>Ориентировочный расчёт: 2 кг пеллет A1 заменяют примерно 1 м³ природного газа.</p>
+      <p>Ориентировочный расчёт: 2 кг пеллет заменяют примерно 1 м³ природного газа. Расчёт по тарифу на газ 26,14 лея/м³ (с НДС) и цене пеллет 8,80 лея/кг для A1 и 7,80 лея/кг для A2.</p>
     </aside>
   </div>
 </section>
@@ -98,33 +100,33 @@
     </div>
     <div class="products">
       <article class="product">
-        <div class="ph"><img src="../img/a1.webp" alt="Пеллеты A1 из древесных опилок" width="1100" height="733" loading="lazy"><span class="tag">Для дома</span></div>
+        <div class="ph"><img src="../img/a1.webp" alt="Пеллеты A1 из опилок хвойных пород" width="1100" height="733" loading="lazy"><span class="tag">Хвойные породы</span></div>
         <div class="body">
           <h3>Пеллеты <b>A1</b></h3>
-          <p>100% пеллеты из опилок твёрдых пород древесины для отопления жилых домов. Без коры, смол, красок, консервантов и других химических связующих веществ.</p>
+          <p>100% пеллеты из опилок мягких (хвойных) пород древесины.</p>
           <table class="spec">
-            <tr><td>Диаметр</td><td>6–8 мм</td></tr>
+            <tr><td>Диаметр</td><td>6 мм</td></tr>
             <tr><td>Теплотворная способность</td><td>19–20 МДж/кг</td></tr>
-            <tr><td>Зольность</td><td>0,35–2,7 %</td></tr>
+            <tr><td>Зольность</td><td>0,35–1,2 %</td></tr>
             <tr><td>Влажность</td><td>5,3–9 %</td></tr>
-            <tr><td>Применение</td><td>Автоматические бытовые котлы</td></tr>
+            <tr><td>Применение</td><td>Котлы Defro, термокамины и другие высокоэффективные котлы</td></tr>
           </table>
-          <a class="btn btn-primary" href="#contact" data-pick="0">Узнать цену на A1 <svg><use href="#i-arrow"/></svg></a>
+          <p class="price"><b>8 800</b> леев за тонну</p>
+          <a class="btn btn-primary" href="#contact" data-pick="0">Заказать A1 <svg><use href="#i-arrow"/></svg></a>
         </div>
       </article>
       <article class="product">
-        <div class="ph"><img src="../img/a3.webp" alt="Пеллеты A3 для промышленного использования" width="1100" height="733" loading="lazy"><span class="tag">Для промышленности</span></div>
+        <div class="ph"><img src="../img/a2.webp" alt="Пеллеты A2 из опилок твёрдых пород древесины" width="1100" height="733" loading="lazy"><span class="tag">Твёрдые породы</span></div>
         <div class="body">
-          <h3>Пеллеты <b>A3</b></h3>
-          <p>50% древесных опилок, 50% растительных остатков. Пеллеты для промышленных котлов и котельных, обеспечивающие эффективную тепловую энергию.</p>
+          <h3>Пеллеты <b>A2</b></h3>
+          <p>100% пеллеты из опилок твёрдых пород древесины для отопления жилых домов. Без коры, смол, красок, консервантов и других химических связующих веществ.</p>
           <table class="spec">
-            <tr><td>Диаметр</td><td>6–8 мм</td></tr>
-            <tr><td>Теплотворная способность</td><td>17–18 МДж/кг</td></tr>
-            <tr><td>Зольность</td><td>2,7–4 %</td></tr>
-            <tr><td>Влажность</td><td>8–10 %</td></tr>
-            <tr><td>Применение</td><td>Промышленные котлы и котельные</td></tr>
+            <tr><td>Диаметр</td><td>6 мм</td></tr>
+            <tr><td>Зольность</td><td>2–3 %</td></tr>
+            <tr><td>Применение</td><td>Котлы с автоматической очисткой</td></tr>
           </table>
-          <a class="btn btn-primary" href="#contact" data-pick="1">Узнать цену на A3 <svg><use href="#i-arrow"/></svg></a>
+          <p class="price"><b>7 800</b> леев за тонну</p>
+          <a class="btn btn-primary" href="#contact" data-pick="1">Заказать A2 <svg><use href="#i-arrow"/></svg></a>
         </div>
       </article>
     </div>
@@ -216,7 +218,7 @@
       <h2>Что клиенты хотят знать перед заказом</h2>
     </div>
     <div class="faq">
-      <details><summary>Чем отличаются пеллеты A1 и A3?</summary><p>A1 сделаны на 100% из опилок твёрдых пород древесины, имеют теплотворную способность 19–20 МДж/кг и оставляют мало золы (0,35–2,7%). Они подходят для автоматических бытовых котлов. A3 состоят на 50% из древесных опилок и на 50% из растительных остатков, дают 17–18 МДж/кг и 2,7–4% золы и предназначены для промышленных котлов и котельных.</p></details>
+      <details><summary>Чем отличаются пеллеты A1 и A2?</summary><p>A1 сделаны на 100% из опилок мягких (хвойных) пород древесины, имеют диаметр 6 мм и оставляют очень мало золы (0,35–1,2%). Они подходят для котлов Defro, термокаминов и других высокоэффективных котлов. A2 сделаны на 100% из опилок твёрдых пород древесины, имеют диаметр 6 мм и зольность 2–3% и подходят для котлов с автоматической очисткой.</p></details>
       <details><summary>Сколько пеллет нужно на сезон?</summary><p>Примерно 2 кг пеллет A1 заменяют 1 м³ природного газа. Введите свой расход газа в калькулятор выше, а мы бесплатно поможем подобрать нужный объём.</p></details>
       <details><summary>Вы доставляете в мой населённый пункт?</summary><p>Да, мы доставляем по всей Молдове. При заказе от 3 тонн доставка бесплатная.</p></details>
       <details><summary>Как хранить пеллеты?</summary><p>В сухом проветриваемом месте, защищённом от дождя и влаги, желательно на поддонах, а не прямо на земле. В сухости пеллеты сохраняют своё качество.</p></details>
@@ -246,7 +248,7 @@
         <label>Телефон *<input name="phone" type="tel" required autocomplete="tel" placeholder="+373"></label>
       </div>
       <div class="two">
-        <label>Продукт<select name="product"><option>Пеллеты A1 (для дома)</option><option>Пеллеты A3 (промышленные)</option><option>Не уверен</option></select></label>
+        <label>Продукт<select name="product"><option>Пеллеты A1</option><option>Пеллеты A2</option><option>Не уверен</option></select></label>
         <label>Количество (тонн)<input name="quantity" inputmode="decimal" maxlength="20" placeholder="3"></label>
       </div>
       <div class="two">

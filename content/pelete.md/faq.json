@@ -1,10 +1,10 @@
 {
   "items": [
     {
-      "q_ro": "Ce diferență este între peleții A1 și A3?",
-      "a_ro": "A1 sunt făcuți 100% din rumeguș de lemn esență tare, au putere calorifică de 19–20 MJ/kg și lasă puțină cenușă (0,35–2,7%). Sunt potriviți pentru cazanele casnice automatizate. A3 conțin 50% rumeguș de lemn și 50% reziduuri vegetale, au 17–18 MJ/kg și 2,7–4% cenușă, fiind destinați centralelor și cazanelor industriale.",
-      "q_ru": "Чем отличаются пеллеты A1 и A3?",
-      "a_ru": "A1 сделаны на 100% из опилок твёрдых пород древесины, имеют теплотворную способность 19–20 МДж/кг и оставляют мало золы (0,35–2,7%). Они подходят для автоматических бытовых котлов. A3 состоят на 50% из древесных опилок и на 50% из растительных остатков, дают 17–18 МДж/кг и 2,7–4% золы и предназначены для промышленных котлов и котельных."
+      "q_ro": "Ce diferență este între peleții A1 și A2?",
+      "a_ro": "A1 sunt făcuți 100% din rumeguș de lemn de esență moale (conifere), au diametrul de 6 mm și lasă foarte puțină cenușă (0,35–1,2%). Sunt potriviți pentru cazane Defro, termoșeminee și alte tipuri de cazane performante. A2 sunt făcuți 100% din rumeguș de lemn de esență tare, au diametrul de 6 mm și 2–3% cenușă, fiind potriviți pentru cazanele cu curățare automată.",
+      "q_ru": "Чем отличаются пеллеты A1 и A2?",
+      "a_ru": "A1 сделаны на 100% из опилок мягких (хвойных) пород древесины, имеют диаметр 6 мм и оставляют очень мало золы (0,35–1,2%). Они подходят для котлов Defro, термокаминов и других высокоэффективных котлов. A2 сделаны на 100% из опилок твёрдых пород древесины, имеют диаметр 6 мм и зольность 2–3% и подходят для котлов с автоматической очисткой."
     },
     {
       "q_ro": "De câți peleți am nevoie pentru un sezon?",
