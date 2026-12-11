@@ -7,6 +7,7 @@ two generated pages. The contact details, offers, prices and questions are conte
 content/pelete.md/*.json and edited in Pages CMS (.pages.yml). A GitHub workflow runs this
 script whenever the content, the templates or the script change.
 """
+import hashlib
 import io
 import json
 import os
@@ -64,6 +65,17 @@ OFFERS = content('offers')
 PRICES = content('prices')
 FAQ = [i for i in content('faq').get('items') or [] if (i.get('q_ro') or '').strip()]
 
+def version():
+    """Changes whenever the stylesheet or a script changes, so browsers and the CDN
+    fetch the new file instead of a cached one."""
+    digest = hashlib.sha1()
+    for name in ('css/site.css', 'js/site.js', 'js/form.js'):
+        with io.open(os.path.join(ROOT, 'pelete.md', name), 'rb') as fh:
+            digest.update(fh.read())
+    return digest.hexdigest()[:8]
+
+
+VERSION = version()
 _phone = (CONTACT.get('phone') or '').strip()
 _digits = re.sub(r'\D', '', _phone)
 # a local number (061 156 004) is dialled as +373 61 156 004
@@ -149,6 +161,8 @@ def page(lang):
         if amount:
             values['PRICE_' + name] = '          <p class="price"><b>%s</b> %s%s</p>\n' % (
                 amount, t['per_ton'], '<small>%s</small>' % clean(note) if note else '')
+
+    values['V'] = VERSION
 
     def put(match):
         return values[match.group(1)]
