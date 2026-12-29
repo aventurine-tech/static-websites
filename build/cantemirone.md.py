@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Builds cantemirone.md (RO) and cantemirone.md/ru/ (RU), the site of Global Business Center.
+"""Builds cantemirone.md (RO) and cantemirone.md/ru/ (RU), the site of Cantemir One.
 
 Run from anywhere:  python3 build/cantemirone.md.py
 Contact details, search texts, the list of free spaces and the photos are content,
@@ -24,7 +24,7 @@ ENDPOINT = 'https://aventurine.tech/static-forms/'
 SITEKEY = '0x4AAAAAAGeHM0noiBVOKX2n'
 LAT, LON = 47.01628, 28.85373
 NOINDEX = True  # the tag is taken out by nginx on the real domain; keep its spelling
-VERSION = '1'
+VERSION = '2'
 
 
 def content(name):
@@ -69,14 +69,14 @@ T = {
         'tag': 'Chișinău',
         'eye': 'Centru de afaceri clasa A · Chișinău',
         'h1': 'Adresa de afaceri <em>care vorbește</em> pentru compania dumneavoastră',
-        'hero_p': 'Global Business Center: birouri de clasă A pe bd. Dimitrie Cantemir 1/1, la câteva minute de centrul Chișinăului.',
+        'hero_p': 'Cantemir One: birouri de clasă A pe bd. Dimitrie Cantemir 1/1, la câteva minute de centrul Chișinăului.',
         'b_offer': 'Solicită o ofertă', 'b_visit': 'Programează o vizionare', 'b_spaces': 'Spații de închiriat',
         'facts': [('Clasa A', 'categoria clădirii'), ('5 200 m²', 'suprafață totală'), ('Cantemir 1/1', 'pe bulevard, lângă centru'), ('Heliport', 'pe acoperișul clădirii')],
         'ab_eye': 'Clădirea',
         'ab_h': 'Un reper al Chișinăului de afaceri',
-        'ab_p': ['Global Business Center este una dintre cele mai cunoscute clădiri de birouri din capitală. Fațada din sticlă, vizibilă de pe bulevardul Dimitrie Cantemir, este o adresă pe care partenerii și clienții dumneavoastră o găsesc fără explicații.',
+        'ab_p': ['Cantemir One este una dintre cele mai cunoscute clădiri de birouri din capitală. Fațada din sticlă, vizibilă de pe bulevardul Dimitrie Cantemir, este o adresă pe care partenerii și clienții dumneavoastră o găsesc fără explicații.',
                  'Clădirea oferă spații de birouri de clasă A pentru companii care au nevoie de un sediu reprezentativ: de la birouri compacte până la suprafețe întinse pe un etaj întreg.'],
-        'cap': ('Global Business Center', 'bd. Dimitrie Cantemir 1/1'),
+        'cap': ('Cantemir One', 'bd. Dimitrie Cantemir 1/1'),
         'adv_eye': 'Avantaje',
         'adv_h': 'Tot ce are nevoie un sediu de companie',
         'adv_p': 'Clădirea, amplasarea și serviciile sunt gândite pentru ca echipa dumneavoastră să lucreze fără griji.',
@@ -100,7 +100,7 @@ T = {
         'loc_h': 'Aproape de tot ce contează',
         'loc_p': 'Clădirea se află la intrarea în centrul orașului, pe una dintre arterele principale ale Chișinăului.',
         'near': [('Stație de troleibuz „Hotel Cosmos”', 'câteva minute pe jos'), ('Bd. Ștefan cel Mare și Sfânt', '5 min cu mașina'), ('Gara Feroviară', '5 min cu mașina'), ('Aeroportul Internațional Chișinău', 'circa 20 min')],
-        'b_route': 'Deschide traseul', 'map_title': 'Harta: Global Business Center',
+        'b_route': 'Deschide traseul', 'map_title': 'Harta: Cantemir One',
         'con_eye': 'Contacte',
         'con_h': 'Solicitați o ofertă sau o vizionare',
         'con_p': 'Lăsați datele de contact și vă sunăm pentru a stabili detaliile.',
@@ -114,7 +114,7 @@ T = {
         'm_ok': 'Vă mulțumim! Am primit cererea și revenim în cel mai scurt timp.',
         'm_error': 'Cererea nu a putut fi trimisă. Vă rugăm să încercați din nou puțin mai târziu.',
         'foot_p': 'Clădire de birouri clasa A în Chișinău.',
-        'copy': 'Global Business Center. Toate drepturile rezervate.',
+        'copy': 'Cantemir One. Toate drepturile rezervate.',
         'call': 'Sună',
     },
     'ru': {
@@ -125,14 +125,14 @@ T = {
         'tag': 'Кишинёв',
         'eye': 'Бизнес-центр класса A · Кишинёв',
         'h1': 'Деловой адрес, <em>который говорит</em> за вашу компанию',
-        'hero_p': 'Global Business Center: офисы класса A на бул. Димитрие Кантемир 1/1, в нескольких минутах от центра Кишинёва.',
+        'hero_p': 'Cantemir One: офисы класса A на бул. Димитрие Кантемир 1/1, в нескольких минутах от центра Кишинёва.',
         'b_offer': 'Запросить предложение', 'b_visit': 'Записаться на просмотр', 'b_spaces': 'Аренда офисов',
         'facts': [('Класс A', 'категория здания'), ('5 200 м²', 'общая площадь'), ('Кантемир 1/1', 'на бульваре, рядом с центром'), ('Вертолётная площадка', 'на крыше здания')],
         'ab_eye': 'Здание',
         'ab_h': 'Ориентир делового Кишинёва',
-        'ab_p': ['Global Business Center — одно из самых узнаваемых офисных зданий столицы. Стеклянный фасад, заметный с бульвара Димитрие Кантемир, — это адрес, который ваши партнёры и клиенты находят без объяснений.',
+        'ab_p': ['Cantemir One — одно из самых узнаваемых офисных зданий столицы. Стеклянный фасад, заметный с бульвара Димитрие Кантемир, — это адрес, который ваши партнёры и клиенты находят без объяснений.',
                  'В здании расположены офисные помещения класса A для компаний, которым нужен представительный офис: от компактных кабинетов до площадей на целый этаж.'],
-        'cap': ('Global Business Center', 'бул. Димитрие Кантемир 1/1'),
+        'cap': ('Cantemir One', 'бул. Димитрие Кантемир 1/1'),
         'adv_eye': 'Преимущества',
         'adv_h': 'Всё, что нужно офису компании',
         'adv_p': 'Здание, расположение и сервис продуманы так, чтобы ваша команда работала без забот.',
@@ -156,7 +156,7 @@ T = {
         'loc_h': 'Рядом со всем важным',
         'loc_p': 'Здание находится на въезде в центр города, на одной из главных магистралей Кишинёва.',
         'near': [('Остановка троллейбуса «Hotel Cosmos»', 'несколько минут пешком'), ('Бул. Штефан чел Маре ши Сфынт', '5 мин на машине'), ('Железнодорожный вокзал', '5 мин на машине'), ('Международный аэропорт Кишинёва', 'около 20 мин')],
-        'b_route': 'Проложить маршрут', 'map_title': 'Карта: Global Business Center',
+        'b_route': 'Проложить маршрут', 'map_title': 'Карта: Cantemir One',
         'con_eye': 'Контакты',
         'con_h': 'Запросите предложение или просмотр',
         'con_p': 'Оставьте контактные данные, и мы перезвоним, чтобы обсудить детали.',
@@ -170,7 +170,7 @@ T = {
         'm_ok': 'Спасибо! Мы получили запрос и свяжемся с вами в ближайшее время.',
         'm_error': 'Не удалось отправить запрос. Пожалуйста, попробуйте ещё раз чуть позже.',
         'foot_p': 'Офисное здание класса A в Кишинёве.',
-        'copy': 'Global Business Center. Все права защищены.',
+        'copy': 'Cantemir One. Все права защищены.',
         'call': 'Позвонить',
     },
 }
@@ -214,7 +214,7 @@ def tower(w, h, seed, shift=0.0):
 def img_or_art(key, base, w, h, seed, shift=0.0, cls='photo'):
     src = (GALLERY.get(key) or '').strip()
     if src:
-        return '<img class="%s" src="%s%s" alt="Global Business Center" width="%d" height="%d">' % (cls, base, clean(src), w, h)
+        return '<img class="%s" src="%s%s" alt="Cantemir One" width="%d" height="%d">' % (cls, base, clean(src), w, h)
     return tower(w, h, seed, shift)
 
 
@@ -239,7 +239,7 @@ def page(lang):
     a('<meta name="theme-color" content="#0b1016">\n<link rel="icon" type="image/svg+xml" href="%simg/favicon.svg">' % base)
     a('<link rel="preload" href="%sfonts/playfair-display-%s-wght-normal.woff2" as="font" type="font/woff2" crossorigin>' % (base, 'latin' if lang == 'ro' else 'cyrillic'))
     a('<link rel="stylesheet" href="%scss/site.css?v=%s">' % (base, VERSION))
-    ld = {'@context': 'https://schema.org', '@type': 'Place', 'name': 'Global Business Center', 'url': DOMAIN,
+    ld = {'@context': 'https://schema.org', '@type': 'Place', 'name': 'Cantemir One', 'url': DOMAIN,
           'address': {'@type': 'PostalAddress', 'streetAddress': 'bd. Dimitrie Cantemir 1/1', 'addressLocality': 'Chișinău', 'postalCode': 'MD-2001', 'addressCountry': 'MD'},
           'geo': {'@type': 'GeoCoordinates', 'latitude': LAT, 'longitude': LON}}
     if PHONE_TEL:
@@ -249,7 +249,7 @@ def page(lang):
     a('<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>%s</defs></svg>' % ''.join('<symbol id="i-%s" viewBox="0 0 24 24">%s</symbol>' % (k, re.sub(r'(\.\d*?)0+(?=\D)', lambda m: m.group(1) if m.group(1) != '.' else '', v)) for k, v in sorted(ICONS.items())))
     a('<a class="skip" href="#main">%s</a>' % t['skip'])
 
-    logo = '<a class="logo" href="./" aria-label="Global Business Center"><span class="mark">GBC</span><span class="name">Global Business Center<small>%s</small></span></a>' % t['tag']
+    logo = '<a class="logo" href="./" aria-label="Cantemir One"><span class="mark">C1</span><span class="name">Cantemir One<small>Business Center</small></span></a>'
     a('<header class="header"><div class="wrap in">%s<nav class="nav" id="nav">%s<a href="#contact">%s</a></nav>' % (logo, ''.join('<a href="#%s">%s</a>' % n for n in t['nav']), t['nav_contact']))
     a('<a class="lang" href="%s" hreflang="%s" lang="%s" title="%s">%s</a>' % (t['other'][1], t['other'][0].lower(), t['other'][0].lower(), t['other'][2], t['other'][0]))
     a('<a class="btn btn-gold btn-sm hcta" href="#contact">%s</a>' % t['b_offer'])
@@ -269,7 +269,7 @@ def page(lang):
 
     if PHOTOS:
         a('<section id="galerie"><div class="wrap"><div class="head"><span class="eyebrow">%s</span><h2>%s</h2></div><div class="gal">%s</div></div></section>' % (
-            t['gal_eye'], t['gal_h'], ''.join('<a href="%s%s" target="_blank" rel="noopener"><img src="%s%s" alt="%s" loading="lazy"></a>' % (base, clean(i['image']), base, clean(i['image']), pick(i, 'alt') or 'Global Business Center') for i in PHOTOS)))
+            t['gal_eye'], t['gal_h'], ''.join('<a href="%s%s" target="_blank" rel="noopener"><img src="%s%s" alt="%s" loading="lazy"></a>' % (base, clean(i['image']), base, clean(i['image']), pick(i, 'alt') or 'Cantemir One') for i in PHOTOS)))
 
     a('<section class="spaces" id="spatii"><div class="wrap"><div class="head"><span class="eyebrow light">%s</span><h2>%s</h2><p class="lead">%s</p></div>' % (t['sp_eye'], t['sp_h'], t['sp_p']))
     if SPACES:

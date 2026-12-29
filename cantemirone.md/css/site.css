@@ -47,7 +47,7 @@ section{padding:112px 0}
 .header .in{display:flex;align-items:center;gap:22px;height:80px;max-width:1360px}
 .logo{flex:none;display:inline-flex;align-items:center;gap:14px;text-decoration:none;color:#fff;line-height:1}
 .logo .mark{display:grid;place-items:center;width:46px;height:46px;border:1px solid var(--gold);color:var(--gold);font:500 17px/1 var(--serif);letter-spacing:.06em}
-.logo .name{display:grid;gap:5px;font:700 13px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase}
+.logo .name{display:grid;gap:6px;font:700 15px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase}
 .logo .name small{font-weight:500;font-size:10.5px;letter-spacing:.24em;color:#aab3bd}
 .nav{display:flex;gap:6px;margin:0 auto}
 .nav a{color:#dfe4e9;text-decoration:none;font-size:14.5px;font-weight:600;padding:10px 14px;white-space:nowrap}
@@ -193,9 +193,9 @@ section{padding:112px 0}
   .logo .mark{width:40px;height:40px;font-size:15px}
   .header .in{gap:12px}
   .logo{gap:10px;min-width:0}
-  .logo .name{font-size:10.5px;letter-spacing:.12em}
+  .logo .name{font-size:13px}
   .lang{flex:none}
-  .logo .name small{display:none}
+
   .hero{min-height:0}
   .hero .wrap{padding-top:128px}
   .hero .lead{font-size:18px}
