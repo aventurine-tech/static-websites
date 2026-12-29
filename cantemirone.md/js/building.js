@@ -33,10 +33,10 @@ function label(text, sub) {
   const c = document.createElement('canvas'); c.width = 1024; c.height = 256;
   const g = c.getContext('2d');
   g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle';
-  g.font = '600 118px Manrope, Arial, sans-serif';
-  if ('letterSpacing' in g) g.letterSpacing = '14px';
+  g.font = '600 100px Onest, Arial, sans-serif';
+  if ('letterSpacing' in g) g.letterSpacing = '10px';
   g.fillText(text, 512, sub ? 104 : 128);
-  if (sub) { g.font = '500 44px Manrope, Arial, sans-serif'; if ('letterSpacing' in g) g.letterSpacing = '16px'; g.fillStyle = '#e6cf9f'; g.fillText(sub, 512, 206); }
+  if (sub) { g.font = '500 44px Onest, Arial, sans-serif'; if ('letterSpacing' in g) g.letterSpacing = '16px'; g.fillStyle = '#e6cf9f'; g.fillText(sub, 512, 206); }
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
   return new THREE.MeshBasicMaterial({ map: t, transparent: true, toneMapped: false });
 }
@@ -192,6 +192,6 @@ export function start(canvas) {
 const el = document.getElementById('b3d');
 if (el) {
   // the name on the facade is drawn with the site's font, so wait for it
-  const font = document.fonts && document.fonts.load ? document.fonts.load('600 100px Manrope', 'CANTEMIR ONE').catch(() => {}) : Promise.resolve();
+  const font = document.fonts && document.fonts.load ? document.fonts.load('600 100px Onest', 'CANTEMIR ONE').catch(() => {}) : Promise.resolve();
   font.then(() => { try { window.b3d = start(el); } catch (err) { el.remove(); } });
 }

@@ -23,7 +23,7 @@ ENDPOINT = 'https://aventurine.tech/static-forms/'
 SITEKEY = '0x4AAAAAAGeHM0noiBVOKX2n'
 LAT, LON = 47.01628, 28.85373
 NOINDEX = True  # the tag is taken out by nginx on the real domain; keep its spelling
-VERSION = '5'
+VERSION = '7'
 
 
 def content(name):
@@ -214,7 +214,7 @@ def page(lang):
     a('<link rel="alternate" hreflang="ro" href="%s">\n<link rel="alternate" hreflang="ru" href="%sru/">\n<link rel="alternate" hreflang="x-default" href="%s">' % (DOMAIN, DOMAIN, DOMAIN))
     a('<meta property="og:type" content="website">\n<meta property="og:title" content="%s">\n<meta property="og:description" content="%s">\n<meta property="og:url" content="%s">\n<meta property="og:image" content="%simg/og.jpg">\n<meta property="og:locale" content="%s">' % (t['title'], t['desc'], url, DOMAIN, 'ro_RO' if lang == 'ro' else 'ru_RU'))
     a('<meta name="theme-color" content="#0b1016">\n<link rel="icon" type="image/svg+xml" href="%simg/favicon.svg">' % base)
-    a('<link rel="preload" href="%sfonts/playfair-display-%s-wght-normal.woff2" as="font" type="font/woff2" crossorigin>' % (base, 'latin' if lang == 'ro' else 'cyrillic'))
+    a('<link rel="preload" href="%sfonts/onest-%s-wght-normal.woff2" as="font" type="font/woff2" crossorigin>' % (base, 'latin' if lang == 'ro' else 'cyrillic'))
     a('<link rel="stylesheet" href="%scss/site.css?v=%s">' % (base, VERSION))
     ld = {'@context': 'https://schema.org', '@type': 'Place', 'name': 'Cantemir One', 'url': DOMAIN,
           'address': {'@type': 'PostalAddress', 'streetAddress': 'bd. Dimitrie Cantemir 1/1', 'addressLocality': 'Chișinău', 'postalCode': 'MD-2001', 'addressCountry': 'MD'},
