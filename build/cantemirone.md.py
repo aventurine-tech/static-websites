@@ -10,7 +10,6 @@ changes; do not edit the two HTML files by hand.
 import io
 import json
 import os
-import random
 import re
 import sys
 from html import escape
@@ -24,7 +23,7 @@ ENDPOINT = 'https://aventurine.tech/static-forms/'
 SITEKEY = '0x4AAAAAAGeHM0noiBVOKX2n'
 LAT, LON = 47.01628, 28.85373
 NOINDEX = True  # the tag is taken out by nginx on the real domain; keep its spelling
-VERSION = '3'
+VERSION = '5'
 
 
 def content(name):
@@ -86,7 +85,7 @@ T = {
                 ('shield', 'Pază și acces controlat', 'Pază permanentă, supraveghere video și recepție la intrarea în clădire.'),
                 ('cog', 'Infrastructură tehnică', 'Lifturi, climatizare și ventilare, conexiuni de internet prin fibră optică.'),
                 ('plan', 'Spații flexibile', 'Suprafețe care pot fi împărțite și amenajate după structura echipei dumneavoastră.')],
-        'gal_eye': 'Galerie', 'gal_h': 'Clădirea în imagini',
+        'gal_eye': 'Galerie', 'gal_h': 'Clădirea în imagini', 'gal_alt': 'Cantemir One, vizualizare 3D',
         'sp_eye': 'Spații de închiriat',
         'sp_h': 'Birouri disponibile',
         'sp_p': 'Spuneți-ne de ce suprafață aveți nevoie și vă prezentăm spațiile libere în acest moment, cu plan și condiții de închiriere.',
@@ -142,7 +141,7 @@ T = {
                 ('shield', 'Охрана и контроль доступа', 'Круглосуточная охрана, видеонаблюдение и ресепшн на входе в здание.'),
                 ('cog', 'Техническая инфраструктура', 'Лифты, кондиционирование и вентиляция, оптоволоконный интернет.'),
                 ('plan', 'Гибкие площади', 'Помещения можно разделить и обустроить под структуру вашей команды.')],
-        'gal_eye': 'Галерея', 'gal_h': 'Здание в фотографиях',
+        'gal_eye': 'Галерея', 'gal_h': 'Здание в изображениях', 'gal_alt': 'Cantemir One, 3D-визуализация',
         'sp_eye': 'Аренда офисов',
         'sp_h': 'Свободные офисы',
         'sp_p': 'Сообщите, какая площадь вам нужна, и мы покажем свободные сейчас помещения с планом и условиями аренды.',
@@ -182,40 +181,18 @@ def ic(name, cls=''):
     return '<svg%s viewBox="0 0 24 24" aria-hidden="true"><use href="#i-%s"/></svg>' % (' class="%s"' % cls if cls else '', name)
 
 
-def tower(w, h, seed, shift=0.0):
-    """A drawn glass facade at dusk, used until real photos are added."""
-    rnd = random.Random(seed)
-    o = ['<svg class="art" viewBox="0 0 %d %d" preserveAspectRatio="xMidYMax slice" aria-hidden="true">' % (w, h)]
-    o.append('<defs><linearGradient id="sky%d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1016"/><stop offset=".62" stop-color="#16222f"/><stop offset="1" stop-color="#3a3a3c"/></linearGradient>'
-             '<linearGradient id="gl%d" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6f93ad"/><stop offset="1" stop-color="#27394a"/></linearGradient></defs>' % (seed, seed))
-    o.append('<rect width="%d" height="%d" fill="url(#sky%d)"/>' % (w, h, seed))
-    x0 = w * shift
-    # (left, top, width, cell width, cell height, base opacity)
-    blocks = [(x0 + w * .50, h * .46, w * .11, 17, 24, .30), (x0 + w * .60, h * .09, w * .21, 21, 29, .55), (x0 + w * .81, h * .30, w * .12, 19, 26, .38)]
-    for bx, by, bw, cw, ch, base in blocks:
-        o.append('<rect x="%.0f" y="%.0f" width="%.0f" height="%.0f" fill="#0e151c"/>' % (bx, by, bw, h - by))
-        cols = int((bw - 8) // (cw + 4))
-        pad = (bw - cols * (cw + 4) + 4) / 2
-        y = by + 10
-        while y < h:
-            for c in range(cols):
-                r = rnd.random()
-                lit = r > .93
-                op = 1 if lit else base * (.35 + .65 * rnd.random()) * (1 - .35 * c / max(cols, 1))
-                o.append('<rect x="%.0f" y="%.0f" width="%d" height="%d" fill="%s" opacity="%.2f"/>' % (bx + pad + c * (cw + 4), y, cw, ch, '#d9b577' if lit else 'url(#gl%d)' % seed, op))
-            y += ch + 5
-    mx, my, mw = blocks[1][0], blocks[1][1], blocks[1][2]
-    o.append('<rect x="%.0f" y="%.0f" width="%.0f" height="5" fill="#c6a063"/>' % (mx - 6, my - 5, mw + 12))
-    o.append('<rect x="%.0f" y="%.0f" width="2" height="46" fill="#8b98a5"/>' % (mx + mw * .5, my - 51))
-    o.append('</svg>')
-    return ''.join(o)
-
-
-def img_or_art(key, base, w, h, seed, shift=0.0, cls='photo'):
-    src = (GALLERY.get(key) or '').strip()
+def hero_art(base):
+    """A photo if one is set in the content, else the 3D model over its still picture."""
+    src = (GALLERY.get('hero') or '').strip()
     if src:
-        return '<img class="%s" src="%s%s" alt="Cantemir One" width="%d" height="%d">' % (cls, base, clean(src), w, h)
-    return tower(w, h, seed, shift)
+        return '<img class="photo" src="%s%s" alt="Cantemir One" width="1600" height="900">' % (base, clean(src))
+    return ('<picture><source media="(max-width:720px)" srcset="%simg/3d-hero-phone.jpg?v=%s"><img class="photo" src="%simg/3d-hero.jpg?v=%s" alt="Cantemir One" width="1600" height="900"></picture>'
+            '<canvas id="b3d" aria-hidden="true"></canvas>') % (base, VERSION, base, VERSION)
+
+
+def about_art(base):
+    src = (GALLERY.get('about') or '').strip() or 'img/3d-front.jpg?v=' + VERSION
+    return '<img src="%s%s" alt="Cantemir One" width="800" height="1000" loading="lazy">' % (base, clean(src))
 
 
 def page(lang):
@@ -256,11 +233,11 @@ def page(lang):
     a('<button class="burger" type="button" aria-label="%s" aria-expanded="false" aria-controls="nav"><span></span><span></span></button></div></header>' % t['menu'])
 
     a('<main id="main">')
-    a('<section class="hero" id="intro">%s<div class="shade"></div><div class="wrap"><span class="eyebrow light">%s</span><h1>%s</h1><p class="lead">%s</p>' % (img_or_art('hero', base, 1600, 900, 7), t['eye'], t['h1'], t['hero_p']))
+    a('<section class="hero" id="intro">%s<div class="shade"></div><div class="wrap"><span class="eyebrow light">%s</span><h1>%s</h1><p class="lead">%s</p>' % (hero_art(base), t['eye'], t['h1'], t['hero_p']))
     a('<div class="btns"><a class="btn btn-gold" href="#contact">%s %s</a><a class="btn btn-line" href="#spatii">%s</a></div>' % (t['b_offer'], ic('arrow'), t['b_spaces']))
     a('<ul class="facts">%s</ul></div></section>' % ''.join('<li><b>%s</b><span>%s</span></li>' % f for f in t['facts']))
 
-    a('<section class="about" id="despre"><div class="wrap grid"><div class="plate">%s<p class="cap"><small>%s</small>%s</p></div>' % (img_or_art('about', base, 800, 1000, 11, -.42, ''), t['cap'][1], t['cap'][0]))
+    a('<section class="about" id="despre"><div class="wrap grid"><div class="plate">%s<p class="cap"><small>%s</small>%s</p></div>' % (about_art(base), t['cap'][1], t['cap'][0]))
     a('<div class="text"><span class="eyebrow">%s</span><h2>%s</h2><div class="lead" style="color:inherit">%s</div><a class="btn btn-dark" href="#contact">%s %s</a></div></div></section>' % (
         t['ab_eye'], t['ab_h'], ''.join('<p>%s</p>' % p for p in t['ab_p']), t['b_visit'], ic('arrow')))
 
@@ -269,7 +246,7 @@ def page(lang):
 
     if PHOTOS:
         a('<section id="galerie"><div class="wrap"><div class="head"><span class="eyebrow">%s</span><h2>%s</h2></div><div class="gal">%s</div></div></section>' % (
-            t['gal_eye'], t['gal_h'], ''.join('<a href="%s%s" target="_blank" rel="noopener"><img src="%s%s" alt="%s" loading="lazy"></a>' % (base, clean(i['image']), base, clean(i['image']), pick(i, 'alt') or 'Cantemir One') for i in PHOTOS)))
+            t['gal_eye'], t['gal_h'], ''.join('<a href="%s%s" target="_blank" rel="noopener"><img src="%s%s" alt="%s" loading="lazy"></a>' % (base, clean(i['image']), base, clean(i['image']), pick(i, 'alt') or t['gal_alt']) for i in PHOTOS)))
 
     a('<section class="spaces" id="spatii"><div class="wrap"><div class="head"><span class="eyebrow light">%s</span><h2>%s</h2><p class="lead">%s</p></div>' % (t['sp_eye'], t['sp_h'], t['sp_p']))
     if SPACES:
@@ -316,7 +293,7 @@ def page(lang):
         logo, t['foot_p'], ''.join('<a href="#%s">%s</a>' % n for n in t['nav']), t['nav_contact'], fc, t['copy']))
     call = '<a class="btn btn-line" href="tel:%s">%s %s</a>' % (PHONE_TEL, ic('phone'), t['call']) if PHONE_TEL else ''
     a('<div class="mbar">%s<a class="btn btn-gold" href="#contact">%s</a></div>' % (call, t['b_offer']))
-    a('<script src="%sjs/site.js?v=%s" defer></script>\n<script src="%sjs/form.js?v=%s" defer></script>\n<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>\n</body>\n</html>\n' % (base, VERSION, base, VERSION))
+    a('<script src="%sjs/site.js?v=%s" defer></script>\n<script src="%sjs/form.js?v=%s" defer></script>\n<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>%s\n</body>\n</html>\n' % (base, VERSION, base, VERSION, '' if (GALLERY.get('hero') or '').strip() else '\n<script type="module" src="%sjs/building.js?v=%s"></script>' % (base, VERSION)))
     return '\n'.join(o)
 
 
