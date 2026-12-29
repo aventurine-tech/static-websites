@@ -78,6 +78,7 @@
         }
         grid.appendChild(card);
       });
+      box.querySelector('.ag-jobs__lead').textContent = box.getAttribute('data-lead') || '';
       box.hidden = false;
     })
     .catch(function () {});
