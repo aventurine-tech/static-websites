@@ -23,7 +23,7 @@ ENDPOINT = 'https://aventurine.tech/static-forms/'
 SITEKEY = '0x4AAAAAAGeHM0noiBVOKX2n'
 LAT, LON = 47.01628, 28.85373
 NOINDEX = True  # the tag is taken out by nginx on the real domain; keep its spelling
-VERSION = '7'
+VERSION = '8'
 
 
 def content(name):
@@ -67,7 +67,7 @@ T = {
         'menu': 'Meniu', 'skip': 'Sari la conținut',
         'tag': 'Chișinău',
         'eye': 'Centru de afaceri clasa A · Chișinău',
-        'h1': 'Adresa de afaceri <em>care vorbește</em> pentru compania dumneavoastră',
+        'h1': 'Biroul dumneavoastră, <em>la adresa numărul unu</em>',
         'hero_p': 'Cantemir One: birouri de clasă A pe bd. Dimitrie Cantemir 1/1, la câteva minute de centrul Chișinăului.',
         'b_offer': 'Solicită o ofertă', 'b_visit': 'Programează o vizionare', 'b_spaces': 'Spații de închiriat',
         'facts': [('Clasa A', 'categoria clădirii'), ('5 535 m²', 'suprafață totală'), ('2010', 'anul dării în exploatare'), ('Heliport', 'pe acoperișul clădirii')],
@@ -123,7 +123,7 @@ T = {
         'menu': 'Меню', 'skip': 'Перейти к содержанию',
         'tag': 'Кишинёв',
         'eye': 'Бизнес-центр класса A · Кишинёв',
-        'h1': 'Деловой адрес, <em>который говорит</em> за вашу компанию',
+        'h1': 'Ваш офис <em>по адресу номер один</em>',
         'hero_p': 'Cantemir One: офисы класса A на бул. Димитрие Кантемир 1/1, в нескольких минутах от центра Кишинёва.',
         'b_offer': 'Запросить предложение', 'b_visit': 'Записаться на просмотр', 'b_spaces': 'Аренда офисов',
         'facts': [('Класс A', 'категория здания'), ('5 535 м²', 'общая площадь'), ('2010', 'год ввода в эксплуатацию'), ('Вертолётная площадка', 'на крыше здания')],
