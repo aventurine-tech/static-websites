@@ -23,7 +23,7 @@ ENDPOINT = 'https://aventurine.tech/static-forms/'
 SITEKEY = '0x4AAAAAAGeHM0noiBVOKX2n'
 LAT, LON = 47.01628, 28.85373
 NOINDEX = True  # the tag is taken out by nginx on the real domain; keep its spelling
-VERSION = '16'
+VERSION = '17'
 
 
 def content(name):

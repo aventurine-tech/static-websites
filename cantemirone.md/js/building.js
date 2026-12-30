@@ -158,27 +158,21 @@ function building() {
   pane(W - 4, hh, 0, mid, -fz, Math.PI, glass(16, FLOORS, 70, 0.14));
   pane(W - 4, 1.9, 0, ay, -fz, Math.PI, glass(18, 1, 71, 0.2, { transom: false }));
 
-  // ROOF: parapet, rail, terrace with a pergola, stair head, air units, antennas
+  // ROOF: parapet, rail, raised helipad, stair head, air units, antennas
   box(W + 0.6, 0.5, D + 0.6, 0, H + 0.25, 0);
   box(W + 1.7, 0.16, D + 1.7, 0, H + 0.55, 0); box(W + 1.1, 0.3, D + 1.1, 0, H + 0.34, 0);
   const ry0 = H + 0.6;
   for (const [w, d, x, z] of [[W, 0.07, 0, D / 2], [W, 0.07, 0, -D / 2], [0.07, D, W / 2, 0], [0.07, D, -W / 2, 0]]) for (const y of [1.05, 0.55]) box(w, 0.06, d, x, ry0 + y, z, steel);
   for (let i = 0; i <= 18; i++) for (const z of [D / 2, -D / 2]) box(0.06, 1.05, 0.06, -W / 2 + i * 2, ry0 + 0.52, z, steel);
   for (let i = 1; i < 12; i++) for (const x of [W / 2, -W / 2]) box(0.06, 1.05, 0.06, x, ry0 + 0.52, -D / 2 + i * 2, steel);
-  const wood = new THREE.MeshStandardMaterial({ color: 0x8a6238, roughness: 0.8 });
   const unitm = new THREE.MeshStandardMaterial({ color: 0x59636e, metalness: 0.5, roughness: 0.5 }), lampm = new THREE.MeshBasicMaterial({ color: 0xffd9a0, toneMapped: false });
   const padGreen = new THREE.MeshBasicMaterial({ color: 0x7dffb0, toneMapped: false }), sockm = new THREE.MeshStandardMaterial({ color: 0xd8572c, roughness: 0.8 });
-  const deck = drawn(256, 256, (g, w, h) => { g.fillStyle = '#6f4e2c'; g.fillRect(0, 0, w, h); g.strokeStyle = 'rgba(0,0,0,.35)'; g.lineWidth = 2; for (let i = 0; i < 26; i++) { g.beginPath(); g.moveTo(0, i * 10); g.lineTo(w, i * 10); g.stroke(); } }, false);
-  box(7.6, 0.12, 11, -13.4, H + 0.56, 0.5, deck);
-  for (const x of [-16.8, -10.2]) for (const z of [-4, 0.5, 5]) box(0.2, 2.7, 0.2, x, H + 1.95, z, wood);
-  for (const z of [-4, 0.5, 5]) box(7.2, 0.22, 0.2, -13.4, H + 3.3, z, wood);
-  for (let i = 0; i < 10; i++) box(0.1, 0.16, 9.8, -17 + i * 0.8, H + 3.49, 0.5, wood);
   // helipad: a round platform with the H, a ring of lights and a wind sock
   const hp = drawn(512, 512, (g) => { g.fillStyle = '#39424e'; g.fillRect(0, 0, 512, 512); g.strokeStyle = '#e9c98a'; g.lineWidth = 16; g.beginPath(); g.arc(256, 256, 214, 0, 7); g.stroke();
     g.strokeStyle = 'rgba(255,255,255,.5)'; g.lineWidth = 5; g.beginPath(); g.arc(256, 256, 150, 0, 7); g.stroke();
     g.fillStyle = '#f4f1ea'; g.font = '700 230px Arial'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('H', 256, 268); }, false);
   // the pad is a wide round platform raised above the roof, as in the aerial photo
-  const hx = 0.6, hz = 1.2, hr = 8.2, hy = H + 2.2;
+  const hx = -3, hz = 0.8, hr = 9, hy = H + 2.2;
   cyl(hr, 0.4, hx, hy - 0.2, hz, unitm, 56); cyl(hr - 1.2, 1.5, hx, H + 1.3, hz, frame, 40);
   const padTop = new THREE.Mesh(new THREE.CircleGeometry(hr, 56), hp); padTop.rotation.x = -Math.PI / 2; padTop.position.set(hx, hy + 0.02, hz); padTop.receiveShadow = true; b.add(padTop);
   for (let i = 0; i < 16; i++) { const t = i / 16 * Math.PI * 2; box(0.2, 0.12, 0.2, hx + Math.sin(t) * (hr - 0.25), hy + 0.08, hz + Math.cos(t) * (hr - 0.25), i % 2 ? padGreen : lampm); }
