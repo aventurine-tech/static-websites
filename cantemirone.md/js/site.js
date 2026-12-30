@@ -19,6 +19,15 @@
     nav.addEventListener('click', function (e) { if (e.target.tagName === 'A') menu(false); });
   }
 
+  // Logo animation: the C draws itself and the O slides into it. Plays on load
+  // (header logo only) and again when the pointer comes over a logo.
+  var logos = document.querySelectorAll('.logo');
+  function play(el) { el.classList.remove('play'); void el.offsetWidth; el.classList.add('play'); }
+  for (var i = 0; i < logos.length; i++) {
+    logos[i].addEventListener('mouseenter', function () { play(this); });
+  }
+  if (logos[0]) play(logos[0]);
+
   var message = document.querySelector('textarea[name=message]');
   document.addEventListener('click', function (e) {
     var a = e.target.closest ? e.target.closest('[data-space]') : null;

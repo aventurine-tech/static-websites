@@ -50,6 +50,13 @@ section{padding:112px 0}
 .logo{flex:none;display:inline-flex;align-items:center;gap:14px;text-decoration:none;color:#fff;line-height:1}
 .logo .mark{flex:none;width:46px;height:46px;fill:none;stroke:currentColor;stroke-width:6}
 .logo .mark .c{stroke:var(--gold);stroke-linecap:round}
+.logo .mark{overflow:visible}
+.logo.play .mark .c{stroke-dasharray:100;animation:logo-c 1s cubic-bezier(.65,0,.35,1) both}
+.logo.play .mark .o{animation:logo-o 1s cubic-bezier(.22,1,.36,1) .55s both}
+.logo.play .name{animation:logo-n .7s ease-out 1.05s both}
+@keyframes logo-c{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+@keyframes logo-o{0%{transform:translateX(64px);opacity:0}25%{opacity:1}72%{transform:translateX(-3px)}100%{transform:none;opacity:1}}
+@keyframes logo-n{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
 .logo .name{display:grid;gap:5px;font:800 17px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase}
 .logo .name small{font-weight:600;font-size:9.5px;letter-spacing:.3em;color:#aab3bd}
 .nav{display:flex;gap:6px;margin:0 auto}
@@ -229,5 +236,5 @@ section{padding:112px 0}
   .mbar .btn{flex:1;padding:17px 10px;font-size:12.5px}
   .mbar.hide{transform:translateY(110%)}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.logo.play .mark .c,.logo.play .mark .o,.logo.play .name{animation:none}}
 @media (max-width:700px){.slogan{padding:72px 0}.slogan .mark{width:46px;height:46px;margin-bottom:22px}}
