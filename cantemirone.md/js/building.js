@@ -52,16 +52,15 @@ function mark(g, x, y, k) {
 }
 
 function label(text, sub) {
-  const c = document.createElement('canvas'); c.width = 1024; c.height = 256;
+  const c = document.createElement('canvas'); c.width = 1024; c.height = 680;
   const g = c.getContext('2d');
-  mark(g, 34, 128 - 37 * 2.7, 2.7);
-  const x = 252, room = 1024 - x - 24;
-  g.fillStyle = '#fff'; g.textAlign = 'left'; g.textBaseline = 'middle';
+  mark(g, 512 - 39 * 4.6, 18, 4.6);
+  g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle';
   if ('letterSpacing' in g) g.letterSpacing = '5px';
-  let size = 104; g.font = '800 ' + size + 'px Onest, Arial, sans-serif';
-  while (g.measureText(text).width > room && size > 40) { size -= 2; g.font = '800 ' + size + 'px Onest, Arial, sans-serif'; }
-  g.fillText(text, x, sub ? 100 : 128);
-  if (sub) { g.font = '600 42px Onest, Arial, sans-serif'; if ('letterSpacing' in g) g.letterSpacing = '15px'; g.fillStyle = '#e6cf9f'; g.fillText(sub, x + 3, 192); }
+  let size = 150; g.font = '800 ' + size + 'px Onest, Arial, sans-serif';
+  while (g.measureText(text).width > 990 && size > 40) { size -= 2; g.font = '800 ' + size + 'px Onest, Arial, sans-serif'; }
+  g.fillText(text, 512 + 2, 470);
+  if (sub) { g.font = '600 58px Onest, Arial, sans-serif'; if ('letterSpacing' in g) g.letterSpacing = '20px'; g.fillStyle = '#e6cf9f'; g.fillText(sub, 512 + 10, 610); }
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
   return new THREE.MeshBasicMaterial({ map: t, transparent: true, toneMapped: false });
 }
@@ -92,26 +91,29 @@ function building() {
 
   box(W, H, D, 0, H / 2, 0);
   const mid = G + (TOP - G) / 2, hh = TOP - G - 0.5, fz = D / 2 + 0.06, sx = W / 2 + 0.06, ay = TOP + ATTIC / 2;
+  const yb = G + 1.1, yt = G + F * 4 - 0.3;      // the bowed bay is one floor lower than the wings
 
   // FRONT: two flat glass wings and the bowed glass bay between them
   for (const s of [-1, 1]) {
-    pane(7.6, hh, s * 13, mid, fz, 0, glass(4, FLOORS, 11 + s, 0.22));
-    box(0.5, hh + 0.6, 0.35, s * 8.95, mid, D / 2 + 0.12);          // piers beside the bay
-    pane(7.6, 1.9, s * 13, ay, fz, 0, glass(5, 1, 80 + s, 0.4, { transom: false }));   // attic windows
-    pane(1.5, 1.9, s * 8.0, ay, fz, 0, glass(1, 1, 84 + s, 0.4, { transom: false }));
+    pane(5.8, hh, s * 13.8, mid, fz, 0, glass(4, FLOORS, 11 + s, 0.22));
+    box(0.4, yt - G + 0.9, 0.35, s * 10.55, (yt + G) / 2 + 0.45, D / 2 + 0.12);          // piers beside the bay
+    pane(3.0, 1.9, s * 13.6, ay + 0.1, fz, 0, glass(3, 1, 80 + s, 0.4, { transom: false }));   // top floor windows, in groups as on the real facade
+    pane(5.5, 1.9, s * 6.8, ay + 0.1, fz, 0, glass(5, 1, 84 + s, 0.45, { transom: false }));
+    pane(5.6, 1.9, s * 6.8, yt + 2.15, fz, 0, glass(5, 1, 86 + s, 0.4, { transom: false }));   // the row right above the brow of the bay
   }
-  const c = 17, sag = 2.1, R = (c * c / 4 + sag * sag) / (2 * sag), a = Math.asin(c / 2 / R), cz = D / 2 + sag - R;
+  const c = 20, sag = 2.4, R = (c * c / 4 + sag * sag) / (2 * sag), a = Math.asin(c / 2 / R), cz = D / 2 + sag - R;
   const arc = (r, h, y, m, open = false) => cyl(r, h, 0, y, cz, m, 56, open, -a - 0.014, 2 * a + 0.028);
-  cyl(R, hh - 1.5, 0, mid, cz, glass(11, FLOORS, 5, 0.26), 56, true, -a, 2 * a);
-  for (let k = 1; k < FLOORS; k++) arc(R + 0.05, 0.16, G + 0.5 + (hh - 1.5) / FLOORS * k + 0.5, frame, true);   // floor lines of the bay
-  arc(R + 0.55, 1.15, TOP - 0.45, frame); arc(R + 0.95, 0.24, TOP + 0.2, frame);      // heavy brow above the bay
-  arc(R + 1.0, 0.1, TOP + 0.37, gold, true);
+  cyl(R, yt - yb, 0, (yt + yb) / 2, cz, glass(13, 4, 5, 0.26), 56, true, -a, 2 * a);
+  for (let k = 1; k < 4; k++) arc(R + 0.05, 0.16, yb + (yt - yb) / 4 * k, frame, true);   // floor lines of the bay
+  arc(R + 0.55, 1.0, yt + 0.5, frame); arc(R + 1.0, 0.22, yt + 1.05, frame);          // heavy brow above the bay
+  arc(R + 1.05, 0.1, yt + 1.2, gold, true);
+  pane(5.6, 1.9, 0, yt + 2.15, fz, 0, glass(5, 1, 88, 0.35, { transom: false }));
   arc(R + 0.4, 1.1, G + 0.55, frame); arc(R + 1.5, 0.28, G + 0.05, frame);            // band and canopy below it
   arc(R + 1.55, 0.1, G + 0.24, gold, true);
-  pane(12, 3.0, 0, ay + 0.12, fz + 0.03, 0, label('CANTEMIR ONE', 'BUSINESS CENTER'));
+  pane(5.5, 3.65, 0, ay - 0.62, fz + 0.03, 0, label('CANTEMIR ONE', 'BUSINESS CENTER'));
 
   // ground floor of the front: shop windows and the entrance
-  for (const s of [-1, 1]) pane(8.6, G - 1.5, s * 13, G / 2 + 0.2, fz, 0, glass(6, 1, 90 + s, 0.75, { transom: false }));
+  for (const s of [-1, 1]) pane(6.6, G - 1.5, s * 13.4, G / 2 + 0.2, fz, 0, glass(5, 1, 90 + s, 0.75, { transom: false }));
   const doors = drawn(1024, 384, (g, w, h) => {
     const k = g.createLinearGradient(0, 0, 0, h); k.addColorStop(0, '#f6d49a'); k.addColorStop(1, '#d9a45c'); g.fillStyle = k; g.fillRect(0, 0, w, h);
     g.fillStyle = 'rgba(255,240,205,.55)'; for (let i = 0; i < 6; i++) g.fillRect(40 + i * 170, 30, 90, 14);          // ceiling lights
@@ -158,22 +160,31 @@ function building() {
 
   // ROOF: parapet, rail, terrace with a pergola, stair head, air units, antennas
   box(W + 0.6, 0.5, D + 0.6, 0, H + 0.25, 0);
-  box(W + 0.9, 0.12, D + 0.9, 0, H + 0.55, 0);
+  box(W + 1.7, 0.16, D + 1.7, 0, H + 0.55, 0); box(W + 1.1, 0.3, D + 1.1, 0, H + 0.34, 0);
   const ry0 = H + 0.6;
   for (const [w, d, x, z] of [[W, 0.07, 0, D / 2], [W, 0.07, 0, -D / 2], [0.07, D, W / 2, 0], [0.07, D, -W / 2, 0]]) for (const y of [1.05, 0.55]) box(w, 0.06, d, x, ry0 + y, z, steel);
   for (let i = 0; i <= 18; i++) for (const z of [D / 2, -D / 2]) box(0.06, 1.05, 0.06, -W / 2 + i * 2, ry0 + 0.52, z, steel);
   for (let i = 1; i < 12; i++) for (const x of [W / 2, -W / 2]) box(0.06, 1.05, 0.06, x, ry0 + 0.52, -D / 2 + i * 2, steel);
   const wood = new THREE.MeshStandardMaterial({ color: 0x8a6238, roughness: 0.8 });
+  const unitm = new THREE.MeshStandardMaterial({ color: 0x59636e, metalness: 0.5, roughness: 0.5 }), lampm = new THREE.MeshBasicMaterial({ color: 0xffd9a0, toneMapped: false });
+  const padGreen = new THREE.MeshBasicMaterial({ color: 0x7dffb0, toneMapped: false }), sockm = new THREE.MeshStandardMaterial({ color: 0xd8572c, roughness: 0.8 });
   const deck = drawn(256, 256, (g, w, h) => { g.fillStyle = '#6f4e2c'; g.fillRect(0, 0, w, h); g.strokeStyle = 'rgba(0,0,0,.35)'; g.lineWidth = 2; for (let i = 0; i < 26; i++) { g.beginPath(); g.moveTo(0, i * 10); g.lineTo(w, i * 10); g.stroke(); } }, false);
-  const dk = box(17, 0.12, 11, -6.5, H + 0.56, 0.5, deck);
-  for (const x of [-14, -9, -4, 1]) for (const z of [-4, 0.5, 5]) box(0.2, 2.7, 0.2, x, H + 1.95, z, wood);
-  for (const z of [-4, 0.5, 5]) box(15.8, 0.22, 0.2, -6.5, H + 3.3, z, wood);
-  for (let i = 0; i < 20; i++) box(0.1, 0.16, 9.8, -14.1 + i * 0.8, H + 3.49, 0.5, wood);
-  const lamp = new THREE.MeshBasicMaterial({ color: 0xffd9a0, toneMapped: false });
-  for (const x of [-11.5, -6.5, -1.5]) for (const z of [-1.7, 2.7]) box(0.16, 0.16, 0.16, x, H + 3.1, z, lamp);
+  box(11.4, 0.12, 11, -11.3, H + 0.56, 0.5, deck);
+  for (const x of [-16.3, -11.3, -6.3]) for (const z of [-4, 0.5, 5]) box(0.2, 2.7, 0.2, x, H + 1.95, z, wood);
+  for (const z of [-4, 0.5, 5]) box(10.8, 0.22, 0.2, -11.3, H + 3.3, z, wood);
+  for (let i = 0; i < 14; i++) box(0.1, 0.16, 9.8, -16.5 + i * 0.8, H + 3.49, 0.5, wood);
+  // helipad: a round platform with the H, a ring of lights and a wind sock
+  const hp = drawn(512, 512, (g) => { g.fillStyle = '#39424e'; g.fillRect(0, 0, 512, 512); g.strokeStyle = '#e9c98a'; g.lineWidth = 16; g.beginPath(); g.arc(256, 256, 214, 0, 7); g.stroke();
+    g.strokeStyle = 'rgba(255,255,255,.5)'; g.lineWidth = 5; g.beginPath(); g.arc(256, 256, 150, 0, 7); g.stroke();
+    g.fillStyle = '#f4f1ea'; g.font = '700 230px Arial'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('H', 256, 268); }, false);
+  const hx = 4.6, hz = 2.4;
+  cyl(6.3, 0.5, hx, H + 0.8, hz, unitm, 48);
+  const padTop = new THREE.Mesh(new THREE.CircleGeometry(6.3, 48), hp); padTop.rotation.x = -Math.PI / 2; padTop.position.set(hx, H + 1.06, hz); padTop.receiveShadow = true; b.add(padTop);
+  for (let i = 0; i < 12; i++) { const t = i / 12 * Math.PI * 2; box(0.18, 0.12, 0.18, hx + Math.sin(t) * 6.1, H + 1.12, hz + Math.cos(t) * 6.1, i % 2 ? padGreen : lampm); }
+  cyl(0.05, 3, hx + 7.2, H + 2.1, hz + 5.4, steel, 6); const sock = put(new THREE.ConeGeometry(0.28, 1.3, 10), sockm, hx + 7.9, H + 3.45, hz + 5.4); sock.rotation.z = Math.PI / 2;
+  for (const x of [-13.8, -8.8]) for (const z of [-1.7, 2.7]) box(0.16, 0.16, 0.16, x, H + 3.1, z, lampm);
   box(7, 2.8, 6.4, 12, H + 1.9, -6.4); box(7.4, 0.2, 6.8, 12, H + 3.4, -6.4); box(3.2, 1.2, 3, 13, H + 4.1, -7);
-  const unit = new THREE.MeshStandardMaterial({ color: 0x59636e, metalness: 0.5, roughness: 0.5 });
-  for (const [x, z] of [[6, 6.5], [8.6, 6.5], [11.2, 6.5], [13.8, 6.5], [9, 2.5]]) { box(1.8, 1.1, 1.3, x, H + 1.1, z, unit); cyl(0.45, 0.06, x, H + 1.68, z, frame, 16); }
+  for (const [x, z] of [[15.6, 8.6], [15.6, 6.4], [15.6, 4.2], [15.6, 2], [15.6, -0.2]]) { box(1.8, 1.1, 1.3, x, H + 1.1, z, unitm); cyl(0.45, 0.06, x, H + 1.68, z, frame, 16); }
   for (const [x, hgt] of [[-9, 2.6], [-5, 2], [-1, 3], [6, 2.2], [10, 2.8]]) { cyl(0.05, hgt, x, H + 0.6 + hgt / 2, D / 2 - 0.9, steel, 6); box(0.9, 0.04, 0.04, x, H + 0.6 + hgt - 0.2, D / 2 - 0.9, steel); box(0.6, 0.04, 0.04, x, H + 0.6 + hgt - 0.55, D / 2 - 0.9, steel); }
   return b;
 }
