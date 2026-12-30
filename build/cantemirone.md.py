@@ -23,7 +23,7 @@ ENDPOINT = 'https://aventurine.tech/static-forms/'
 SITEKEY = '0x4AAAAAAGeHM0noiBVOKX2n'
 LAT, LON = 47.01628, 28.85373
 NOINDEX = True  # the tag is taken out by nginx on the real domain; keep its spelling
-VERSION = '8'
+VERSION = '9'
 
 
 def content(name):
@@ -226,7 +226,7 @@ def page(lang):
     a('<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>%s</defs></svg>' % ''.join('<symbol id="i-%s" viewBox="0 0 24 24">%s</symbol>' % (k, re.sub(r'(\.\d*?)0+(?=\D)', lambda m: m.group(1) if m.group(1) != '.' else '', v)) for k, v in sorted(ICONS.items())))
     a('<a class="skip" href="#main">%s</a>' % t['skip'])
 
-    logo = '<a class="logo" href="./" aria-label="Cantemir One"><span class="mark">C1</span><span class="name">Cantemir One<small>Business Center</small></span></a>'
+    logo = '<a class="logo" href="./" aria-label="Cantemir One"><svg class="mark" viewBox="0 0 74 74" aria-hidden="true"><path class="c" d="M62 14A33 33 0 1 0 62 60"/><circle cx="43" cy="37" r="15"/></svg><span class="name">Cantemir One<small>Business Center</small></span></a>'
     a('<header class="header"><div class="wrap in">%s<nav class="nav" id="nav">%s<a href="#contact">%s</a></nav>' % (logo, ''.join('<a href="#%s">%s</a>' % n for n in t['nav']), t['nav_contact']))
     a('<a class="lang" href="%s" hreflang="%s" lang="%s" title="%s">%s</a>' % (t['other'][1], t['other'][0].lower(), t['other'][0].lower(), t['other'][2], t['other'][0]))
     a('<a class="btn btn-gold btn-sm hcta" href="#contact">%s</a>' % t['b_offer'])
