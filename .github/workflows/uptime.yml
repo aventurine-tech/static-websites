@@ -1,0 +1,53 @@
+# Regular check that the live static sites answer and show their own page.
+# A failed run makes GitHub email the repository owner (Settings > Notifications >
+# Actions: "Only notify for failed workflows"). Scheduled runs use the default branch (dev),
+# and GitHub often starts them late, so expect a run every few hours rather than every hour.
+# logitrade.md has its own check in the logitrade-web repository.
+name: Uptime check
+
+on:
+  schedule:
+    - cron: '43 * * * *'
+  workflow_dispatch:
+  # Also runs when this file is changed in a pull request, to prove the change works.
+  pull_request:
+    paths:
+      - '.github/workflows/uptime.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check sites
+        run: |
+          failed=0
+          # check <url> <text the page must contain>
+          # Retried a few times so one network blip doesn't alert.
+          check() {
+            for attempt in 1 2 3; do
+              code=$(curl -s -o page.html -w '%{http_code}' --max-time 20 "$1" || true)
+              if [ "$code" = "200" ] && grep -q "$2" page.html; then
+                echo "OK    $1"
+                return
+              fi
+              sleep 20
+            done
+            if [ "$code" = "200" ]; then
+              echo "::error::$1 loaded but does not contain \"$2\""
+            else
+              echo "::error::$1 answered $code, expected 200"
+            fi
+            failed=1
+          }
+          check https://pelete.md/        'Pelete.md'
+          check https://landresource.md/  'Land Resource'
+          check https://bestlab.md/       'BestLab'
+          check https://agosgreen.com/    'AGOS Green'
+          check https://tutunmoldova.md/  'Tutun Moldova'
+          check https://ernocom.md/       'ernocom'
+          # cantemirone.md: add a line here once the site is live.
+          exit $failed
