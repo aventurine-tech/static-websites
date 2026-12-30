@@ -169,20 +169,21 @@ function building() {
   const unitm = new THREE.MeshStandardMaterial({ color: 0x59636e, metalness: 0.5, roughness: 0.5 }), lampm = new THREE.MeshBasicMaterial({ color: 0xffd9a0, toneMapped: false });
   const padGreen = new THREE.MeshBasicMaterial({ color: 0x7dffb0, toneMapped: false }), sockm = new THREE.MeshStandardMaterial({ color: 0xd8572c, roughness: 0.8 });
   const deck = drawn(256, 256, (g, w, h) => { g.fillStyle = '#6f4e2c'; g.fillRect(0, 0, w, h); g.strokeStyle = 'rgba(0,0,0,.35)'; g.lineWidth = 2; for (let i = 0; i < 26; i++) { g.beginPath(); g.moveTo(0, i * 10); g.lineTo(w, i * 10); g.stroke(); } }, false);
-  box(11.4, 0.12, 11, -11.3, H + 0.56, 0.5, deck);
-  for (const x of [-16.3, -11.3, -6.3]) for (const z of [-4, 0.5, 5]) box(0.2, 2.7, 0.2, x, H + 1.95, z, wood);
-  for (const z of [-4, 0.5, 5]) box(10.8, 0.22, 0.2, -11.3, H + 3.3, z, wood);
-  for (let i = 0; i < 14; i++) box(0.1, 0.16, 9.8, -16.5 + i * 0.8, H + 3.49, 0.5, wood);
+  box(7.6, 0.12, 11, -13.4, H + 0.56, 0.5, deck);
+  for (const x of [-16.8, -10.2]) for (const z of [-4, 0.5, 5]) box(0.2, 2.7, 0.2, x, H + 1.95, z, wood);
+  for (const z of [-4, 0.5, 5]) box(7.2, 0.22, 0.2, -13.4, H + 3.3, z, wood);
+  for (let i = 0; i < 10; i++) box(0.1, 0.16, 9.8, -17 + i * 0.8, H + 3.49, 0.5, wood);
   // helipad: a round platform with the H, a ring of lights and a wind sock
   const hp = drawn(512, 512, (g) => { g.fillStyle = '#39424e'; g.fillRect(0, 0, 512, 512); g.strokeStyle = '#e9c98a'; g.lineWidth = 16; g.beginPath(); g.arc(256, 256, 214, 0, 7); g.stroke();
     g.strokeStyle = 'rgba(255,255,255,.5)'; g.lineWidth = 5; g.beginPath(); g.arc(256, 256, 150, 0, 7); g.stroke();
     g.fillStyle = '#f4f1ea'; g.font = '700 230px Arial'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('H', 256, 268); }, false);
-  const hx = 4.6, hz = 2.4;
-  cyl(6.3, 0.5, hx, H + 0.8, hz, unitm, 48);
-  const padTop = new THREE.Mesh(new THREE.CircleGeometry(6.3, 48), hp); padTop.rotation.x = -Math.PI / 2; padTop.position.set(hx, H + 1.06, hz); padTop.receiveShadow = true; b.add(padTop);
-  for (let i = 0; i < 12; i++) { const t = i / 12 * Math.PI * 2; box(0.18, 0.12, 0.18, hx + Math.sin(t) * 6.1, H + 1.12, hz + Math.cos(t) * 6.1, i % 2 ? padGreen : lampm); }
-  cyl(0.05, 3, hx + 7.2, H + 2.1, hz + 5.4, steel, 6); const sock = put(new THREE.ConeGeometry(0.28, 1.3, 10), sockm, hx + 7.9, H + 3.45, hz + 5.4); sock.rotation.z = Math.PI / 2;
-  for (const x of [-13.8, -8.8]) for (const z of [-1.7, 2.7]) box(0.16, 0.16, 0.16, x, H + 3.1, z, lampm);
+  // the pad is a wide round platform raised above the roof, as in the aerial photo
+  const hx = 0.6, hz = 1.2, hr = 8.2, hy = H + 2.2;
+  cyl(hr, 0.4, hx, hy - 0.2, hz, unitm, 56); cyl(hr - 1.2, 1.5, hx, H + 1.3, hz, frame, 40);
+  const padTop = new THREE.Mesh(new THREE.CircleGeometry(hr, 56), hp); padTop.rotation.x = -Math.PI / 2; padTop.position.set(hx, hy + 0.02, hz); padTop.receiveShadow = true; b.add(padTop);
+  for (let i = 0; i < 16; i++) { const t = i / 16 * Math.PI * 2; box(0.2, 0.12, 0.2, hx + Math.sin(t) * (hr - 0.25), hy + 0.08, hz + Math.cos(t) * (hr - 0.25), i % 2 ? padGreen : lampm); }
+  for (let i = 0; i < 5; i++) box(1.4, 0.16, 0.34, hx + hr + 0.2 + i * 0.34, hy - 0.2 - i * 0.3, hz - 4.5, unitm).rotation.y = Math.PI / 2;   // steps up to the pad
+  cyl(0.05, 3.4, 12.5, H + 2.3, 9.6, steel, 6); const sock = put(new THREE.ConeGeometry(0.28, 1.3, 10), sockm, 13.2, H + 3.85, 9.6); sock.rotation.z = Math.PI / 2;
   box(7, 2.8, 6.4, 12, H + 1.9, -6.4); box(7.4, 0.2, 6.8, 12, H + 3.4, -6.4); box(3.2, 1.2, 3, 13, H + 4.1, -7);
   for (const [x, z] of [[15.6, 8.6], [15.6, 6.4], [15.6, 4.2], [15.6, 2], [15.6, -0.2]]) { box(1.8, 1.1, 1.3, x, H + 1.1, z, unitm); cyl(0.45, 0.06, x, H + 1.68, z, frame, 16); }
   for (const [x, hgt] of [[-9, 2.6], [-5, 2], [-1, 3], [6, 2.2], [10, 2.8]]) { cyl(0.05, hgt, x, H + 0.6 + hgt / 2, D / 2 - 0.9, steel, 6); box(0.9, 0.04, 0.04, x, H + 0.6 + hgt - 0.2, D / 2 - 0.9, steel); box(0.6, 0.04, 0.04, x, H + 0.6 + hgt - 0.55, D / 2 - 0.9, steel); }
