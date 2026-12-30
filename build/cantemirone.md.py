@@ -23,7 +23,7 @@ ENDPOINT = 'https://aventurine.tech/static-forms/'
 SITEKEY = '0x4AAAAAAGeHM0noiBVOKX2n'
 LAT, LON = 47.01628, 28.85373
 NOINDEX = True  # the tag is taken out by nginx on the real domain; keep its spelling
-VERSION = '11'
+VERSION = '12'
 
 
 def content(name):
@@ -67,7 +67,7 @@ T = {
         'menu': 'Meniu', 'skip': 'Sari la conținut',
         'tag': 'Chișinău',
         'eye': 'Centru de afaceri clasa A · Chișinău',
-        'h1': 'Biroul dumneavoastră, <em>la adresa numărul unu</em>',
+        'h1': 'Locul unde <em>afacerile mari</em> se simt acasă',
         'hero_p': 'Cantemir One: birouri de clasă A pe bd. Dimitrie Cantemir 1/1, la câteva minute de centrul Chișinăului.',
         'b_offer': 'Solicită o ofertă', 'b_visit': 'Programează o vizionare', 'b_spaces': 'Spații de închiriat',
         'facts': [('Clasa A', 'categoria clădirii'), ('5 535 m²', 'suprafață totală'), ('2010', 'anul dării în exploatare'), ('Heliport', 'pe acoperișul clădirii')],
@@ -124,7 +124,7 @@ T = {
         'menu': 'Меню', 'skip': 'Перейти к содержанию',
         'tag': 'Кишинёв',
         'eye': 'Бизнес-центр класса A · Кишинёв',
-        'h1': 'Ваш офис <em>по адресу номер один</em>',
+        'h1': 'Место, где <em>большой бизнес</em> чувствует себя как дома',
         'hero_p': 'Cantemir One: офисы класса A на бул. Димитрие Кантемир 1/1, в нескольких минутах от центра Кишинёва.',
         'b_offer': 'Запросить предложение', 'b_visit': 'Записаться на просмотр', 'b_spaces': 'Аренда офисов',
         'facts': [('Класс A', 'категория здания'), ('5 535 м²', 'общая площадь'), ('2010', 'год ввода в эксплуатацию'), ('Вертолётная площадка', 'на крыше здания')],
@@ -246,7 +246,6 @@ def page(lang):
     a('<section class="paper" id="avantaje"><div class="wrap"><div class="head"><span class="eyebrow">%s</span><h2>%s</h2><p class="lead">%s</p></div><div class="adv">%s</div></div></section>' % (
         t['adv_eye'], t['adv_h'], t['adv_p'], ''.join('<article>%s<h3>%s</h3><p>%s</p></article>' % (ic(k, 'ic'), h, p) for k, h, p in t['adv'])))
 
-    a('<section class="slogan"><div class="wrap"><svg class="mark" viewBox="0 0 74 74" aria-hidden="true"><path class="c" d="M62 14A33 33 0 1 0 62 60"/><circle cx="43" cy="37" r="15"/></svg><p>%s</p></div></section>' % t['slogan'])
     if PHOTOS:
         a('<section id="galerie"><div class="wrap"><div class="head"><span class="eyebrow">%s</span><h2>%s</h2></div><div class="gal">%s</div></div></section>' % (
             t['gal_eye'], t['gal_h'], ''.join('<a href="%s%s" target="_blank" rel="noopener"><img src="%s%s" alt="%s" loading="lazy"></a>' % (base, clean(i['image']), base, clean(i['image']), pick(i, 'alt') or t['gal_alt']) for i in PHOTOS)))
