@@ -23,7 +23,7 @@ ENDPOINT = 'https://aventurine.tech/static-forms/'
 SITEKEY = '0x4AAAAAAGeHM0noiBVOKX2n'
 LAT, LON = 47.01628, 28.85373
 NOINDEX = True  # the tag is taken out by nginx on the real domain; keep its spelling
-VERSION = '19'
+VERSION = '20'
 
 
 def content(name):
@@ -79,13 +79,13 @@ T = {
         'adv_eye': 'Avantaje',
         'adv_h': 'Tot ce are nevoie un sediu de companie',
         'adv_p': 'Clădirea, amplasarea și serviciile sunt gândite pentru ca echipa dumneavoastră să lucreze fără griji.',
-        'adv': [('pin', 'Lângă centrul orașului', 'Pe bd. Dimitrie Cantemir, cu ieșire rapidă spre bd. Ștefan cel Mare, Gara Feroviară și drumul spre aeroport.'),
+        'adv': [('pin', 'Amplasare strategică', 'Centrul orașului, Gara Feroviară și drumul spre aeroport sunt la câteva minute de birou.'),
                 ('star', 'Birouri de clasă A', 'Spații luminoase, cu geamuri panoramice și finisaje de calitate, potrivite pentru un sediu reprezentativ.'),
                 ('car', 'Parcare', 'Parcare proprie pe teritoriul clădirii, pentru chiriași și vizitatorii acestora.'),
                 ('shield', 'Pază și acces controlat', 'Pază permanentă, supraveghere video și recepție la intrarea în clădire.'),
                 ('cog', 'Infrastructură tehnică', 'Lifturi, climatizare și ventilare, conexiuni de internet prin fibră optică.'),
                 ('plan', 'Spații flexibile', 'Suprafețe care pot fi împărțite și amenajate după structura echipei dumneavoastră.')],
-        'gal_eye': 'Galerie', 'gal_h': 'Clădirea în imagini', 'gal_alt': 'Cantemir One, vizualizare 3D', 'lb': ('Închide', 'Imaginea anterioară', 'Imaginea următoare'),
+        'gal_eye': 'Galerie', 'gal_h': 'Clădirea în imagini', 'gal_alt': 'Cantemir One, vizualizare 3D', 'mode': 'Zi / noapte', 'lb': ('Închide', 'Imaginea anterioară', 'Imaginea următoare'),
         'sp_eye': 'Spații de închiriat',
         'sp_h': 'Birouri disponibile',
         'sp_p': 'Spuneți-ne de ce suprafață aveți nevoie și vă prezentăm spațiile libere în acest moment, cu plan și condiții de închiriere.',
@@ -136,13 +136,13 @@ T = {
         'adv_eye': 'Преимущества',
         'adv_h': 'Всё, что нужно офису компании',
         'adv_p': 'Здание, расположение и сервис продуманы так, чтобы ваша команда работала без забот.',
-        'adv': [('pin', 'Рядом с центром города', 'На бул. Димитрие Кантемир, с быстрым выездом на бул. Штефан чел Маре, к железнодорожному вокзалу и на дорогу в аэропорт.'),
+        'adv': [('pin', 'Стратегическое расположение', 'Центр города, железнодорожный вокзал и дорога в аэропорт находятся в нескольких минутах от офиса.'),
                 ('star', 'Офисы класса A', 'Светлые помещения с панорамным остеклением и качественной отделкой — для представительного офиса.'),
                 ('car', 'Парковка', 'Собственная парковка на территории здания для арендаторов и их посетителей.'),
                 ('shield', 'Охрана и контроль доступа', 'Круглосуточная охрана, видеонаблюдение и ресепшн на входе в здание.'),
                 ('cog', 'Техническая инфраструктура', 'Лифты, кондиционирование и вентиляция, оптоволоконный интернет.'),
                 ('plan', 'Гибкие площади', 'Помещения можно разделить и обустроить под структуру вашей команды.')],
-        'gal_eye': 'Галерея', 'gal_h': 'Здание в изображениях', 'gal_alt': 'Cantemir One, 3D-визуализация', 'lb': ('Закрыть', 'Предыдущее изображение', 'Следующее изображение'),
+        'gal_eye': 'Галерея', 'gal_h': 'Здание в изображениях', 'gal_alt': 'Cantemir One, 3D-визуализация', 'mode': 'День / ночь', 'lb': ('Закрыть', 'Предыдущее изображение', 'Следующее изображение'),
         'sp_eye': 'Аренда офисов',
         'sp_h': 'Свободные офисы',
         'sp_p': 'Сообщите, какая площадь вам нужна, и мы покажем свободные сейчас помещения с планом и условиями аренды.',
@@ -217,7 +217,7 @@ def page(lang):
     a('<meta property="og:type" content="website">\n<meta property="og:title" content="%s">\n<meta property="og:description" content="%s">\n<meta property="og:url" content="%s">\n<meta property="og:image" content="%simg/og.jpg">\n<meta property="og:locale" content="%s">' % (t['title'], t['desc'], url, DOMAIN, 'ro_RO' if lang == 'ro' else 'ru_RU'))
     a('<meta name="theme-color" content="#0b1016">\n<link rel="icon" type="image/svg+xml" href="%simg/favicon.svg">' % base)
     a('<link rel="preload" href="%sfonts/onest-%s-wght-normal.woff2" as="font" type="font/woff2" crossorigin>' % (base, 'latin' if lang == 'ro' else 'cyrillic'))
-    a("<script>(function(){var d=new Date(),m=/[?&]mode=(day|night)/.exec(location.search),n=Math.floor((d-Date.UTC(d.getUTCFullYear(),0,0))/864e5),k=Math.PI/180,de=-23.44*k*Math.cos(2*Math.PI*(n+10)/365),f=47.01*k,h=Math.acos((Math.sin(-.833*k)-Math.sin(f)*Math.sin(de))/(Math.cos(f)*Math.cos(de)))/k/15,u=d.getUTCHours()+d.getUTCMinutes()/60,noon=12-28.86/15,day=m?m[1]=='day':u>noon-h&&u<noon+h;if(day)document.documentElement.className='day';window.dn=function(){if(!day)return;var e=document.querySelectorAll('[data-dn]');for(var i=0;i<e.length;i++){var o=e[i];o.removeAttribute('data-dn');['src','srcset','href'].forEach(function(a){var v=o.getAttribute(a);if(v)o.setAttribute(a,v.replace('img/3d-','img/day/3d-'))})}}})()</script>")
+    a("<script>(function(){var d=new Date(),m=/[?&]mode=(day|night)/.exec(location.search)||/^(day|night)$/.exec(function(){try{return sessionStorage.getItem('mode')||''}catch(e){return ''}}()),n=Math.floor((d-Date.UTC(d.getUTCFullYear(),0,0))/864e5),k=Math.PI/180,de=-23.44*k*Math.cos(2*Math.PI*(n+10)/365),f=47.01*k,h=Math.acos((Math.sin(-.833*k)-Math.sin(f)*Math.sin(de))/(Math.cos(f)*Math.cos(de)))/k/15,u=d.getUTCHours()+d.getUTCMinutes()/60,noon=12-28.86/15,day=m?m[1]=='day':u>noon-h&&u<noon+h;if(day)document.documentElement.className='day';window.dn=function(){if(!day)return;var e=document.querySelectorAll('[data-dn]');for(var i=0;i<e.length;i++){var o=e[i];o.removeAttribute('data-dn');['src','srcset','href'].forEach(function(a){var v=o.getAttribute(a);if(v)o.setAttribute(a,v.replace('img/3d-','img/day/3d-'))})}}})()</script>")
     a('<link rel="stylesheet" href="%scss/site.css?v=%s">' % (base, VERSION))
     ld = {'@context': 'https://schema.org', '@type': 'Place', 'name': 'Cantemir One', 'url': DOMAIN,
           'address': {'@type': 'PostalAddress', 'streetAddress': 'bd. Dimitrie Cantemir 1/1', 'addressLocality': 'Chișinău', 'postalCode': 'MD-2001', 'addressCountry': 'MD'},
@@ -231,6 +231,7 @@ def page(lang):
 
     logo = '<a class="logo" href="./" aria-label="Cantemir One"><svg class="mark" viewBox="0 0 74 74" aria-hidden="true"><path class="c" pathLength="100" d="M62 14A33 33 0 1 0 62 60"/><circle class="o" cx="43" cy="37" r="15"/></svg><span class="name">Cantemir One<small>Business Center</small></span></a>'
     a('<header class="header"><div class="wrap in">%s<nav class="nav" id="nav">%s<a href="#contact">%s</a></nav>' % (logo, ''.join('<a href="#%s">%s</a>' % n for n in t['nav']), t['nav_contact']))
+    a('<button class="mode" type="button" aria-label="%s" title="%s"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.3 8.3 0 0 1 9.8 4 8.3 8.3 0 1 0 20 14.2z"/></svg></button>' % (t['mode'], t['mode']))
     a('<a class="lang" href="%s" hreflang="%s" lang="%s" title="%s">%s</a>' % (t['other'][1], t['other'][0].lower(), t['other'][0].lower(), t['other'][2], t['other'][0]))
     a('<a class="btn btn-gold btn-sm hcta" href="#contact">%s</a>' % t['b_offer'])
     a('<button class="burger" type="button" aria-label="%s" aria-expanded="false" aria-controls="nav"><span></span><span></span></button></div></header>' % t['menu'])

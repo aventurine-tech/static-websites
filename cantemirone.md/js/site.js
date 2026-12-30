@@ -28,6 +28,14 @@
   }
   if (logos[0]) play(logos[0]);
 
+  // Day / night button: remembers the choice for this visit and draws the page again.
+  var mode = document.querySelector('.mode');
+  if (mode) mode.addEventListener('click', function () {
+    var next = document.documentElement.classList.contains('day') ? 'night' : 'day';
+    try { sessionStorage.setItem('mode', next); } catch (e) {}
+    if (/[?&]mode=/.test(location.search)) location.replace(location.pathname + location.hash); else location.reload();
+  });
+
   // Gallery: pictures open in a viewer on the page, with arrows, keyboard and swipe.
   var gal = document.querySelector('.gal');
   if (gal) {

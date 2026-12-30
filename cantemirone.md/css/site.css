@@ -262,3 +262,10 @@ section{padding:112px 0}
 .day .facts span{color:#56616c}
 @media (max-width:720px){.day .hero .shade{background:linear-gradient(180deg,rgba(246,243,236,.5) 0,rgba(246,243,236,0) 110px,rgba(246,243,236,0) 290px,#f6f3ec 430px)}.day .hero{background:#f6f3ec}}
 .day .header{background:rgba(11,16,22,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+/* day / night button in the header: shows what a click switches to */
+.mode{flex:none;display:grid;place-items:center;width:40px;height:40px;padding:0;border:1px solid rgba(255,255,255,.3);border-radius:var(--r);background:none;color:#fff;cursor:pointer}
+.mode:hover{border-color:var(--gold);color:var(--gold)}
+.mode svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.mode .moon,.day .mode .sun{display:none}
+.day .mode .moon{display:block}
+@media (max-width:1040px){.mode{margin-left:auto}.header .lang{margin-left:0}}
