@@ -28,6 +28,27 @@
   }
   if (logos[0]) play(logos[0]);
 
+  // Gallery: pictures open in a viewer on the page, with arrows, keyboard and swipe.
+  var gal = document.querySelector('.gal');
+  if (gal) {
+    var links = gal.querySelectorAll('a'), at = 0, lb = document.createElement('div'), sx = null;
+    var mk = function (cls, label, text) { var b = document.createElement('button'); b.type = 'button'; b.className = cls; b.setAttribute('aria-label', label); b.textContent = text; lb.appendChild(b); return b; };
+    lb.className = 'lb'; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true');
+    var pic = document.createElement('img'), count = document.createElement('div'); count.className = 'c';
+    lb.appendChild(pic); lb.appendChild(count);
+    var bx = mk('x', gal.getAttribute('data-close') || 'Close', '\u00d7'), bp = mk('p', gal.getAttribute('data-prev') || 'Previous', '\u2039'), bn = mk('n', gal.getAttribute('data-next') || 'Next', '\u203a');
+    document.body.appendChild(lb);
+    var show = function (i) { at = (i + links.length) % links.length; pic.src = links[at].href; pic.alt = links[at].querySelector('img').alt; count.textContent = (at + 1) + ' / ' + links.length; };
+    var open = function (i) { show(i); lb.classList.add('on'); document.documentElement.style.overflow = 'hidden'; bx.focus(); };
+    var shut = function () { lb.classList.remove('on'); document.documentElement.style.overflow = ''; links[at].focus(); };
+    for (var k = 0; k < links.length; k++) (function (i) { links[i].addEventListener('click', function (e) { e.preventDefault(); open(i); }); })(k);
+    bx.addEventListener('click', shut); bp.addEventListener('click', function () { show(at - 1); }); bn.addEventListener('click', function () { show(at + 1); });
+    lb.addEventListener('click', function (e) { if (e.target === lb) shut(); });
+    document.addEventListener('keydown', function (e) { if (!lb.classList.contains('on')) return; if (e.key === 'Escape') shut(); else if (e.key === 'ArrowLeft') show(at - 1); else if (e.key === 'ArrowRight') show(at + 1); });
+    lb.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+    lb.addEventListener('touchend', function (e) { if (sx === null) return; var d = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(d) > 40) show(at + (d < 0 ? 1 : -1)); });
+  }
+
   var message = document.querySelector('textarea[name=message]');
   document.addEventListener('click', function (e) {
     var a = e.target.closest ? e.target.closest('[data-space]') : null;

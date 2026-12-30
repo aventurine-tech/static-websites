@@ -2,8 +2,35 @@
   "hero": "",
   "about": "",
   "items": [
-    { "image": "img/3d-corner.jpg", "alt_ro": "", "alt_ru": "" },
-    { "image": "img/3d-air.jpg", "alt_ro": "", "alt_ru": "" },
-    { "image": "img/3d-entrance.jpg", "alt_ro": "", "alt_ru": "" }
+    {
+      "image": "img/3d-corner.jpg",
+      "alt_ro": "",
+      "alt_ru": ""
+    },
+    {
+      "image": "img/3d-air.jpg",
+      "alt_ro": "",
+      "alt_ru": ""
+    },
+    {
+      "image": "img/3d-entrance.jpg",
+      "alt_ro": "",
+      "alt_ru": ""
+    },
+    {
+      "image": "img/3d-facade.jpg",
+      "alt_ro": "",
+      "alt_ru": ""
+    },
+    {
+      "image": "img/3d-side.jpg",
+      "alt_ro": "",
+      "alt_ru": ""
+    },
+    {
+      "image": "img/3d-top.jpg",
+      "alt_ro": "",
+      "alt_ru": ""
+    }
   ]
 }

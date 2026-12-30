@@ -23,7 +23,7 @@ ENDPOINT = 'https://aventurine.tech/static-forms/'
 SITEKEY = '0x4AAAAAAGeHM0noiBVOKX2n'
 LAT, LON = 47.01628, 28.85373
 NOINDEX = True  # the tag is taken out by nginx on the real domain; keep its spelling
-VERSION = '17'
+VERSION = '18'
 
 
 def content(name):
@@ -85,7 +85,7 @@ T = {
                 ('shield', 'Pază și acces controlat', 'Pază permanentă, supraveghere video și recepție la intrarea în clădire.'),
                 ('cog', 'Infrastructură tehnică', 'Lifturi, climatizare și ventilare, conexiuni de internet prin fibră optică.'),
                 ('plan', 'Spații flexibile', 'Suprafețe care pot fi împărțite și amenajate după structura echipei dumneavoastră.')],
-        'gal_eye': 'Galerie', 'gal_h': 'Clădirea în imagini', 'gal_alt': 'Cantemir One, vizualizare 3D',
+        'gal_eye': 'Galerie', 'gal_h': 'Clădirea în imagini', 'gal_alt': 'Cantemir One, vizualizare 3D', 'lb': ('Închide', 'Imaginea anterioară', 'Imaginea următoare'),
         'sp_eye': 'Spații de închiriat',
         'sp_h': 'Birouri disponibile',
         'sp_p': 'Spuneți-ne de ce suprafață aveți nevoie și vă prezentăm spațiile libere în acest moment, cu plan și condiții de închiriere.',
@@ -142,7 +142,7 @@ T = {
                 ('shield', 'Охрана и контроль доступа', 'Круглосуточная охрана, видеонаблюдение и ресепшн на входе в здание.'),
                 ('cog', 'Техническая инфраструктура', 'Лифты, кондиционирование и вентиляция, оптоволоконный интернет.'),
                 ('plan', 'Гибкие площади', 'Помещения можно разделить и обустроить под структуру вашей команды.')],
-        'gal_eye': 'Галерея', 'gal_h': 'Здание в изображениях', 'gal_alt': 'Cantemir One, 3D-визуализация',
+        'gal_eye': 'Галерея', 'gal_h': 'Здание в изображениях', 'gal_alt': 'Cantemir One, 3D-визуализация', 'lb': ('Закрыть', 'Предыдущее изображение', 'Следующее изображение'),
         'sp_eye': 'Аренда офисов',
         'sp_h': 'Свободные офисы',
         'sp_p': 'Сообщите, какая площадь вам нужна, и мы покажем свободные сейчас помещения с планом и условиями аренды.',
@@ -247,8 +247,8 @@ def page(lang):
         t['adv_eye'], t['adv_h'], t['adv_p'], ''.join('<article>%s<h3>%s</h3><p>%s</p></article>' % (ic(k, 'ic'), h, p) for k, h, p in t['adv'])))
 
     if PHOTOS:
-        a('<section id="galerie"><div class="wrap"><div class="head"><span class="eyebrow">%s</span><h2>%s</h2></div><div class="gal">%s</div></div></section>' % (
-            t['gal_eye'], t['gal_h'], ''.join('<a href="%s%s" target="_blank" rel="noopener"><img src="%s%s" alt="%s" loading="lazy"></a>' % (base, clean(i['image']), base, clean(i['image']), pick(i, 'alt') or t['gal_alt']) for i in PHOTOS)))
+        a('<section id="galerie"><div class="wrap"><div class="head"><span class="eyebrow">%s</span><h2>%s</h2></div><div class="gal" data-close="%s" data-prev="%s" data-next="%s">%s</div></div></section>' % (
+            t['gal_eye'], t['gal_h'], t['lb'][0], t['lb'][1], t['lb'][2], ''.join('<a href="%s%s?v=%s"><img src="%s%s?v=%s" alt="%s" loading="lazy"></a>' % (base, clean(i['image']), VERSION, base, clean(i['image']), VERSION, pick(i, 'alt') or t['gal_alt']) for i in PHOTOS)))
 
     a('<section class="spaces" id="spatii"><div class="wrap"><div class="head"><span class="eyebrow light">%s</span><h2>%s</h2><p class="lead">%s</p></div>' % (t['sp_eye'], t['sp_h'], t['sp_p']))
     if SPACES:
