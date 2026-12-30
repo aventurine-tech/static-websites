@@ -23,7 +23,7 @@ ENDPOINT = 'https://aventurine.tech/static-forms/'
 SITEKEY = '0x4AAAAAAGeHM0noiBVOKX2n'
 LAT, LON = 47.01628, 28.85373
 NOINDEX = True  # the tag is taken out by nginx on the real domain; keep its spelling
-VERSION = '18'
+VERSION = '19'
 
 
 def content(name):
@@ -188,13 +188,13 @@ def hero_art(base):
     src = (GALLERY.get('hero') or '').strip()
     if src:
         return '<img class="photo" src="%s%s" alt="Cantemir One" width="1600" height="900">' % (base, clean(src))
-    return ('<picture><source media="(max-width:720px)" srcset="%simg/3d-hero-phone.jpg?v=%s"><img class="photo" src="%simg/3d-hero.jpg?v=%s" alt="Cantemir One" width="1600" height="900"></picture>'
+    return ('<picture><source data-dn media="(max-width:720px)" srcset="%simg/3d-hero-phone.jpg?v=%s"><img data-dn class="photo" src="%simg/3d-hero.jpg?v=%s" alt="Cantemir One" width="1600" height="900"></picture><script>dn()</script>'
             '<canvas id="b3d" aria-hidden="true"></canvas>') % (base, VERSION, base, VERSION)
 
 
 def about_art(base):
     src = (GALLERY.get('about') or '').strip() or 'img/3d-front.jpg?v=' + VERSION
-    return '<img src="%s%s" alt="Cantemir One" width="800" height="1000" loading="lazy">' % (base, clean(src))
+    return '<img data-dn src="%s%s" alt="Cantemir One" width="800" height="1000" loading="lazy"><script>dn()</script>' % (base, clean(src))
 
 
 def page(lang):
@@ -217,6 +217,7 @@ def page(lang):
     a('<meta property="og:type" content="website">\n<meta property="og:title" content="%s">\n<meta property="og:description" content="%s">\n<meta property="og:url" content="%s">\n<meta property="og:image" content="%simg/og.jpg">\n<meta property="og:locale" content="%s">' % (t['title'], t['desc'], url, DOMAIN, 'ro_RO' if lang == 'ro' else 'ru_RU'))
     a('<meta name="theme-color" content="#0b1016">\n<link rel="icon" type="image/svg+xml" href="%simg/favicon.svg">' % base)
     a('<link rel="preload" href="%sfonts/onest-%s-wght-normal.woff2" as="font" type="font/woff2" crossorigin>' % (base, 'latin' if lang == 'ro' else 'cyrillic'))
+    a("<script>(function(){var d=new Date(),m=/[?&]mode=(day|night)/.exec(location.search),n=Math.floor((d-Date.UTC(d.getUTCFullYear(),0,0))/864e5),k=Math.PI/180,de=-23.44*k*Math.cos(2*Math.PI*(n+10)/365),f=47.01*k,h=Math.acos((Math.sin(-.833*k)-Math.sin(f)*Math.sin(de))/(Math.cos(f)*Math.cos(de)))/k/15,u=d.getUTCHours()+d.getUTCMinutes()/60,noon=12-28.86/15,day=m?m[1]=='day':u>noon-h&&u<noon+h;if(day)document.documentElement.className='day';window.dn=function(){if(!day)return;var e=document.querySelectorAll('[data-dn]');for(var i=0;i<e.length;i++){var o=e[i];o.removeAttribute('data-dn');['src','srcset','href'].forEach(function(a){var v=o.getAttribute(a);if(v)o.setAttribute(a,v.replace('img/3d-','img/day/3d-'))})}}})()</script>")
     a('<link rel="stylesheet" href="%scss/site.css?v=%s">' % (base, VERSION))
     ld = {'@context': 'https://schema.org', '@type': 'Place', 'name': 'Cantemir One', 'url': DOMAIN,
           'address': {'@type': 'PostalAddress', 'streetAddress': 'bd. Dimitrie Cantemir 1/1', 'addressLocality': 'Chișinău', 'postalCode': 'MD-2001', 'addressCountry': 'MD'},
@@ -247,8 +248,8 @@ def page(lang):
         t['adv_eye'], t['adv_h'], t['adv_p'], ''.join('<article>%s<h3>%s</h3><p>%s</p></article>' % (ic(k, 'ic'), h, p) for k, h, p in t['adv'])))
 
     if PHOTOS:
-        a('<section id="galerie"><div class="wrap"><div class="head"><span class="eyebrow">%s</span><h2>%s</h2></div><div class="gal" data-close="%s" data-prev="%s" data-next="%s">%s</div></div></section>' % (
-            t['gal_eye'], t['gal_h'], t['lb'][0], t['lb'][1], t['lb'][2], ''.join('<a href="%s%s?v=%s"><img src="%s%s?v=%s" alt="%s" loading="lazy"></a>' % (base, clean(i['image']), VERSION, base, clean(i['image']), VERSION, pick(i, 'alt') or t['gal_alt']) for i in PHOTOS)))
+        a('<section id="galerie"><div class="wrap"><div class="head"><span class="eyebrow">%s</span><h2>%s</h2></div><div class="gal" data-close="%s" data-prev="%s" data-next="%s">%s</div><script>dn()</script></div></section>' % (
+            t['gal_eye'], t['gal_h'], t['lb'][0], t['lb'][1], t['lb'][2], ''.join('<a data-dn href="%s%s?v=%s"><img data-dn src="%s%s?v=%s" alt="%s" loading="lazy"></a>' % (base, clean(i['image']), VERSION, base, clean(i['image']), VERSION, pick(i, 'alt') or t['gal_alt']) for i in PHOTOS)))
 
     a('<section class="spaces" id="spatii"><div class="wrap"><div class="head"><span class="eyebrow light">%s</span><h2>%s</h2><p class="lead">%s</p></div>' % (t['sp_eye'], t['sp_h'], t['sp_p']))
     if SPACES:
