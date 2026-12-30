@@ -158,6 +158,7 @@ T = {'ro': {'lang': 'ro',
         'm_ok': 'Mulțumim! Am primit cererea și revenim în cel mai scurt timp.',
         'm_err': 'Mesajul nu a putut fi trimis. Vă rugăm să ne sunați la {phone} sau să ne scrieți la {email}.',
         'cookies': 'Cookie-uri',
+        'dp': 'Protecția datelor',
         'back': 'Înapoi la pagina principală',
         'f_other': 'Mai multe produse / altceva'},
  'ru': {'lang': 'ru',
@@ -249,6 +250,7 @@ T = {'ro': {'lang': 'ro',
         'm_ok': 'Спасибо! Мы получили запрос и ответим в ближайшее время.',
         'm_err': 'Не удалось отправить сообщение. Пожалуйста, позвоните нам по номеру {phone} или напишите на {email}.',
         'cookies': 'Файлы cookie',
+        'dp': 'Защита данных',
         'back': 'На главную страницу',
         'f_other': 'Несколько продуктов / другое'}}
 
@@ -366,7 +368,7 @@ def footer(t, p=''):
     return f'''<footer>
   <div class="wrap">
     {brand(t, p + '#top')}
-    <nav><a href="{p}#produse">{t['n_prod']}</a><a href="{p}#cum-comand">{t['n_how']}</a><a href="{p}#contact">{t['n_contact']}</a><a href="cookies.html">{t['cookies']}</a></nav>
+    <nav><a href="{p}#produse">{t['n_prod']}</a><a href="{p}#cum-comand">{t['n_how']}</a><a href="{p}#contact">{t['n_contact']}</a><a href="cookies.html">{t['cookies']}</a><a href="{t['base']}protectia-datelor/">{t['dp']}</a></nav>
     <span>© 2026 Landresource SRL</span>
   </div>
 </footer>

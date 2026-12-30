@@ -334,7 +334,7 @@ def page(lang):
 
     # footer
     a('<footer class="footer"><div class="wrap in"><div>%s<p>%s</p></div><nav>%s</nav><div class="fc"><a href="tel:%s">%s</a><a href="mailto:%s">%s</a><span>%s</span></div></div><div class="wrap copy">© 2026 %s</div></footer>' % (
-        logo, t['foot_p'], ''.join('<a href="#%s">%s</a>' % n for n in t['nav']), PHONE_TEL, PHONE_SHOW, EMAIL, EMAIL, t['addr'], t['copy']))
+        logo, t['foot_p'], ''.join('<a href="#%s">%s</a>' % n for n in t['nav']) + '<a href="%sprotectia-datelor/">%s</a>' % (base, 'Защита данных' if lang == 'ru' else 'Protecția datelor'), PHONE_TEL, PHONE_SHOW, EMAIL, EMAIL, t['addr'], t['copy']))
     a('<div class="mbar"><a class="btn btn-ghost-d" href="tel:%s">%s %s</a><a class="btn btn-primary" href="#contact">%s</a></div>' % (PHONE_TEL, ic('phone'), t['call'], t['b_offer']))
     a('<script src="%sjs/site.js" defer></script>\n<script src="%sjs/form.js" defer></script>\n<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>\n</body>\n</html>\n' % (base, base))
     return '\n'.join(o)
