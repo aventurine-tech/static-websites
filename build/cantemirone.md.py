@@ -23,7 +23,7 @@ ENDPOINT = 'https://aventurine.tech/static-forms/'
 SITEKEY = '0x4AAAAAAGeHM0noiBVOKX2n'
 LAT, LON = 47.01628, 28.85373
 NOINDEX = True  # the tag is taken out by nginx on the real domain; keep its spelling
-VERSION = '9'
+VERSION = '11'
 
 
 def content(name):
@@ -112,7 +112,8 @@ T = {
         'm_sending': 'Se trimite…',
         'm_ok': 'Vă mulțumim! Am primit cererea și revenim în cel mai scurt timp.',
         'm_error': 'Cererea nu a putut fi trimisă. Vă rugăm să încercați din nou puțin mai târziu.',
-        'foot_p': 'Clădire de birouri clasa A în Chișinău.',
+        'foot_p': 'Locul unde afacerile mari se simt acasă.',
+        'slogan': 'Locul unde <em>afacerile mari</em> se simt acasă',
         'copy': 'Cantemir One. Toate drepturile rezervate.',
         'call': 'Sună',
     },
@@ -168,7 +169,8 @@ T = {
         'm_sending': 'Отправляем…',
         'm_ok': 'Спасибо! Мы получили запрос и свяжемся с вами в ближайшее время.',
         'm_error': 'Не удалось отправить запрос. Пожалуйста, попробуйте ещё раз чуть позже.',
-        'foot_p': 'Офисное здание класса A в Кишинёве.',
+        'foot_p': 'Место, где большой бизнес чувствует себя как дома.',
+        'slogan': 'Место, где <em>большой бизнес</em> чувствует себя как дома',
         'copy': 'Cantemir One. Все права защищены.',
         'call': 'Позвонить',
     },
@@ -244,6 +246,7 @@ def page(lang):
     a('<section class="paper" id="avantaje"><div class="wrap"><div class="head"><span class="eyebrow">%s</span><h2>%s</h2><p class="lead">%s</p></div><div class="adv">%s</div></div></section>' % (
         t['adv_eye'], t['adv_h'], t['adv_p'], ''.join('<article>%s<h3>%s</h3><p>%s</p></article>' % (ic(k, 'ic'), h, p) for k, h, p in t['adv'])))
 
+    a('<section class="slogan"><div class="wrap"><svg class="mark" viewBox="0 0 74 74" aria-hidden="true"><path class="c" d="M62 14A33 33 0 1 0 62 60"/><circle cx="43" cy="37" r="15"/></svg><p>%s</p></div></section>' % t['slogan'])
     if PHOTOS:
         a('<section id="galerie"><div class="wrap"><div class="head"><span class="eyebrow">%s</span><h2>%s</h2></div><div class="gal">%s</div></div></section>' % (
             t['gal_eye'], t['gal_h'], ''.join('<a href="%s%s" target="_blank" rel="noopener"><img src="%s%s" alt="%s" loading="lazy"></a>' % (base, clean(i['image']), base, clean(i['image']), pick(i, 'alt') or t['gal_alt']) for i in PHOTOS)))

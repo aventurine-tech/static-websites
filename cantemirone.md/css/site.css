@@ -18,6 +18,11 @@ svg{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:1.6;st
 .wrap{max-width:1220px;margin:0 auto;padding:0 28px}
 section{padding:112px 0}
 .paper{background:var(--paper)}
+.slogan{background:var(--night);padding:104px 0;text-align:center}
+.slogan .mark{width:56px;height:56px;fill:none;stroke:#fff;stroke-width:6;margin:0 auto 30px;display:block}
+.slogan .mark .c{stroke:var(--gold);stroke-linecap:round}
+.slogan p{margin:0 auto;max-width:900px;text-wrap:balance;color:#fff;font:500 clamp(30px,4.4vw,58px)/1.12 var(--sans);letter-spacing:-.03em}
+.slogan em{font-style:normal;color:var(--gold)}
 .skip{position:absolute;left:-999px;top:8px;z-index:100;background:#fff;padding:10px 16px}
 .skip:focus{left:8px}
 .eyebrow{display:inline-flex;align-items:center;gap:14px;font-weight:700;font-size:12.5px;line-height:1;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-d);margin-bottom:22px}
@@ -225,3 +230,4 @@ section{padding:112px 0}
   .mbar.hide{transform:translateY(110%)}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media (max-width:700px){.slogan{padding:72px 0}.slogan .mark{width:46px;height:46px;margin-bottom:22px}}

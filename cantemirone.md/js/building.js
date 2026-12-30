@@ -32,11 +32,17 @@ function glass(cols, rows, seed, lit) {
 function label(text, sub) {
   const c = document.createElement('canvas'); c.width = 1024; c.height = 256;
   const g = c.getContext('2d');
-  g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle';
-  g.font = '600 100px Onest, Arial, sans-serif';
-  if ('letterSpacing' in g) g.letterSpacing = '10px';
-  g.fillText(text, 512, sub ? 104 : 128);
-  if (sub) { g.font = '500 44px Onest, Arial, sans-serif'; if ('letterSpacing' in g) g.letterSpacing = '16px'; g.fillStyle = '#e6cf9f'; g.fillText(sub, 512, 206); }
+  // logo mark: open gold C with a white ring inside
+  g.save(); g.translate(34, 128 - 37 * 2.7); g.scale(2.7, 2.7); g.lineWidth = 6.5; g.lineCap = 'round';
+  g.strokeStyle = '#e0b872'; g.stroke(new Path2D('M62 14A33 33 0 1 0 62 60'));
+  g.strokeStyle = '#fff'; g.beginPath(); g.arc(43, 37, 15, 0, Math.PI * 2); g.stroke(); g.restore();
+  const x = 252, room = 1024 - x - 24;
+  g.fillStyle = '#fff'; g.textAlign = 'left'; g.textBaseline = 'middle';
+  if ('letterSpacing' in g) g.letterSpacing = '5px';
+  let size = 104; g.font = '800 ' + size + 'px Onest, Arial, sans-serif';
+  while (g.measureText(text).width > room && size > 40) { size -= 2; g.font = '800 ' + size + 'px Onest, Arial, sans-serif'; }
+  g.fillText(text, x, sub ? 100 : 128);
+  if (sub) { g.font = '600 42px Onest, Arial, sans-serif'; if ('letterSpacing' in g) g.letterSpacing = '15px'; g.fillStyle = '#e6cf9f'; g.fillText(sub, x + 3, 192); }
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
   return new THREE.MeshBasicMaterial({ map: t, transparent: true, toneMapped: false });
 }
@@ -192,6 +198,6 @@ export function start(canvas) {
 const el = document.getElementById('b3d');
 if (el) {
   // the name on the facade is drawn with the site's font, so wait for it
-  const font = document.fonts && document.fonts.load ? document.fonts.load('600 100px Onest', 'CANTEMIR ONE').catch(() => {}) : Promise.resolve();
+  const font = document.fonts && document.fonts.load ? document.fonts.load('800 100px Onest', 'CANTEMIR ONE').catch(() => {}) : Promise.resolve();
   font.then(() => { try { window.b3d = start(el); } catch (err) { el.remove(); } });
 }
